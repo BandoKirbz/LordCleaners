@@ -1,0 +1,484 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import {
+  X,
+  Sparkles,
+  Zap,
+  Home as HomeIcon,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
+
+interface ServiceDetailModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  serviceType: "standard" | "deep" | "moveInOut";
+  onGetQuote?: (serviceType: string) => void;
+}
+
+const ServiceDetailModal = ({
+  isOpen,
+  onClose,
+  serviceType,
+  onGetQuote,
+}: ServiceDetailModalProps) => {
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("keydown", handleEscape);
+      document.addEventListener("mousedown", handleClickOutside);
+      document.body.style.overflow = "hidden";
+    } else {
+      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose]);
+
+  const handleGetQuote = () => {
+    onClose();
+    if (onGetQuote) {
+      // Small delay to allow modal close animation
+      setTimeout(() => {
+        onGetQuote(serviceType);
+      }, 200);
+    }
+  };
+
+  const handleViewAllServices = () => {
+    onClose();
+    setTimeout(() => {
+      const servicesSection = document.getElementById("services");
+      if (servicesSection) {
+        servicesSection.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 200);
+  };
+
+  if (!isOpen) return null;
+
+  // Service configuration
+  const serviceConfig = {
+    standard: {
+      name: "Standard Cleaning",
+      price: "$89",
+      tagline: "Perfect for regular maintenance",
+      icon: Sparkles,
+      color: "text-primary-blue",
+      bgColor: "bg-secondary-light-blue",
+      whatIncluded: [
+        {
+          category: "All Rooms",
+          items: [
+            "Dusting all surfaces, furniture, and decor",
+            "Vacuum carpets and rugs thoroughly",
+            "Mop hard floors and baseboards",
+          ],
+        },
+        {
+          category: "Kitchen",
+          items: [
+            "Clean countertops, sinks, and exterior appliances",
+            "Wipe down cabinet fronts and handles",
+            "Clean stovetop and microwave exterior",
+          ],
+        },
+        {
+          category: "Bathrooms",
+          items: [
+            "Scrub and disinfect toilets, tubs, and showers",
+            "Clean sinks, counters, and mirrors",
+            "Wipe down fixtures and chrome",
+          ],
+        },
+        {
+          category: "General",
+          items: [
+            "Empty all trash bins and replace liners",
+            "Light switch and door handle sanitization",
+            "Straighten and organize visible areas",
+          ],
+        },
+      ],
+      process: [
+        {
+          step: "1",
+          title: "Walk-Through",
+          description:
+            "Our cleaner assesses your space and confirms priorities",
+        },
+        {
+          step: "2",
+          title: "Top-to-Bottom Clean",
+          description: "We work systematically through each room",
+        },
+        {
+          step: "3",
+          title: "Quality Check",
+          description: "Final inspection to ensure nothing is missed",
+        },
+        {
+          step: "4",
+          title: "Your Approval",
+          description:
+            "You inspect and we address any concerns immediately",
+        },
+      ],
+      perfectFor: [
+        {
+          icon: "👔",
+          title: "Busy Professionals",
+          description: "Maintaining a clean home without the time",
+        },
+        {
+          icon: "👨‍👩‍👧‍👦",
+          title: "Families",
+          description: "Regular weekly or bi-weekly service",
+        },
+        {
+          icon: "✨",
+          title: "Consistent Care",
+          description: "Reliable cleaning you can count on",
+        },
+        {
+          icon: "🏠",
+          title: "Routine Maintenance",
+          description: "Homes in good condition needing regular upkeep",
+        },
+      ],
+    },
+    deep: {
+      name: "Deep Cleaning",
+      price: "$159",
+      tagline: "Ideal for seasonal refresh",
+      icon: Zap,
+      color: "text-primary-blue",
+      bgColor: "bg-secondary-light-blue",
+      whatIncluded: [
+        {
+          category: "Everything in Standard Cleaning, PLUS:",
+          items: [
+            "Inside oven, refrigerator, and dishwasher",
+            "Inside cabinets and drawers (emptied by client)",
+            "Behind and under movable appliances",
+            "Detailed baseboard and trim cleaning",
+            "Light fixtures and ceiling fan cleaning",
+            "Window sills, tracks, and interior glass",
+            "Door frames and detailed door cleaning",
+            "Detailed grout cleaning in bathrooms",
+            "Inside microwave deep clean",
+            "Shower door and tile deep scrub",
+            "Closet floors and shelving (if accessible)",
+            "Air vent cover cleaning",
+          ],
+        },
+      ],
+      process: [
+        {
+          step: "1",
+          title: "Preparation Consultation",
+          description: "We discuss areas needing extra attention",
+        },
+        {
+          step: "2",
+          title: "Systematic Deep Clean",
+          description:
+            "Room-by-room intensive cleaning (4-6 hours)",
+        },
+        {
+          step: "3",
+          title: "Detail Work",
+          description:
+            "Focus on often-missed areas and built-up grime",
+        },
+        {
+          step: "4",
+          title: "Final Walk-Through",
+          description: "Complete inspection with you",
+        },
+      ],
+      perfectFor: [
+        {
+          icon: "🌸",
+          title: "Seasonal Cleaning",
+          description: "Spring or fall deep refresh",
+        },
+        {
+          icon: "🎉",
+          title: "Special Events",
+          description: "Preparing for holidays or gatherings",
+        },
+        {
+          icon: "🔨",
+          title: "Post-Renovation",
+          description: "After construction or remodeling work",
+        },
+        {
+          icon: "🏡",
+          title: "Long Overdue",
+          description:
+            "Homes that haven't been professionally cleaned in months",
+        },
+      ],
+    },
+    moveInOut: {
+      name: "Move In/Out Cleaning",
+      price: "$249",
+      tagline: "Stress-free moving experience",
+      icon: HomeIcon,
+      color: "text-primary-blue",
+      bgColor: "bg-secondary-light-blue",
+      whatIncluded: [
+        {
+          category: "Complete Deep Clean",
+          items: [
+            "Detailed cleaning of all surfaces in all rooms",
+            "Baseboards, trim, and crown molding",
+            "Inside all closets and storage areas",
+          ],
+        },
+        {
+          category: "Kitchen",
+          items: [
+            "Inside all cabinets and drawers",
+            "All appliances inside and out",
+            "Behind and under all appliances",
+          ],
+        },
+        {
+          category: "Bathrooms",
+          items: [
+            "Complete sanitization of all fixtures",
+            "Grout and tile deep cleaning",
+          ],
+        },
+        {
+          category: "Final Touches",
+          items: [
+            "Interior window cleaning (all windows)",
+            "Deep clean all flooring types",
+            "Spot cleaning and scuff removal on walls",
+            "Light fixtures and switch plates throughout",
+            "Final polish and inspection",
+          ],
+        },
+      ],
+      process: [
+        {
+          step: "1",
+          title: "Empty Property Required",
+          description: "Property must be completely vacant",
+        },
+        {
+          step: "2",
+          title: "Top-to-Bottom Deep Clean",
+          description: "6-8 hours of intensive cleaning",
+        },
+        {
+          step: "3",
+          title: "Final Details",
+          description: "Touch-ups and final polish",
+        },
+        {
+          step: "4",
+          title: "Move-In Ready",
+          description: "Property ready for new occupants",
+        },
+      ],
+      perfectFor: [
+        {
+          icon: "🏘️",
+          title: "Landlords",
+          description: "Preparing for new tenants",
+        },
+        {
+          icon: "💰",
+          title: "Sellers",
+          description: "Maximizing home appeal for sale",
+        },
+        {
+          icon: "🔑",
+          title: "Buyers",
+          description: "Moving into a pre-owned home",
+        },
+        {
+          icon: "📦",
+          title: "Renters",
+          description: "Getting your deposit back",
+        },
+      ],
+    },
+  };
+
+  const service = serviceConfig[serviceType];
+  const IconComponent = service.icon;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-fadeIn">
+      <div
+        ref={modalRef}
+        className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-slideUp"
+      >
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-neutral-gray hover:text-neutral-dark transition-colors z-10"
+          aria-label="Close modal"
+        >
+          <X className="w-6 h-6" />
+        </button>
+
+        {/* Header Section */}
+        <div className="p-8 pb-6 border-b border-neutral-light">
+          <div className="flex items-start gap-4">
+            <div
+              className={`w-16 h-16 ${service.bgColor} rounded-xl flex items-center justify-center flex-shrink-0`}
+            >
+              <IconComponent className={`w-8 h-8 ${service.color}`} />
+            </div>
+            <div className="flex-1">
+              <h2 className="text-3xl font-extrabold text-neutral-dark mb-2">
+                {service.name}
+              </h2>
+              <p className="text-2xl font-bold text-primary-blue mb-2">
+                Starting at {service.price}
+              </p>
+              <p className="text-neutral-gray">{service.tagline}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Content */}
+        <div className="p-8 space-y-8">
+          {/* What's Included Section */}
+          <section>
+            <h3 className="text-2xl font-bold text-neutral-dark mb-6">
+              What's Included
+            </h3>
+            <div className="space-y-6">
+              {service.whatIncluded.map((category, categoryIdx) => (
+                <div key={categoryIdx}>
+                  <h4 className="text-lg font-semibold text-neutral-dark mb-3">
+                    {category.category}
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {category.items.map((item, itemIdx) => (
+                      <div
+                        key={itemIdx}
+                        className="flex items-start gap-2"
+                      >
+                        <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                        <span className="text-neutral-gray text-sm">
+                          {item}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* The Process Section */}
+          <section>
+            <h3 className="text-2xl font-bold text-neutral-dark mb-6">
+              Our Process
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {service.process.map((step, idx) => (
+                <div
+                  key={idx}
+                  className="bg-secondary-light-blue rounded-xl p-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-primary-blue text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                      {step.step}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-neutral-dark mb-1">
+                        {step.title}
+                      </h4>
+                      <p className="text-sm text-neutral-gray">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Perfect For Section */}
+          <section>
+            <h3 className="text-2xl font-bold text-neutral-dark mb-6">
+              Perfect For
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {service.perfectFor.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start gap-3 bg-white border-2 border-neutral-light rounded-xl p-4 hover:border-primary-blue/40 transition-colors"
+                >
+                  <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                  <div>
+                    <h4 className="font-semibold text-neutral-dark mb-1">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm text-neutral-gray">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Footer/CTA Section */}
+        <div className="p-8 pt-6 border-t border-neutral-light bg-secondary-light-blue/30">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <button
+              onClick={handleGetQuote}
+              className="flex-1 flex items-center justify-center gap-2 bg-primary-blue text-white px-6 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
+            >
+              Get Quote for {service.name}
+              <ArrowRight className="w-5 h-5" />
+            </button>
+            <button
+              onClick={handleViewAllServices}
+              className="flex-1 flex items-center justify-center gap-2 bg-white text-neutral-dark px-6 py-3 rounded-full font-bold border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all"
+            >
+              View All Services
+            </button>
+          </div>
+          <p className="text-center text-sm text-neutral-gray mt-4">
+            Have questions? We're here to help!
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ServiceDetailModal;
+

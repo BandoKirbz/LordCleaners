@@ -1,0 +1,1220 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import QuoteModal from "./components/QuoteModal";
+import ServiceDetailModal from "./components/ServiceDetailModal";
+import {
+  Sparkles,
+  Shield,
+  CheckCircle2,
+  Clock,
+  ArrowRight,
+  Droplets,
+  Zap,
+  Home as HomeIcon,
+  Calendar,
+  Users,
+  Leaf,
+  Award,
+  ChevronDown,
+  Heart,
+  MapPin,
+  Mail,
+  Phone,
+  Facebook,
+  Instagram,
+  Twitter,
+} from "lucide-react";
+
+export default function Home() {
+  const [mounted, setMounted] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
+  const [selectedServiceType, setSelectedServiceType] = useState<
+    "standard" | "deep" | "moveInOut" | null
+  >(null);
+  const [preSelectedService, setPreSelectedService] = useState<string>("");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  // Render placeholder during SSR to prevent hydration mismatches
+  const IconPlaceholder = ({ className }: { className: string }) => (
+    <div className={className} aria-hidden="true" />
+  );
+  return (
+    <div className="min-h-screen">
+      {/* Navigation Bar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 lg:h-20">
+            {/* Logo */}
+            <div className="flex items-center gap-2 group">
+              {mounted ? (
+                <div className="relative">
+                  <Sparkles className="w-6 h-6 text-primary-blue group-hover:rotate-12 transition-transform duration-300" />
+                  <div className="absolute inset-0 w-6 h-6 text-primary-blue/30 blur-sm">
+                    <Sparkles className="w-full h-full" />
+                  </div>
+                </div>
+              ) : (
+                <IconPlaceholder className="w-6 h-6" />
+              )}
+              <span className="text-xl font-extrabold text-neutral-dark bg-gradient-to-r from-neutral-dark to-primary-blue bg-clip-text text-transparent">
+                LORDCLEANERS
+              </span>
+            </div>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-8">
+              <a
+                href="#services"
+                className="text-neutral-gray hover:text-neutral-dark transition-colors font-medium"
+              >
+                Services
+              </a>
+              <a
+                href="#how-it-works"
+                className="text-neutral-gray hover:text-neutral-dark transition-colors font-medium"
+              >
+                How It Works
+              </a>
+              <a
+                href="#about"
+                className="text-neutral-gray hover:text-neutral-dark transition-colors font-medium"
+              >
+                About
+              </a>
+              <a
+                href="#faq"
+                className="text-neutral-gray hover:text-neutral-dark transition-colors font-medium"
+              >
+                FAQ
+              </a>
+            </div>
+
+            {/* CTA Button */}
+            <button
+              onClick={() => setIsQuoteModalOpen(true)}
+              className="hidden md:flex items-center gap-2 bg-primary-blue text-white px-6 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
+            >
+              Book Now
+            </button>
+
+            {/* Mobile Hamburger */}
+            <button className="md:hidden text-neutral-dark">
+              {mounted ? (
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              ) : (
+                <div className="w-6 h-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-secondary-light-blue via-white to-secondary-light-blue pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+        {/* Decorative floating elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {/* Floating sparkles */}
+          {mounted && (
+            <>
+              <div
+                className="absolute top-20 left-10 w-2 h-2 bg-primary-blue/20 rounded-full animate-pulse"
+                style={{ animationDelay: "0s", animationDuration: "3s" }}
+              />
+              <div
+                className="absolute top-40 right-20 w-1.5 h-1.5 bg-accent-cyan/30 rounded-full animate-pulse"
+                style={{ animationDelay: "1s", animationDuration: "4s" }}
+              />
+              <div
+                className="absolute bottom-40 left-1/4 w-2.5 h-2.5 bg-primary-blue/15 rounded-full animate-pulse"
+                style={{ animationDelay: "2s", animationDuration: "3.5s" }}
+              />
+              <div
+                className="absolute top-1/3 right-1/3 w-1 h-1 bg-accent-gold/20 rounded-full animate-pulse"
+                style={{ animationDelay: "0.5s", animationDuration: "2.5s" }}
+              />
+            </>
+          )}
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left Column */}
+            <div className="space-y-8">
+              {/* Availability Badge */}
+              <div className="flex items-center gap-2">
+                <div className="relative">
+                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                  <div className="absolute inset-0 w-3 h-3 bg-green-500 rounded-full animate-ping opacity-75"></div>
+                </div>
+                <span className="text-sm font-medium text-neutral-gray">
+                  ✨ Available in Your Area
+                </span>
+              </div>
+
+              {/* Main Headline */}
+              <h1 className="text-5xl lg:text-6xl font-extrabold leading-tight text-neutral-dark">
+                Your space,
+                <br />
+                <span className="text-primary-blue">spotless.</span>
+                <br />
+                Zero stress.
+              </h1>
+
+              {/* Subheadline */}
+              <p className="text-xl text-neutral-gray leading-relaxed">
+                Professional cleaning done right. Book online in 60 seconds, sit
+                back, and let our trained cleaners handle the rest.{" "}
+                <span className="text-primary-blue font-semibold">
+                  No scrubbing required.
+                </span>
+              </p>
+
+              {/* Trust Badges */}
+              <div className="flex flex-wrap items-center gap-6">
+                <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
+                  <div className="p-1.5 rounded-lg bg-secondary-light-blue group-hover/badge:bg-primary-blue/10 transition-colors">
+                    {mounted ? (
+                      <Shield className="w-4 h-4 text-primary-blue group-hover/badge:scale-110 transition-transform" />
+                    ) : (
+                      <IconPlaceholder className="w-4 h-4" />
+                    )}
+                  </div>
+                  <span className="text-sm font-medium text-neutral-dark">
+                    Professional, Trained Cleaners
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
+                  <div className="p-1.5 rounded-lg bg-secondary-light-blue group-hover/badge:bg-primary-blue/10 transition-colors">
+                    {mounted ? (
+                      <CheckCircle2 className="w-4 h-4 text-primary-blue group-hover/badge:scale-110 transition-transform" />
+                    ) : (
+                      <IconPlaceholder className="w-4 h-4" />
+                    )}
+                  </div>
+                  <span className="text-sm font-medium text-neutral-dark">
+                    100% Satisfaction Guarantee
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
+                  <div className="p-1.5 rounded-lg bg-secondary-light-blue group-hover/badge:bg-primary-blue/10 transition-colors">
+                    {mounted ? (
+                      <Clock className="w-4 h-4 text-primary-blue group-hover/badge:scale-110 transition-transform" />
+                    ) : (
+                      <IconPlaceholder className="w-4 h-4" />
+                    )}
+                  </div>
+                  <span className="text-sm font-medium text-neutral-dark">
+                    Same-Day Booking
+                  </span>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button
+                  onClick={() => setIsQuoteModalOpen(true)}
+                  className="group flex items-center justify-center gap-2 bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
+                >
+                  Book a Cleaning
+                  {mounted ? (
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5" />
+                  )}
+                </button>
+                <button
+                  onClick={() => setIsQuoteModalOpen(true)}
+                  className="flex items-center justify-center gap-2 bg-white text-neutral-dark px-8 py-4 rounded-full font-bold text-lg border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all"
+                >
+                  Get Free Quote
+                </button>
+              </div>
+
+              {/* Fine Print */}
+              <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-gray">
+                <span className="flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-accent-gold" />
+                  Grand Opening: Starting at $71
+                </span>
+                <span>•</span>
+                <span>No hidden fees</span>
+                <span>•</span>
+                <span className="text-primary-blue font-semibold">
+                  20% off your first clean
+                </span>
+              </div>
+            </div>
+
+            {/* Right Column */}
+            <div className="relative">
+              {/* Hero Image with Cleaning Photo */}
+              <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl group">
+                {/* Actual cleaning image */}
+                <Image
+                  src="/pro_cleaners.jpg"
+                  alt="Professional cleaning team at work"
+                  fill
+                  className="object-cover"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+
+                {/* Gradient overlay for better text readability and brand color */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary-blue/30 via-primary-blue/10 to-transparent"></div>
+
+                {/* Subtle animated overlay pattern */}
+                <div className="absolute inset-0 opacity-5">
+                  <div
+                    className="absolute top-10 left-10 w-32 h-32 bg-white rounded-full blur-3xl animate-pulse"
+                    style={{ animationDuration: "4s" }}
+                  />
+                  <div
+                    className="absolute bottom-20 right-20 w-40 h-40 bg-accent-cyan rounded-full blur-3xl animate-pulse"
+                    style={{ animationDuration: "5s", animationDelay: "1s" }}
+                  />
+                </div>
+
+                {/* Decorative cleaning-themed elements */}
+                <div className="absolute top-6 right-6 z-10">
+                  {mounted && (
+                    <div className="flex flex-col items-end gap-2">
+                      <div className="bg-white/90 backdrop-blur-sm rounded-full p-3 shadow-lg group-hover:scale-110 transition-transform">
+                        <Sparkles className="w-6 h-6 text-primary-blue" />
+                      </div>
+                      <div className="bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md">
+                        <Droplets className="w-4 h-4 text-accent-cyan animate-pulse" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Bottom text overlay */}
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent p-6">
+                  <div className="flex items-center gap-2">
+                    {mounted && <Sparkles className="w-5 h-5 text-white" />}
+                  </div>
+                </div>
+              </div>
+
+              {/* Grand Opening Special Card */}
+              <div className="absolute bottom-6 left-6 bg-white rounded-xl shadow-xl p-4 flex flex-col gap-2 min-w-[180px] border-2 border-primary-blue/20 hover:border-primary-blue/40 transition-all hover:scale-105">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="text-lg animate-bounce"
+                    style={{ animationDuration: "2s" }}
+                  >
+                    🎉
+                  </span>
+                  <span className="text-sm font-bold text-neutral-dark">
+                    Launch Special
+                  </span>
+                </div>
+                <div className="text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
+                  20% OFF
+                </div>
+                <div className="text-xs text-neutral-gray flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-accent-gold" />
+                  First 50 Customers
+                </div>
+              </div>
+
+              {/* Decorative corner accent */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-accent-gold/10 rounded-full blur-2xl"></div>
+              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-accent-cyan/20 rounded-full blur-xl"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 lg:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-extrabold text-neutral-dark mb-4">
+              Our Services
+            </h2>
+            <p className="text-xl text-neutral-gray">
+              Professional cleaning tailored to your needs
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {/* Standard Cleaning */}
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group">
+              <div className="mb-6">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
+                    <Sparkles className="w-8 h-8 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16" />
+                )}
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-2">
+                Standard Cleaning
+              </h3>
+              <p className="text-2xl font-extrabold text-primary-blue mb-6">
+                Starting at $89
+              </p>
+              <ul className="space-y-3 mb-6">
+                {[
+                  "Dusting and vacuuming all rooms",
+                  "Kitchen and bathroom cleaning",
+                  "Trash removal and surface wiping",
+                  "Perfect for regular maintenance",
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    {mounted ? (
+                      <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    ) : (
+                      <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                    )}
+                    <span className="text-neutral-gray text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={() => {
+                  setSelectedServiceType("standard");
+                  setIsServiceModalOpen(true);
+                }}
+                className="w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
+              >
+                Learn More
+              </button>
+            </div>
+
+            {/* Deep Cleaning */}
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group">
+              <div className="mb-6">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
+                    <Zap className="w-8 h-8 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16" />
+                )}
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-2">
+                Deep Cleaning
+              </h3>
+              <p className="text-2xl font-extrabold text-primary-blue mb-6">
+                Starting at $159
+              </p>
+              <ul className="space-y-3 mb-6">
+                {[
+                  "Everything in standard cleaning",
+                  "Inside appliances and cabinets",
+                  "Baseboards, blinds, and fixtures",
+                  "Ideal for seasonal refresh",
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    {mounted ? (
+                      <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    ) : (
+                      <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                    )}
+                    <span className="text-neutral-gray text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={() => {
+                  setSelectedServiceType("deep");
+                  setIsServiceModalOpen(true);
+                }}
+                className="w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
+              >
+                Learn More
+              </button>
+            </div>
+
+            {/* Move In/Out Cleaning */}
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group">
+              <div className="mb-6">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
+                    <HomeIcon className="w-8 h-8 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16" />
+                )}
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-2">
+                Move In/Out Cleaning
+              </h3>
+              <p className="text-2xl font-extrabold text-primary-blue mb-6">
+                Starting at $249
+              </p>
+              <ul className="space-y-3 mb-6">
+                {[
+                  "Complete property deep clean",
+                  "All surfaces detailed and sanitized",
+                  "Ready for new occupants",
+                  "Stress-free moving experience",
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    {mounted ? (
+                      <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    ) : (
+                      <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                    )}
+                    <span className="text-neutral-gray text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={() => {
+                  setSelectedServiceType("moveInOut");
+                  setIsServiceModalOpen(true);
+                }}
+                className="w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 text-primary-blue font-semibold hover:gap-3 transition-all"
+            >
+              View All Services
+              {mounted && <ArrowRight className="w-5 h-5" />}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section
+        id="how-it-works"
+        className="py-20 lg:py-32 bg-secondary-light-blue"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-extrabold text-neutral-dark mb-4">
+              How It Works
+            </h2>
+            <p className="text-xl text-neutral-gray">
+              Get a spotless space in three simple steps
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative">
+            {/* Connecting line on desktop */}
+            <div className="hidden md:block absolute top-20 left-1/4 right-1/4 h-0.5 bg-primary-blue/20"></div>
+
+            {/* Step 1 */}
+            <div className="relative bg-white rounded-2xl p-8 shadow-lg text-center">
+              <div className="mb-6">
+                <div className="inline-block text-6xl font-extrabold text-primary-blue mb-4">
+                  01
+                </div>
+                <div className="flex justify-center">
+                  {mounted ? (
+                    <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <Calendar className="w-8 h-8 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-16 h-16" />
+                  )}
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-4">
+                Book Online
+              </h3>
+              <p className="text-neutral-gray leading-relaxed">
+                Choose your service and schedule in 60 seconds. No phone calls,
+                no hassle - just a few clicks and you're done.
+              </p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="relative bg-white rounded-2xl p-8 shadow-lg text-center">
+              <div className="mb-6">
+                <div className="inline-block text-6xl font-extrabold text-primary-blue mb-4">
+                  02
+                </div>
+                <div className="flex justify-center">
+                  {mounted ? (
+                    <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <Users className="w-8 h-8 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-16 h-16" />
+                  )}
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-4">
+                We Clean
+              </h3>
+              <p className="text-neutral-gray leading-relaxed">
+                Our background-checked professionals arrive on time with all
+                supplies. Sit back while we work our magic.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="relative bg-white rounded-2xl p-8 shadow-lg text-center">
+              <div className="mb-6">
+                <div className="inline-block text-6xl font-extrabold text-primary-blue mb-4">
+                  03
+                </div>
+                <div className="flex justify-center">
+                  {mounted ? (
+                    <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <CheckCircle2 className="w-8 h-8 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-16 h-16" />
+                  )}
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-4">
+                Enjoy Your Space
+              </h3>
+              <p className="text-neutral-gray leading-relaxed">
+                Walk into a spotless home. Not satisfied? We'll make it right
+                with our 100% satisfaction guarantee.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 lg:py-32 bg-secondary-light-blue">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-8">
+            {/* Badge */}
+            <div className="flex items-center gap-2">
+              {mounted ? (
+                <Heart className="w-5 h-5 text-primary-blue" />
+              ) : (
+                <IconPlaceholder className="w-5 h-5" />
+              )}
+              <span className="text-sm font-semibold text-primary-blue uppercase tracking-wide">
+                About Us
+              </span>
+            </div>
+
+            {/* Main Heading */}
+            <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
+              Founded on Family & Service
+            </h2>
+
+            {/* Subheading */}
+            <p className="text-2xl font-bold text-primary-blue">
+              Three Brothers. One Mission.
+            </p>
+
+            {/* Body Copy */}
+            <div className="space-y-4 text-neutral-gray leading-relaxed">
+              <p>
+                LordCleaners was born from a simple belief: everyone deserves a
+                clean, peaceful space to call home.
+              </p>
+              <p>
+                Founded by three brothers in Kissimmee, Florida, we saw an
+                opportunity to do things differently. We watched too many people
+                struggle with inconsistent service, missed appointments, and
+                cleaners who treated their work as just another job.
+              </p>
+              <p>
+                We started LordCleaners because we genuinely care. For us,
+                cleaning isn't just about scrubbing floors—it's about creating
+                environments where families can thrive, where stress melts away,
+                and where you can truly relax in your own space.
+              </p>
+              <p>
+                As we grow nationwide, our commitment remains the same: show up
+                on time, deliver exceptional results, and treat every home like
+                it's our own. We're not perfect, but we promise to always put
+                your satisfaction first.
+              </p>
+              <p>
+                This is more than a business to us. It's about serving others
+                and filling the gaps where the industry falls short—one spotless
+                home at a time.
+              </p>
+            </div>
+
+            {/* Stats/Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
+                {mounted ? (
+                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Users className="w-5 h-5 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
+                )}
+                <div>
+                  <div className="text-sm font-semibold text-neutral-dark">
+                    Family-Owned & Operated
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
+                {mounted ? (
+                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
+                )}
+                <div>
+                  <div className="text-sm font-semibold text-neutral-dark">
+                    Nationwide Service
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
+                {mounted ? (
+                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Sparkles className="w-5 h-5 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
+                )}
+                <div>
+                  <div className="text-sm font-semibold text-neutral-dark">
+                    Launching 2025
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* What Sets Us Apart Callout Box */}
+          <div className="mt-16 lg:mt-20 bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
+            <h3 className="text-2xl lg:text-3xl font-extrabold text-neutral-dark mb-8 text-center">
+              What Sets Us Apart
+            </h3>
+            <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+              <div className="text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  {mounted ? (
+                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <CheckCircle2 className="w-6 h-6 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-12 h-12" />
+                  )}
+                </div>
+                <h4 className="text-lg font-bold text-neutral-dark mb-2">
+                  Consistency You Can Count On
+                </h4>
+                <p className="text-neutral-gray text-sm leading-relaxed">
+                  We show up when we say we will, every single time
+                </p>
+              </div>
+              <div className="text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  {mounted ? (
+                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <Heart className="w-6 h-6 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-12 h-12" />
+                  )}
+                </div>
+                <h4 className="text-lg font-bold text-neutral-dark mb-2">
+                  Service from the Heart
+                </h4>
+                <p className="text-neutral-gray text-sm leading-relaxed">
+                  Your satisfaction isn't a metric—it's personal to us
+                </p>
+              </div>
+              <div className="text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  {mounted ? (
+                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <Zap className="w-6 h-6 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-12 h-12" />
+                  )}
+                </div>
+                <h4 className="text-lg font-bold text-neutral-dark mb-2">
+                  Always Improving
+                </h4>
+                <p className="text-neutral-gray text-sm leading-relaxed">
+                  New business means we're hungry to earn your trust and exceed
+                  expectations
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="py-20 lg:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-extrabold text-neutral-dark mb-4">
+              Why Choose LordCleaners
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Fully Insured */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                    <Shield className="w-7 h-7 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Fully Insured
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                Complete peace of mind with comprehensive liability coverage
+              </p>
+            </div>
+
+            {/* Eco-Friendly */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                    <Leaf className="w-7 h-7 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Eco-Friendly
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                Safe, non-toxic products that are tough on dirt, gentle on your
+                home
+              </p>
+            </div>
+
+            {/* Flexible Scheduling */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                    <Clock className="w-7 h-7 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Flexible Scheduling
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                Book same-day or schedule weeks ahead - we work around your life
+              </p>
+            </div>
+
+            {/* Satisfaction Guaranteed */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                    <Award className="w-7 h-7 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Satisfaction Guaranteed
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                Not happy? We'll re-clean for free or refund 100%
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="py-20 lg:py-32 bg-secondary-light-blue">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-extrabold text-neutral-dark mb-4">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                question: "Do I need to provide cleaning supplies?",
+                answer:
+                  "No! We bring all professional-grade equipment and eco-friendly supplies. You don't need to provide anything.",
+              },
+              {
+                question: "How long does a cleaning take?",
+                answer:
+                  "Standard cleaning typically takes 2-3 hours for an average home. Deep cleaning may take 4-6 hours depending on size and condition.",
+              },
+              {
+                question: "What if I'm not satisfied?",
+                answer:
+                  "We offer a 100% satisfaction guarantee. If you're not happy, contact us within 24 hours and we'll re-clean the areas of concern for free.",
+              },
+              {
+                question: "Are your cleaners background-checked?",
+                answer:
+                  "Absolutely. Every team member undergoes thorough background checks and is fully trained in our cleaning protocols.",
+              },
+              {
+                question: "Can I schedule recurring cleanings?",
+                answer:
+                  "Yes! We offer weekly, bi-weekly, and monthly recurring services at discounted rates. You can manage your schedule anytime.",
+              },
+              {
+                question: "What areas do you serve?",
+                answer:
+                  "We currently serve [City/Region]. Enter your zip code during booking to confirm we service your area.",
+              },
+            ].map((faq, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-xl shadow-lg overflow-hidden"
+              >
+                <button
+                  onClick={() => toggleFaq(index)}
+                  className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-secondary-light-blue/50 transition-colors"
+                >
+                  <span className="font-semibold text-neutral-dark pr-4">
+                    {faq.question}
+                  </span>
+                  {mounted ? (
+                    <ChevronDown
+                      className={`w-5 h-5 text-primary-blue flex-shrink-0 transition-transform ${
+                        openFaq === index ? "rotate-180" : ""
+                      }`}
+                    />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                  )}
+                </button>
+                {openFaq === index && (
+                  <div className="px-6 pb-5 text-neutral-gray">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA Section */}
+      <section className="py-20 lg:py-32 bg-gradient-to-br from-primary-blue via-[#4E73E5] to-accent-cyan">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl lg:text-5xl font-extrabold text-white mb-4">
+            Ready for a spotless space?
+          </h2>
+          <p className="text-xl text-white/90 mb-8">
+            Join our launch special and get 20% off your first cleaning
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <button
+              onClick={() => setIsQuoteModalOpen(true)}
+              className="group flex items-center justify-center gap-2 bg-white text-primary-blue px-8 py-4 rounded-full font-bold text-lg hover:bg-white/90 transition-all shadow-lg hover:shadow-xl"
+            >
+              Book Now
+              {mounted ? (
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              ) : (
+                <IconPlaceholder className="w-5 h-5" />
+              )}
+            </button>
+            <button
+              onClick={() => setIsQuoteModalOpen(true)}
+              className="flex items-center justify-center gap-2 bg-transparent text-white px-8 py-4 rounded-full font-bold text-lg border-2 border-white/50 hover:border-white transition-all"
+            >
+              Get Free Quote
+            </button>
+          </div>
+
+          {/* Trust Indicators */}
+          <div className="flex flex-wrap items-center justify-center gap-6 text-white/80 text-sm">
+            <div className="flex items-center gap-2">
+              {mounted ? (
+                <Shield className="w-4 h-4" />
+              ) : (
+                <IconPlaceholder className="w-4 h-4" />
+              )}
+              <span>Fully Insured</span>
+            </div>
+            <div className="flex items-center gap-2">
+              {mounted ? (
+                <CheckCircle2 className="w-4 h-4" />
+              ) : (
+                <IconPlaceholder className="w-4 h-4" />
+              )}
+              <span>100% Satisfaction</span>
+            </div>
+            <div className="flex items-center gap-2">
+              {mounted ? (
+                <Clock className="w-4 h-4" />
+              ) : (
+                <IconPlaceholder className="w-4 h-4" />
+              )}
+              <span>Same-Day Booking</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 mb-12">
+            {/* Column 1: Company Info */}
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                {mounted ? (
+                  <Sparkles className="w-6 h-6 text-primary-blue" />
+                ) : (
+                  <IconPlaceholder className="w-6 h-6" />
+                )}
+                <h3 className="text-xl font-extrabold text-white">
+                  LORDCLEANERS
+                </h3>
+              </div>
+              <p className="text-sm text-gray-400 mb-2 font-medium">
+                Modern cleaning done right.
+              </p>
+              <p className="text-sm text-gray-400 mb-6 leading-relaxed">
+                Professional cleaning services that bring peace and comfort to
+                your home. We hire trained, professional cleaners to ensure
+                exceptional results. Family-owned, nationwide service.
+              </p>
+              {/* Social Media Icons */}
+              <div className="flex gap-4">
+                <a
+                  href="#"
+                  aria-label="Facebook"
+                  className="w-10 h-10 bg-gray-800 hover:bg-primary-blue rounded-full flex items-center justify-center transition-colors"
+                >
+                  {mounted ? (
+                    <Facebook className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5" />
+                  )}
+                </a>
+                <a
+                  href="#"
+                  aria-label="Instagram"
+                  className="w-10 h-10 bg-gray-800 hover:bg-primary-blue rounded-full flex items-center justify-center transition-colors"
+                >
+                  {mounted ? (
+                    <Instagram className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5" />
+                  )}
+                </a>
+                <a
+                  href="#"
+                  aria-label="Twitter"
+                  className="w-10 h-10 bg-gray-800 hover:bg-primary-blue rounded-full flex items-center justify-center transition-colors"
+                >
+                  {mounted ? (
+                    <Twitter className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5" />
+                  )}
+                </a>
+              </div>
+            </div>
+
+            {/* Column 2: Quick Links */}
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wide text-white mb-4">
+                Quick Links
+              </h4>
+              <ul className="space-y-3">
+                <li>
+                  <a
+                    href="#services"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    Services
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#how-it-works"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#about"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    About Us
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#faq"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    FAQ
+                  </a>
+                </li>
+                <li>
+                  <button
+                    onClick={() => setIsQuoteModalOpen(true)}
+                    className="text-sm hover:text-primary-blue transition-colors text-left"
+                  >
+                    Get Free Quote
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Contact Info */}
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wide text-white mb-4">
+                Contact Us
+              </h4>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  {mounted ? (
+                    <Mail className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                  )}
+                  <a
+                    href="mailto:lordkiqs@gmail.com"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    lordkiqs@gmail.com
+                  </a>
+                </li>
+                <li className="flex items-start gap-3">
+                  {mounted ? (
+                    <Phone className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                  )}
+                  <a
+                    href="tel:+1407-536-7428"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    (407) 536-7428
+                  </a>
+                </li>
+                <li className="flex items-start gap-3">
+                  {mounted ? (
+                    <MapPin className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                  )}
+                  <span className="text-sm">Kissimmee, FL & Nationwide</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  {mounted ? (
+                    <Clock className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                  ) : (
+                    <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                  )}
+                  <span className="text-sm">Mon-Sat: 8AM - 6PM</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="border-t border-gray-700 pt-8">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+              <p>© 2025 LordCleaners. All rights reserved.</p>
+              <div className="flex gap-6">
+                <a
+                  href="#"
+                  className="hover:text-primary-blue transition-colors"
+                >
+                  Privacy Policy
+                </a>
+                <a
+                  href="#"
+                  className="hover:text-primary-blue transition-colors"
+                >
+                  Terms of Service
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Service Detail Modal */}
+      {selectedServiceType && (
+        <ServiceDetailModal
+          isOpen={isServiceModalOpen}
+          onClose={() => {
+            setIsServiceModalOpen(false);
+            setSelectedServiceType(null);
+          }}
+          serviceType={selectedServiceType}
+          onGetQuote={(serviceType) => {
+            // Map service type to QuoteModal format
+            const serviceMap: Record<string, string> = {
+              standard: "Standard Cleaning",
+              deep: "Deep Cleaning",
+              moveInOut: "Move In/Out Cleaning",
+            };
+            setPreSelectedService(serviceMap[serviceType] || "");
+            setIsQuoteModalOpen(true);
+          }}
+        />
+      )}
+
+      {/* Quote Modal */}
+      <QuoteModal
+        isOpen={isQuoteModalOpen}
+        onClose={() => {
+          setIsQuoteModalOpen(false);
+          setPreSelectedService("");
+        }}
+        preSelectedService={preSelectedService}
+      />
+    </div>
+  );
+}
