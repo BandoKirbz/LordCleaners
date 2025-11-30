@@ -81,8 +81,16 @@ const ServiceDetailModal = ({
   const serviceConfig = {
     standard: {
       name: "Standard Cleaning",
-      price: "$89",
+      price: "$120",
       tagline: "Perfect for regular maintenance",
+      pricingGuide: [
+        { size: "1 Bed / 1 Bath", price: "$120-160" },
+        { size: "2 Bed / 1-2 Bath", price: "$160-210" },
+        { size: "3 Bed / 2 Bath", price: "$220-280" },
+        { size: "Larger Homes (3+ bed)", price: "$280-350+" },
+      ],
+      pricingNote:
+        "Actual price depends on home size, condition, and specific needs",
       icon: Sparkles,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -169,8 +177,15 @@ const ServiceDetailModal = ({
     },
     deep: {
       name: "Deep Cleaning",
-      price: "$159",
+      price: "$280",
       tagline: "Ideal for seasonal refresh",
+      pricingGuide: [
+        { size: "Small apartments/homes", price: "$280-320" },
+        { size: "Medium homes (1,500-2,000 sqft)", price: "$320-380" },
+        { size: "Large homes (2,000+ sqft)", price: "$380-500+" },
+      ],
+      pricingNote:
+        "Deep cleaning takes 4-6 hours depending on size and condition",
       icon: Zap,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -243,8 +258,15 @@ const ServiceDetailModal = ({
     },
     moveInOut: {
       name: "Move In/Out Cleaning",
-      price: "$249",
+      price: "$350",
       tagline: "Stress-free moving experience",
+      pricingGuide: [
+        { size: "1-2 Bedroom", price: "$350-450" },
+        { size: "3 Bedroom", price: "$450-550" },
+        { size: "4+ Bedroom or Large Homes", price: "$550-750+" },
+      ],
+      pricingNote:
+        "Property must be completely empty. Price includes complete deep cleaning of entire property.",
       icon: HomeIcon,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -452,6 +474,37 @@ const ServiceDetailModal = ({
               ))}
             </div>
           </section>
+
+          {/* Pricing Guide Section */}
+          {service.pricingGuide && (
+            <section>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-6">
+                Pricing Guide
+              </h3>
+              <div className="bg-gray-50 rounded-xl p-6 border-2 border-neutral-light">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  {service.pricingGuide.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between p-3 bg-white rounded-lg border border-neutral-light"
+                    >
+                      <span className="text-sm font-medium text-neutral-dark">
+                        {item.size}
+                      </span>
+                      <span className="text-lg font-bold text-primary-blue">
+                        {item.price}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {service.pricingNote && (
+                  <p className="text-sm text-neutral-gray italic mt-4">
+                    {service.pricingNote}
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Footer/CTA Section */}
