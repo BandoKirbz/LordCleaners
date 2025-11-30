@@ -25,6 +25,8 @@ import {
   Facebook,
   Instagram,
   Twitter,
+  X,
+  Menu,
 } from "lucide-react";
 
 export default function Home() {
@@ -36,13 +38,52 @@ export default function Home() {
     "standard" | "deep" | "moveInOut" | null
   >(null);
   const [preSelectedService, setPreSelectedService] = useState<string>("");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (
+        isMobileMenuOpen &&
+        !target.closest("nav") &&
+        !target.closest("button[aria-label='Toggle mobile menu']")
+      ) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    if (isMobileMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      // Prevent body scroll when mobile menu is open
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const handleMobileNavClick = (sectionId: string) => {
+    setIsMobileMenuOpen(false);
+    // Small delay to allow menu to close before scrolling
+    setTimeout(() => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 100);
   };
 
   // Render placeholder during SSR to prevent hydration mismatches
@@ -109,26 +150,64 @@ export default function Home() {
             </button>
 
             {/* Mobile Hamburger */}
-            <button className="md:hidden text-neutral-dark">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="md:hidden text-neutral-dark p-2 hover:bg-neutral-light rounded-lg transition-colors"
+              aria-label="Toggle mobile menu"
+              aria-expanded={isMobileMenuOpen}
+            >
               {mounted ? (
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
+                isMobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )
               ) : (
                 <div className="w-6 h-6" aria-hidden="true" />
               )}
             </button>
           </div>
+
+          {/* Mobile Menu Dropdown */}
+          {isMobileMenuOpen && (
+            <div className="md:hidden border-t border-neutral-light bg-white animate-slideDown">
+              <div className="px-4 py-4 space-y-1">
+                <button
+                  onClick={() => handleMobileNavClick("services")}
+                  className="w-full text-left px-4 py-3 text-neutral-gray hover:text-neutral-dark hover:bg-secondary-light-blue rounded-lg transition-colors font-medium"
+                >
+                  Services
+                </button>
+                <button
+                  onClick={() => handleMobileNavClick("how-it-works")}
+                  className="w-full text-left px-4 py-3 text-neutral-gray hover:text-neutral-dark hover:bg-secondary-light-blue rounded-lg transition-colors font-medium"
+                >
+                  How It Works
+                </button>
+                <button
+                  onClick={() => handleMobileNavClick("about")}
+                  className="w-full text-left px-4 py-3 text-neutral-gray hover:text-neutral-dark hover:bg-secondary-light-blue rounded-lg transition-colors font-medium"
+                >
+                  About
+                </button>
+                <button
+                  onClick={() => handleMobileNavClick("faq")}
+                  className="w-full text-left px-4 py-3 text-neutral-gray hover:text-neutral-dark hover:bg-secondary-light-blue rounded-lg transition-colors font-medium"
+                >
+                  FAQ
+                </button>
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsQuoteModalOpen(true);
+                  }}
+                  className="w-full mt-2 px-4 py-3 bg-primary-blue text-white rounded-lg font-bold hover:bg-primary-blue-hover transition-all shadow-lg"
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </nav>
 
