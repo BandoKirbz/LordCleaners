@@ -8,6 +8,7 @@ import {
   Home as HomeIcon,
   CheckCircle2,
   ArrowRight,
+  Leaf,
 } from "lucide-react";
 
 interface ServiceDetailModalProps {
@@ -418,6 +419,56 @@ const ServiceDetailModal = ({
                   </div>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Our Eco-Friendly Approach Section */}
+          <section>
+            <h3 className="text-2xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
+              <Leaf className="w-6 h-6 text-green-600" />
+              <span>Our Eco-Friendly Approach</span>
+            </h3>
+            <div className="bg-green-50 rounded-xl p-6 border-2 border-green-100">
+              <p className="text-neutral-gray mb-4 leading-relaxed">
+                We use exclusively premium, all-natural cleaning products for this
+                service:
+              </p>
+              <ul className="space-y-2 mb-4">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-neutral-gray text-sm">
+                    100% biodegradable formulations
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-neutral-gray text-sm">
+                    Plant-based, non-toxic ingredients
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-neutral-gray text-sm">
+                    Safe for children, pets, and sensitive individuals
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-neutral-gray text-sm">
+                    Powerful cleaning without harsh chemical fumes
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                  <span className="text-neutral-gray text-sm">
+                    Environmentally responsible disposal
+                  </span>
+                </li>
+              </ul>
+              <p className="text-neutral-gray leading-relaxed">
+                You get the same spotless results with peace of mind that your
+                home is truly clean—and healthy.
+              </p>
             </div>
           </section>
 

@@ -28,6 +28,9 @@ import {
   Twitter,
   X,
   Menu,
+  Globe,
+  Recycle,
+  Sprout,
 } from "lucide-react";
 
 export default function Home() {
@@ -243,15 +246,27 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Column */}
             <div className="space-y-8">
-              {/* Availability Badge */}
-              <div className="flex items-center gap-2">
-                <div className="relative">
-                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                  <div className="absolute inset-0 w-3 h-3 bg-green-500 rounded-full animate-ping opacity-75"></div>
+              {/* Availability Badges */}
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <div className="relative">
+                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <div className="absolute inset-0 w-3 h-3 bg-green-500 rounded-full animate-ping opacity-75"></div>
+                  </div>
+                  <span className="text-sm font-medium text-neutral-gray">
+                    ✨ Available in Your Area
+                  </span>
                 </div>
-                <span className="text-sm font-medium text-neutral-gray">
-                  ✨ Available in Your Area
-                </span>
+                <div className="flex items-center gap-2 bg-green-100 text-green-800 rounded-full px-3 py-1">
+                  {mounted ? (
+                    <Leaf className="w-3 h-3 text-green-600" />
+                  ) : (
+                    <IconPlaceholder className="w-3 h-3" />
+                  )}
+                  <span className="text-xs font-semibold">
+                    100% Non-Toxic Products
+                  </span>
+                </div>
               </div>
 
               {/* Main Headline */}
@@ -265,11 +280,9 @@ export default function Home() {
 
               {/* Subheadline */}
               <p className="text-xl text-neutral-gray leading-relaxed">
-                Professional cleaning done right. Book online in 60 seconds, sit
-                back, and let our trained cleaners handle the rest.{" "}
-                <span className="text-primary-blue font-semibold">
-                  No scrubbing required.
-                </span>
+                Premium eco-friendly cleaning done right. All-natural, non-toxic
+                products that deliver spotless results while protecting your
+                family and the planet. Book online in 60 seconds.
               </p>
 
               {/* Trust Badges */}
@@ -308,6 +321,18 @@ export default function Home() {
                   </div>
                   <span className="text-sm font-medium text-neutral-dark">
                     Same-Day Booking
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
+                  <div className="p-1.5 rounded-lg bg-green-50 group-hover/badge:bg-green-100 transition-colors">
+                    {mounted ? (
+                      <Leaf className="w-4 h-4 text-green-600 group-hover/badge:scale-110 transition-transform" />
+                    ) : (
+                      <IconPlaceholder className="w-4 h-4" />
+                    )}
+                  </div>
+                  <span className="text-sm font-medium text-neutral-dark">
+                    100% Eco-Friendly
                   </span>
                 </div>
               </div>
@@ -466,6 +491,7 @@ export default function Home() {
                   "Kitchen and bathroom cleaning",
                   "Trash removal and surface wiping",
                   "Perfect for regular maintenance",
+                  "✓ 100% eco-friendly products used throughout",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -511,6 +537,7 @@ export default function Home() {
                   "Inside appliances and cabinets",
                   "Baseboards, blinds, and fixtures",
                   "Ideal for seasonal refresh",
+                  "✓ All-natural products, even for tough jobs",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -556,6 +583,7 @@ export default function Home() {
                   "All surfaces detailed and sanitized",
                   "Ready for new occupants",
                   "Stress-free moving experience",
+                  "✓ Chemical-free cleaning, ready for move-in",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -925,6 +953,207 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Our Eco-Friendly Promise Section */}
+      <section className="py-20 lg:py-32 bg-green-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left Column - Content */}
+            <div className="space-y-6">
+              {/* Badge */}
+              <div className="flex items-center gap-2">
+                {mounted ? (
+                  <Leaf className="w-5 h-5 text-green-600" />
+                ) : (
+                  <IconPlaceholder className="w-5 h-5" />
+                )}
+                <span className="text-sm font-semibold text-green-800 bg-green-100 px-3 py-1 rounded-full uppercase tracking-wide">
+                  Our Eco-Friendly Promise
+                </span>
+              </div>
+
+              {/* Heading */}
+              <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
+                Premium Clean, Zero Compromise
+              </h2>
+
+              {/* Subheading */}
+              <p className="text-2xl font-bold text-green-700">
+                Powerful Results. Planet-Friendly Approach.
+              </p>
+
+              {/* Body Text */}
+              <div className="space-y-4 text-neutral-gray leading-relaxed">
+                <p>
+                  At LordCleaners, we believe you shouldn't have to choose
+                  between a spotless home and a healthy planet. That's why we've
+                  committed to using only premium, eco-conscious cleaning
+                  solutions.
+                </p>
+
+                <div>
+                  <h3 className="font-bold text-neutral-dark mb-2">
+                    Our Products:
+                  </h3>
+                  <ul className="space-y-2 text-sm">
+                    <li className="flex items-start gap-2">
+                      {mounted ? (
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                      ) : (
+                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                      )}
+                      <span>100% biodegradable formulations</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {mounted ? (
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                      ) : (
+                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                      )}
+                      <span>All-natural, plant-based ingredients</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {mounted ? (
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                      ) : (
+                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                      )}
+                      <span>Zero harsh chemicals or toxic fumes</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {mounted ? (
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                      ) : (
+                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                      )}
+                      <span>Non-toxic and safe for children and pets</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {mounted ? (
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                      ) : (
+                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                      )}
+                      <span>EPA Safer Choice certified</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      {mounted ? (
+                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
+                      ) : (
+                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                      )}
+                      <span>Cruelty-free and ethically sourced</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <p>
+                  <strong className="text-neutral-dark">
+                    What This Means for You:
+                  </strong>{" "}
+                  You get the same powerful, spotless results without exposing
+                  your family to harmful chemicals. No toxic residue on
+                  surfaces. No harsh fumes lingering after we leave. Just a
+                  beautifully clean, healthy home.
+                </p>
+
+                <p>
+                  It's premium cleaning the way it should be—effective, safe,
+                  and environmentally responsible.
+                </p>
+              </div>
+
+              {/* CTA Button */}
+              <button
+                onClick={() => setIsQuoteModalOpen(true)}
+                className="group flex items-center gap-2 bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
+              >
+                Get Free Quote
+                {mounted ? (
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                ) : (
+                  <IconPlaceholder className="w-5 h-5" />
+                )}
+              </button>
+            </div>
+
+            {/* Right Column - Icon Grid */}
+            <div className="grid grid-cols-2 gap-4 lg:gap-6">
+              {/* Icon Card 1: 100% Natural */}
+              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <Leaf className="w-8 h-8 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
+                )}
+                <h4 className="font-bold text-neutral-dark">100% Natural</h4>
+              </div>
+
+              {/* Icon Card 2: Biodegradable */}
+              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <Droplets className="w-8 h-8 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
+                )}
+                <h4 className="font-bold text-neutral-dark">Biodegradable</h4>
+              </div>
+
+              {/* Icon Card 3: Family Safe */}
+              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <Heart className="w-8 h-8 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
+                )}
+                <h4 className="font-bold text-neutral-dark">Family Safe</h4>
+              </div>
+
+              {/* Icon Card 4: Non-Toxic */}
+              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <Shield className="w-8 h-8 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
+                )}
+                <h4 className="font-bold text-neutral-dark">Non-Toxic</h4>
+              </div>
+
+              {/* Icon Card 5: Plant-Based */}
+              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <Sprout className="w-8 h-8 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
+                )}
+                <h4 className="font-bold text-neutral-dark">Plant-Based</h4>
+              </div>
+
+              {/* Icon Card 6: Pet Friendly */}
+              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                    <Heart className="w-8 h-8 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
+                )}
+                <h4 className="font-bold text-neutral-dark">Pet Friendly</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us Section */}
       <section className="py-20 lg:py-32 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -934,7 +1163,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Houston's Trusted Cleaners */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
               <div className="flex justify-center mb-4">
@@ -974,23 +1203,84 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Eco-Friendly */}
+            {/* Premium Eco-Friendly Products */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
               <div className="flex justify-center mb-4">
                 {mounted ? (
-                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                    <Leaf className="w-7 h-7 text-primary-blue" />
+                  <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center">
+                    <Leaf className="w-7 h-7 text-green-600" />
                   </div>
                 ) : (
                   <IconPlaceholder className="w-14 h-14" />
                 )}
               </div>
               <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Eco-Friendly
+                Premium Eco-Friendly Products
               </h3>
               <p className="text-sm text-neutral-gray">
-                Safe, non-toxic products that are tough on dirt, gentle on your
-                home
+                We exclusively use all-natural, non-toxic, 100% biodegradable
+                cleaning products. Safe for your family, pets, and the planet.
+              </p>
+            </div>
+
+            {/* Premium Service Standards */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                    <Award className="w-7 h-7 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Premium Service, Every Time
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                Professional-grade equipment, meticulous attention to detail,
+                and cleaners who take pride in their work. We deliver
+                excellence.
+              </p>
+            </div>
+
+            {/* Health-Conscious Cleaning */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center">
+                    <Heart className="w-7 h-7 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Health-Conscious Cleaning
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                No toxic fumes, no harsh chemicals, no respiratory irritants.
+                You can breathe easy the moment we're done—literally.
+              </p>
+            </div>
+
+            {/* Environmentally Responsible */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center">
+                    <Globe className="w-7 h-7 text-green-600" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Eco-Conscious Cleanliness
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                100% biodegradable products that break down naturally without
+                harming waterways or ecosystems. Clean homes, clean planet.
               </p>
             </div>
 
@@ -1080,6 +1370,27 @@ export default function Home() {
                 question: "What areas do you serve?",
                 answer:
                   "We proudly serve Houston, TX and surrounding areas. Enter your zip code during booking to confirm we service your area.",
+              },
+              {
+                question: "What cleaning products do you use?",
+                answer:
+                  "We use exclusively premium, eco-friendly cleaning products. All of our products are 100% biodegradable, plant-based, non-toxic, and free from harsh chemicals. They're safe for your family, pets, and the environment while delivering powerful, spotless results. We believe you shouldn't have to compromise between a clean home and a healthy home.",
+              },
+              {
+                question: "Are your products safe for pets and children?",
+                answer:
+                  "Absolutely! Our all-natural, non-toxic products are completely safe for children and pets. Unlike harsh chemical cleaners, our eco-friendly solutions have no toxic fumes or residue. Your family can safely use all surfaces immediately after we're done cleaning.",
+              },
+              {
+                question:
+                  "Do eco-friendly products clean as well as regular cleaners?",
+                answer:
+                  "Yes! Our premium biodegradable products deliver the same spotless, powerful results as harsh chemical cleaners—just without the toxins. We've carefully selected professional-grade, plant-based solutions that are tough on dirt but gentle on your home and health.",
+              },
+              {
+                question: "Do I need to leave the house after you clean?",
+                answer:
+                  "No! One of the best benefits of our eco-friendly approach is that you don't need to vacate during or after cleaning. There are no harsh fumes or toxic residue—just fresh, clean air and spotless surfaces you can use immediately.",
               },
             ].map((faq, index) => (
               <div
@@ -1195,9 +1506,10 @@ export default function Home() {
                 Modern cleaning done right.
               </p>
               <p className="text-sm text-gray-400 mb-6 leading-relaxed">
-                Professional cleaning services that bring peace and comfort to
-                your home. We hire trained, professional cleaners to ensure
-                exceptional results. Family-owned, serving Houston and
+                Professional cleaning services with premium eco-friendly
+                products. We use 100% biodegradable, non-toxic solutions that
+                bring peace and comfort to your home while protecting your
+                family and the planet. Family-owned, serving Houston and
                 surrounding areas.
               </p>
               {/* Social Media Icons */}

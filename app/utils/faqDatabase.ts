@@ -382,6 +382,60 @@ export const faqs: FAQ[] = [
     keywords: ["gift certificate", "gift card", "present", "gift"],
     category: "general",
   },
+  // ECO-FRIENDLY PRODUCTS
+  {
+    id: 29,
+    question: "What cleaning products do you use?",
+    answer:
+      "We use exclusively premium, eco-friendly products! All of our cleaning solutions are 100% biodegradable, plant-based, non-toxic, and free from harsh chemicals. They're safe for your family, pets, and the planet while delivering powerful, spotless results. 🌿",
+    keywords: [
+      "products",
+      "cleaning products",
+      "what do you use",
+      "chemicals",
+      "eco friendly",
+      "green",
+      "natural",
+      "biodegradable",
+      "safe",
+    ],
+    category: "supplies",
+  },
+  {
+    id: 30,
+    question: "Are your products safe for my pets and kids?",
+    answer:
+      "Absolutely! Our all-natural, non-toxic products are completely safe for children and pets. No harsh fumes, no toxic residue—just a beautifully clean home. Your family can safely use all surfaces immediately after cleaning. 🐾👶",
+    keywords: [
+      "safe",
+      "pets",
+      "kids",
+      "children",
+      "animals",
+      "dog",
+      "cat",
+      "baby",
+      "toddler",
+      "non-toxic",
+      "toxic",
+    ],
+    category: "supplies",
+  },
+  {
+    id: 31,
+    question: "Do eco-friendly products work as well?",
+    answer:
+      "Yes! Our premium biodegradable products deliver the same powerful, spotless results as harsh chemical cleaners—without the toxins. We've selected professional-grade, plant-based solutions that are tough on dirt but gentle on your home. ✨",
+    keywords: [
+      "eco friendly work",
+      "effective",
+      "as good",
+      "work well",
+      "powerful",
+      "do they work",
+    ],
+    category: "supplies",
+  },
 ];
 
 // Quick reply questions for initial state
@@ -402,5 +456,6 @@ export const popularFAQs = [
   faqs.find((f) => f.id === 11)!,
   faqs.find((f) => f.id === 15)!,
   faqs.find((f) => f.id === 20)!,
+  faqs.find((f) => f.id === 29)!, // Eco-friendly products
 ];
 
