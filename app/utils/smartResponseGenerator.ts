@@ -14,6 +14,7 @@ export interface BotResponse {
   suggestedQuestions?: string[];
   showQuoteButton?: boolean;
   emoji?: string;
+  showQuickReplies?: boolean;
 }
 
 /**
