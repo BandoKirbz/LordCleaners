@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import QuoteModal from "./components/QuoteModal";
 import ServiceDetailModal from "./components/ServiceDetailModal";
+import ChatbotWidget from "./components/ChatbotWidget";
 import {
   Sparkles,
   Shield,
@@ -336,7 +337,8 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-gray">
                 <span className="flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-accent-gold" />
-                  Grand Opening: Starting at $71
+                  Starting at $120 • Recurring discounts available • No hidden
+                  fees
                 </span>
                 <span>•</span>
                 <span>No hidden fees</span>
@@ -408,15 +410,15 @@ export default function Home() {
                     🎉
                   </span>
                   <span className="text-sm font-bold text-neutral-dark">
-                    Launch Special
+                    Grand Opening
                   </span>
                 </div>
                 <div className="text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
-                  20% OFF
+                  15% OFF
                 </div>
                 <div className="text-xs text-neutral-gray flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-accent-gold" />
-                  First 50 Customers
+                  First Clean Only
                 </div>
               </div>
 
@@ -456,7 +458,7 @@ export default function Home() {
                 Standard Cleaning
               </h3>
               <p className="text-2xl font-extrabold text-primary-blue mb-6">
-                Starting at $89
+                Starting at $120
               </p>
               <ul className="space-y-3 mb-6">
                 {[
@@ -501,7 +503,7 @@ export default function Home() {
                 Deep Cleaning
               </h3>
               <p className="text-2xl font-extrabold text-primary-blue mb-6">
-                Starting at $159
+                Starting at $280
               </p>
               <ul className="space-y-3 mb-6">
                 {[
@@ -546,7 +548,7 @@ export default function Home() {
                 Move In/Out Cleaning
               </h3>
               <p className="text-2xl font-extrabold text-primary-blue mb-6">
-                Starting at $249
+                Starting at $350
               </p>
               <ul className="space-y-3 mb-6">
                 {[
@@ -585,6 +587,76 @@ export default function Home() {
               View All Services
               {mounted && <ArrowRight className="w-5 h-5" />}
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Recurring Discount Section */}
+      <section className="py-20 lg:py-32 bg-secondary-light-blue">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-white to-secondary-light-blue rounded-2xl p-8 lg:p-12 border-2 border-primary-blue/20 shadow-xl">
+            <div className="flex items-start gap-4 mb-6">
+              {mounted ? (
+                <div className="w-16 h-16 bg-primary-blue rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Calendar className="w-8 h-8 text-white" />
+                </div>
+              ) : (
+                <IconPlaceholder className="w-16 h-16 flex-shrink-0" />
+              )}
+              <div className="flex-1">
+                <h2 className="text-3xl font-extrabold text-neutral-dark mb-2">
+                  Save with Recurring Service
+                </h2>
+                <p className="text-lg text-neutral-gray mb-6">
+                  Book weekly, bi-weekly, or monthly cleaning and save 15-20% on
+                  every visit. Lock in consistent service and lower prices.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="bg-white rounded-xl p-4 border-2 border-neutral-light">
+                <div className="text-sm text-neutral-gray mb-1">One-Time</div>
+                <div className="text-2xl font-bold text-neutral-dark mb-1">
+                  Standard Rates
+                </div>
+                <div className="text-xs text-neutral-gray">Pay as you go</div>
+              </div>
+              <div className="bg-white rounded-xl p-4 border-2 border-neutral-light">
+                <div className="text-sm text-neutral-gray mb-1">Weekly</div>
+                <div className="text-2xl font-bold text-primary-blue mb-1">
+                  Save 20%
+                </div>
+                <div className="text-xs text-neutral-gray">
+                  Best value for regular maintenance
+                </div>
+              </div>
+              <div className="bg-white rounded-xl p-4 border-2 border-neutral-light">
+                <div className="text-sm text-neutral-gray mb-1">Bi-Weekly</div>
+                <div className="text-2xl font-bold text-neutral-dark mb-1">
+                  Save 18%
+                </div>
+                <div className="text-xs text-neutral-gray">
+                  Perfect balance of frequency and savings
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 items-center justify-between pt-4 border-t border-neutral-light">
+              <div className="text-sm text-neutral-gray">
+                <span className="font-semibold text-neutral-dark">
+                  Monthly:
+                </span>{" "}
+                Save 15% • All recurring services include priority scheduling
+              </div>
+              <button
+                onClick={() => setIsQuoteModalOpen(true)}
+                className="flex items-center gap-2 bg-primary-blue text-white px-6 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl whitespace-nowrap"
+              >
+                Ask About Recurring Discounts
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -719,7 +791,7 @@ export default function Home() {
                 clean, peaceful space to call home.
               </p>
               <p>
-                Founded by three brothers in Kissimmee, Florida, we saw an
+                Founded by three brothers in Houston, Texas, we saw an
                 opportunity to do things differently. We watched too many people
                 struggle with inconsistent service, missed appointments, and
                 cleaners who treated their work as just another job.
@@ -731,10 +803,10 @@ export default function Home() {
                 and where you can truly relax in your own space.
               </p>
               <p>
-                As we grow nationwide, our commitment remains the same: show up
-                on time, deliver exceptional results, and treat every home like
-                it's our own. We're not perfect, but we promise to always put
-                your satisfaction first.
+                As we serve Houston and surrounding areas, our commitment
+                remains the same: show up on time, deliver exceptional results,
+                and treat every home like it's our own. We're not perfect, but
+                we promise to always put your satisfaction first.
               </p>
               <p>
                 This is more than a business to us. It's about serving others
@@ -769,7 +841,7 @@ export default function Home() {
                 )}
                 <div>
                   <div className="text-sm font-semibold text-neutral-dark">
-                    Nationwide Service
+                    Houston & Surrounding Areas
                   </div>
                 </div>
               </div>
@@ -862,7 +934,27 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {/* Houston's Trusted Cleaners */}
+            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
+              <div className="flex justify-center mb-4">
+                {mounted ? (
+                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                    <MapPin className="w-7 h-7 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-14 h-14" />
+                )}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-dark mb-2">
+                Houston's Trusted Cleaners
+              </h3>
+              <p className="text-sm text-neutral-gray">
+                Proudly serving Houston and surrounding areas with professional,
+                reliable cleaning services tailored to Texas homes.
+              </p>
+            </div>
+
             {/* Fully Insured */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
               <div className="flex justify-center mb-4">
@@ -955,6 +1047,11 @@ export default function Home() {
           <div className="space-y-4">
             {[
               {
+                question: "How much does cleaning cost?",
+                answer:
+                  "Our standard cleaning starts at $120 for a 1-bedroom apartment. Prices vary based on home size, number of bathrooms, and service type. Most 3-bedroom homes range from $220-280 for standard cleaning. Request a free quote for an exact price based on your specific needs.",
+              },
+              {
                 question: "Do I need to provide cleaning supplies?",
                 answer:
                   "No! We bring all professional-grade equipment and eco-friendly supplies. You don't need to provide anything.",
@@ -967,7 +1064,7 @@ export default function Home() {
               {
                 question: "What if I'm not satisfied?",
                 answer:
-                  "We offer a 100% satisfaction guarantee. If you're not happy, contact us within 24 hours and we'll re-clean the areas of concern for free.",
+                  "We offer a 100% satisfaction guarantee. If you're not happy, contact us within 24 hours and we'll re-clean the areas of concern for free. We're committed to your satisfaction in Houston and surrounding areas.",
               },
               {
                 question: "Are your cleaners background-checked?",
@@ -977,12 +1074,12 @@ export default function Home() {
               {
                 question: "Can I schedule recurring cleanings?",
                 answer:
-                  "Yes! We offer weekly, bi-weekly, and monthly recurring services at discounted rates. You can manage your schedule anytime.",
+                  "Yes! We offer weekly, bi-weekly, and monthly recurring services with discounts up to 20%. Book weekly service and save 20%, bi-weekly saves 18%, and monthly saves 15%. You can manage your schedule anytime.",
               },
               {
                 question: "What areas do you serve?",
                 answer:
-                  "We currently serve [City/Region]. Enter your zip code during booking to confirm we service your area.",
+                  "We proudly serve Houston, TX and surrounding areas. Enter your zip code during booking to confirm we service your area.",
               },
             ].map((faq, index) => (
               <div
@@ -1024,7 +1121,8 @@ export default function Home() {
             Ready for a spotless space?
           </h2>
           <p className="text-xl text-white/90 mb-8">
-            Join our launch special and get 20% off your first cleaning
+            Book your first clean and get 15% off • Recurring service discounts
+            available
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -1099,7 +1197,8 @@ export default function Home() {
               <p className="text-sm text-gray-400 mb-6 leading-relaxed">
                 Professional cleaning services that bring peace and comfort to
                 your home. We hire trained, professional cleaners to ensure
-                exceptional results. Family-owned, nationwide service.
+                exceptional results. Family-owned, serving Houston and
+                surrounding areas.
               </p>
               {/* Social Media Icons */}
               <div className="flex gap-4">
@@ -1226,7 +1325,9 @@ export default function Home() {
                   ) : (
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
-                  <span className="text-sm">Kissimmee, FL & Nationwide</span>
+                  <span className="text-sm">
+                    Houston, TX & Surrounding Areas
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   {mounted ? (
@@ -1294,6 +1395,9 @@ export default function Home() {
         }}
         preSelectedService={preSelectedService}
       />
+
+      {/* Chatbot Widget */}
+      <ChatbotWidget onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
     </div>
   );
 }
