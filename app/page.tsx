@@ -255,7 +255,7 @@ export default function Home() {
                     <div className="absolute inset-0 w-3 h-3 bg-green-500 rounded-full animate-ping opacity-75"></div>
                   </div>
                   <span className="text-sm font-medium text-neutral-gray">
-                    ✨ Available in Your Area
+                    Available in Your Area
                   </span>
                 </div>
                 <div className="flex items-center gap-2 bg-green-100 text-green-800 rounded-full px-3 py-1">
@@ -1600,7 +1600,7 @@ export default function Home() {
                 )}
                 <div>
                   <div className="text-sm font-semibold text-neutral-dark">
-                    Launching 2025
+                    EST 2025
                   </div>
                 </div>
               </div>
@@ -1699,7 +1699,7 @@ export default function Home() {
               {
                 question: "What if I'm not satisfied with the cleaning?",
                 answer:
-                  "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right. 🌟",
+                  "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right.",
               },
               {
                 question: "Are your cleaners background-checked?",
@@ -1736,6 +1736,11 @@ export default function Home() {
                 question: "Do I need to leave the house after you clean?",
                 answer:
                   "No! One of the best benefits of our eco-friendly approach is that you don't need to vacate during or after cleaning. There are no harsh fumes or toxic residue—just fresh, clean air and spotless surfaces you can use immediately.",
+              },
+              {
+                question: "What is your cancellation policy?",
+                answer:
+                  "We understand plans change! If you need to cancel or reschedule your appointment, we kindly ask for 48 hours advance notice. Cancellations made with less than 48 hours notice will incur a $40 fee. Same-day cancellations will be charged the full $40 fee. To avoid fees, please contact us as soon as you know you need to reschedule - we're always happy to find a new time that works for you!",
               },
             ].map((faq, index) => (
               <div
@@ -2002,9 +2007,19 @@ export default function Home() {
           <div className="border-t border-gray-700 mt-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
               <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p className="text-sm text-gray-400">
-                  © 2025 LordCleaners. All rights reserved.
-                </p>
+                <div className="flex flex-col gap-2">
+                  <p className="text-sm text-gray-400">
+                    © 2025 LordServices LLC. All rights reserved.
+                  </p>
+                  <p className="text-xs text-gray-500 max-w-2xl">
+                    All services subject to our cancellation policy and terms of
+                    service. Estimates provided sight-unseen are based on
+                    information provided and may be adjusted upon arrival if
+                    home condition differs significantly from description.
+                    Additional charges require customer approval before
+                    proceeding.
+                  </p>
+                </div>
                 <div className="flex items-center gap-6">
                   <a
                     href="#privacy"
