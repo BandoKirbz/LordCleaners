@@ -19,16 +19,44 @@ export interface BotResponse {
 
 /**
  * Check if input matches a conversational response
+ * Only matches if it's clearly conversational, not a question
  */
 function checkConversationalResponse(
   input: string
 ): ConversationalResponse | null {
   const lowerInput = input.toLowerCase().trim();
+  
+  // Don't treat questions as conversational - let FAQ matching handle them
+  const isQuestion = lowerInput.includes('?') || 
+                     lowerInput.startsWith('what') || 
+                     lowerInput.startsWith('how') || 
+                     lowerInput.startsWith('when') || 
+                     lowerInput.startsWith('where') || 
+                     lowerInput.startsWith('why') || 
+                     lowerInput.startsWith('do you') ||
+                     lowerInput.startsWith('can you') ||
+                     lowerInput.startsWith('are you') ||
+                     lowerInput.startsWith('is the') ||
+                     lowerInput.startsWith('does');
+  
+  if (isQuestion) {
+    return null; // Let FAQ matching handle questions
+  }
 
+  // Only match clear conversational phrases
   for (const response of conversationalResponses) {
     for (const keyword of response.keywords) {
-      if (lowerInput.includes(keyword.toLowerCase())) {
-        return response;
+      const keywordLower = keyword.toLowerCase();
+      // Match whole words or exact phrases for greetings/farewells
+      if (response.type === 'greeting' || response.type === 'farewell') {
+        if (lowerInput === keywordLower || lowerInput.startsWith(keywordLower + ' ') || lowerInput.endsWith(' ' + keywordLower)) {
+          return response;
+        }
+      } else {
+        // For other types, check if keyword is in input
+        if (lowerInput.includes(keywordLower)) {
+          return response;
+        }
       }
     }
   }
@@ -91,7 +119,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     const bedroomMatch = input.match(/(\d+)\s*(bed|bedroom|br)/i);
     const bedrooms = bedroomMatch ? bedroomMatch[1] : "3";
     return {
-      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service (starting at $280). We're pet-friendly and can definitely accommodate your timeline. Click 'Get Free Quote' below and mention your specific needs - we'll make sure everything is perfect! ✨`,
+      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service (starting at $220 for 1-bedroom, $260 for 2-bedroom, $320 for 3-bedroom, or $380 for 4-bedroom). We're pet-friendly and can definitely accommodate your timeline. Click 'Get Free Quote' below and mention your specific needs - we'll make sure everything is perfect! ✨`,
       showQuoteButton: true,
       emoji: "🏠",
     };
@@ -126,7 +154,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
 
     if (pricingMatch && bookingMatch) {
       return {
-        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: Our standard cleaning starts at $120 for 1-bedroom apartments, and $220-280 for 3-bedroom homes. Request a quote for your exact price.\n\n📅 **Availability**: We can often schedule same-day or next-day! We work Monday-Saturday, 8am-6pm.\n\nReady to book? Click 'Get Free Quote' below!`,
+        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: Our standard cleaning starts at $115 for homes up to 1,000 sqft. Prices vary by square footage: 1,000-1,500 sqft is $140, 1,500-2,000 sqft is $170, and 2,000-2,500 sqft is $195. Additional bedrooms are $40 each, and extra bathrooms are $25 each.\n\n📅 **Availability**: We can often schedule same-day or next-day! We work Monday-Saturday, 8am-6pm.\n\nReady to book? Click 'Get Free Quote' below!`,
         showQuoteButton: true,
         emoji: "💰",
       };
@@ -244,13 +272,14 @@ function getHelpfulFallback(input: string): BotResponse {
   const popular = getRandomPopularFAQs(3);
   
   return {
-    text: `Hmm, I'm not quite sure about that one. Let me help you get the right answer!\n\nYou can:\n📧 Request a Free Quote (I'll make sure your question gets answered!)\n💬 Text us: (407) 536-7428\n📨 Email: lordkiqs@gmail.com\n\nOr try rephrasing your question - I might understand it better!\n\n**Popular questions I can answer:**`,
+    text: `I'm not quite sure about that specific question, but I'm here to help!\n\nHere are some ways to get your answer:\n\n📧 **Request a Free Quote** - We'll answer your question personally within 24 hours\n💬 **Text us**: (407) 536-7428 for immediate help\n📨 **Email**: lordkiqs@gmail.com\n\nOr try asking in a different way! Here are some popular questions I can answer:`,
     faqs: popular,
     showQuoteButton: true,
     suggestedQuestions: [
       "How much does cleaning cost?",
-      "What's included in a standard clean?",
+      "What's included in standard cleaning?",
       "Do you bring your own supplies?",
+      "How do I book a cleaning?",
     ],
   };
 }

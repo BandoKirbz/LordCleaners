@@ -268,6 +268,95 @@ export default function QuoteModal({
     onClose();
   };
 
+  // Calculate estimated price range
+  const calculateEstimate = (): string | null => {
+    if (
+      !formData.serviceType ||
+      !formData.squareFootage ||
+      !formData.bedrooms ||
+      !formData.bathrooms
+    ) {
+      return null;
+    }
+
+    let baseMin = 0;
+    let baseMax = 0;
+
+    // Base pricing by service type and square footage
+    if (formData.serviceType === "Standard Cleaning") {
+      if (formData.squareFootage === "Under 1,000 sq ft") {
+        baseMin = 115;
+        baseMax = 160;
+      } else if (formData.squareFootage === "1,000 - 1,500 sq ft") {
+        baseMin = 140;
+        baseMax = 210;
+      } else if (formData.squareFootage === "1,500 - 2,000 sq ft") {
+        baseMin = 170;
+        baseMax = 280;
+      } else if (formData.squareFootage === "2,000 - 3,000 sq ft") {
+        baseMin = 195;
+        baseMax = 350;
+      } else {
+        baseMin = 280;
+        baseMax = 400;
+      }
+    } else if (formData.serviceType === "Deep Cleaning") {
+      const bedrooms = parseInt(formData.bedrooms) || 1;
+      if (bedrooms === 1) {
+        baseMin = 220;
+        baseMax = 320;
+      } else if (bedrooms === 2) {
+        baseMin = 260;
+        baseMax = 360;
+      } else if (bedrooms === 3) {
+        baseMin = 320;
+        baseMax = 400;
+      } else if (bedrooms === 4) {
+        baseMin = 380;
+        baseMax = 500;
+      } else {
+        baseMin = 400;
+        baseMax = 600;
+      }
+    } else if (formData.serviceType === "Move In/Out Cleaning") {
+      const bedrooms = parseInt(formData.bedrooms) || 1;
+      if (bedrooms === 0 || formData.bedrooms === "Studio") {
+        baseMin = 85;
+        baseMax = 110;
+      } else if (bedrooms === 1) {
+        baseMin = 110;
+        baseMax = 140;
+      } else if (bedrooms === 2) {
+        baseMin = 140;
+        baseMax = 170;
+      } else if (bedrooms === 3) {
+        baseMin = 170;
+        baseMax = 190;
+      } else {
+        baseMin = 190;
+        baseMax = 250;
+      }
+    }
+
+    // Adjust for extra bathrooms (Standard Cleaning only)
+    if (formData.serviceType === "Standard Cleaning") {
+      const bathrooms = parseFloat(formData.bathrooms) || 1;
+      if (bathrooms > 2) {
+        const extraBaths = Math.floor(bathrooms - 2);
+        baseMin += extraBaths * 25;
+        baseMax += extraBaths * 25;
+      }
+    }
+
+    if (baseMin > 0 && baseMax > 0) {
+      return `$${baseMin}-${baseMax}`;
+    }
+
+    return null;
+  };
+
+  const estimatedPrice = calculateEstimate();
+
   if (!isOpen) return null;
 
   return (
@@ -318,7 +407,7 @@ export default function QuoteModal({
                 .
               </p>
               <p className="text-sm text-neutral-gray mb-8">
-                Need immediate assistance? Call us at (XXX) XXX-XXXX
+                Need immediate assistance? Call us at (407) 536-7428
               </p>
               <button
                 onClick={handleClose}
@@ -715,6 +804,27 @@ export default function QuoteModal({
                     </div>
                   </div>
                 </div>
+
+                {/* Estimated Price Display */}
+                {estimatedPrice && (
+                  <div className="bg-primary-blue/10 border-2 border-primary-blue/30 rounded-xl p-6">
+                    <div className="flex items-center gap-3 mb-2">
+                      {mounted && (
+                        <CheckCircle2 className="w-6 h-6 text-primary-blue flex-shrink-0" />
+                      )}
+                      <h3 className="text-lg font-bold text-neutral-dark">
+                        Your Estimated Range
+                      </h3>
+                    </div>
+                    <div className="text-3xl font-extrabold text-primary-blue mb-2">
+                      {estimatedPrice}
+                    </div>
+                    <p className="text-sm text-neutral-gray">
+                      Exact quote provided within 24 hours. Final price depends
+                      on home condition, special requests, and specific needs.
+                    </p>
+                  </div>
+                )}
 
                 {/* Additional Information */}
                 <div>
