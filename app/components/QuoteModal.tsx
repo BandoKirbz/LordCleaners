@@ -406,6 +406,17 @@ export default function QuoteModal({
                 </span>
                 .
               </p>
+              <div className="bg-blue-50 border-l-4 border-primary-blue rounded-lg p-4 mb-6 text-left">
+                <p className="text-sm font-semibold text-neutral-dark mb-2">
+                  📋 Quick Note:
+                </p>
+                <p className="text-sm text-neutral-gray">
+                  Our quotes assume reasonably maintained homes. If you have
+                  significant clutter or special circumstances, please mention
+                  this in your quote request or share photos for the most
+                  accurate pricing!
+                </p>
+              </div>
               <p className="text-sm text-neutral-gray mb-8">
                 Need immediate assistance? Call us at (407) 536-7428
               </p>

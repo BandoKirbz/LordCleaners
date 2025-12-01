@@ -280,7 +280,7 @@ export const faqs: FAQ[] = [
     id: 14,
     question: "What days and hours do you clean?",
     answer:
-      "We clean Monday through Saturday, 8am to 6pm EST. We'll work around your schedule to find a convenient time for you. 📅",
+      "We clean Monday through Saturday, 8am to 6pm EST. We'll work around your schedule to find a convenient time for you.",
     keywords: [
       "hours",
       "days",
@@ -354,7 +354,7 @@ export const faqs: FAQ[] = [
     id: 20,
     question: "What if I'm not satisfied with the cleaning?",
     answer:
-      "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right. 🌟",
+      "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right.",
     keywords: [
       "not satisfied",
       "unhappy",
@@ -454,7 +454,7 @@ export const faqs: FAQ[] = [
     id: 29,
     question: "What cleaning products do you use?",
     answer:
-      "We use exclusively premium, eco-friendly products! All of our cleaning solutions are 100% biodegradable, plant-based, non-toxic, and free from harsh chemicals. They're safe for your family, pets, and the planet while delivering powerful, spotless results. 🌿",
+      "We use exclusively premium, eco-friendly products! All of our cleaning solutions are 100% biodegradable, plant-based, non-toxic, and free from harsh chemicals. They're safe for your family, pets, and the planet while delivering powerful, spotless results.",
     keywords: [
       "products",
       "cleaning products",
@@ -472,7 +472,7 @@ export const faqs: FAQ[] = [
     id: 30,
     question: "Are your products safe for my pets and kids?",
     answer:
-      "Absolutely! Our all-natural, non-toxic products are completely safe for children and pets. No harsh fumes, no toxic residue—just a beautifully clean home. Your family can safely use all surfaces immediately after cleaning. 🐾👶",
+      "Absolutely! Our all-natural, non-toxic products are completely safe for children and pets. No harsh fumes, no toxic residue—just a beautifully clean home. Your family can safely use all surfaces immediately after cleaning.",
     keywords: [
       "safe",
       "pets",
@@ -492,7 +492,7 @@ export const faqs: FAQ[] = [
     id: 31,
     question: "Do eco-friendly products work as well?",
     answer:
-      "Yes! Our premium biodegradable products deliver the same powerful, spotless results as harsh chemical cleaners—without the toxins. We've selected professional-grade, plant-based solutions that are tough on dirt but gentle on your home. ✨",
+      "Yes! Our premium biodegradable products deliver the same powerful, spotless results as harsh chemical cleaners—without the toxins. We've selected professional-grade, plant-based solutions that are tough on dirt but gentle on your home.",
     keywords: [
       "eco friendly work",
       "effective",
@@ -577,6 +577,120 @@ export const faqs: FAQ[] = [
       "payment due",
     ],
     category: "payment",
+  },
+  // POLICY & TERMS FAQs
+  {
+    id: 39,
+    question: "What is your cancellation policy?",
+    answer:
+      "We kindly ask for 48 hours notice to cancel or reschedule. Cancellations with less than 48 hours notice incur a $40 fee. Same-day cancellations are charged the full $40. Contact us ASAP if you need to change your appointment and we'll waive fees when possible!",
+    keywords: [
+      "cancel",
+      "cancellation",
+      "reschedule",
+      "change appointment",
+      "cancel appointment",
+      "cancellation fee",
+      "cancellation policy",
+      "48 hours",
+    ],
+    category: "booking",
+  },
+  {
+    id: 40,
+    question: "Do you charge extra for cluttered homes?",
+    answer:
+      "If your home has excessive clutter covering floors and surfaces, additional time and fees may apply. Share photos when requesting a quote to ensure accurate pricing! We'll always discuss any additional charges with you before starting. We're here to help, not judge!",
+    keywords: [
+      "clutter",
+      "messy",
+      "dirty",
+      "extra charge",
+      "additional fee",
+      "cluttered",
+      "pick up",
+      "excessive",
+      "hoarder",
+      "very messy",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 41,
+    question: "How accurate is my quote?",
+    answer:
+      "Quotes are based on the info you provide. If the home requires significantly more time than discussed, we'll give you a new estimate before starting. You can approve the new price or stay within your original quote. For accuracy, share photos or schedule a free in-home estimate!",
+    keywords: [
+      "accurate",
+      "quote accuracy",
+      "estimate",
+      "final price",
+      "change price",
+      "different price",
+      "actual cost",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 42,
+    question: "What should I do before you arrive?",
+    answer:
+      "Please pick up personal items, toys, clothes, and clutter from floors and surfaces. Secure valuables and ensure we can access all rooms. The clearer the surfaces, the better we can clean! For pets, just let us know in advance - we're pet-friendly!",
+    keywords: [
+      "prepare",
+      "before you arrive",
+      "before cleaning",
+      "get ready",
+      "what to do",
+      "prep",
+      "preparation",
+    ],
+    category: "service",
+  },
+  {
+    id: 43,
+    question: "When are there additional charges?",
+    answer:
+      "Additional charges may apply for: excessive clutter, homes requiring significantly more time than estimated, difficult stains, or undisclosed issues. We ALWAYS discuss and get your approval before any extra charges. Transparent pricing, no surprises!",
+    keywords: [
+      "additional charges",
+      "extra cost",
+      "extra fee",
+      "additional fee",
+      "surprise charges",
+      "hidden fees",
+      "more money",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 44,
+    question: "Can I reschedule my appointment?",
+    answer:
+      "Yes! Just give us 48 hours notice and we'll reschedule at no charge. Contact us by phone, text, or email. We're flexible and want to find a time that works for you!",
+    keywords: [
+      "reschedule",
+      "change time",
+      "change date",
+      "move appointment",
+      "different time",
+      "different day",
+    ],
+    category: "booking",
+  },
+  {
+    id: 45,
+    question: "What if LordCleaners needs to cancel?",
+    answer:
+      "In the rare event we need to cancel due to emergency or unforeseen circumstances, we'll notify you as soon as possible and reschedule at your convenience with a priority booking. Your satisfaction and reliability are our top priorities!",
+    keywords: [
+      "you cancel",
+      "company cancel",
+      "cancel service",
+      "emergency",
+      "unforeseen",
+    ],
+    category: "booking",
   },
 ];
 
