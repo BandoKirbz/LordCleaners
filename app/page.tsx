@@ -31,6 +31,7 @@ import {
   Globe,
   Recycle,
   Sprout,
+  MessageCircle,
 } from "lucide-react";
 
 export default function Home() {
@@ -362,8 +363,11 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-gray">
                 <span className="flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-accent-gold" />
-                  Starting at $120 • Recurring discounts available • No hidden
-                  fees
+                  From $115* • Recurring discounts available • No hidden fees
+                  <br />
+                  <span className="text-sm">
+                    *Final price based on home size and condition
+                  </span>
                 </span>
                 <span>•</span>
                 <span>No hidden fees</span>
@@ -469,7 +473,12 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {/* Standard Cleaning */}
-            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group">
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
+              {/* Most Popular Badge */}
+              <div className="absolute top-4 right-4 bg-accent-gold text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <Award className="w-3 h-3" />
+                Most Popular
+              </div>
               <div className="mb-6">
                 {mounted ? (
                   <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
@@ -482,9 +491,14 @@ export default function Home() {
               <h3 className="text-2xl font-bold text-neutral-dark mb-2">
                 Standard Cleaning
               </h3>
-              <p className="text-2xl font-extrabold text-primary-blue mb-6">
-                Starting at $120
-              </p>
+              <div className="mb-4">
+                <p className="text-2xl font-extrabold text-primary-blue">
+                  From $115*
+                </p>
+                <p className="text-sm text-neutral-gray mt-1">
+                  *Most homes: $160-220
+                </p>
+              </div>
               <ul className="space-y-3 mb-6">
                 {[
                   "Dusting and vacuuming all rooms",
@@ -515,7 +529,12 @@ export default function Home() {
             </div>
 
             {/* Deep Cleaning */}
-            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group">
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
+              {/* Best Value Badge */}
+              <div className="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                <Sparkles className="w-3 h-3" />
+                Best Value for First Clean
+              </div>
               <div className="mb-6">
                 {mounted ? (
                   <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
@@ -528,9 +547,14 @@ export default function Home() {
               <h3 className="text-2xl font-bold text-neutral-dark mb-2">
                 Deep Cleaning
               </h3>
-              <p className="text-2xl font-extrabold text-primary-blue mb-6">
-                Starting at $280
-              </p>
+              <div className="mb-4">
+                <p className="text-2xl font-extrabold text-primary-blue">
+                  From $220*
+                </p>
+                <p className="text-sm text-neutral-gray mt-1">
+                  *Thorough clean, 4-6 hours
+                </p>
+              </div>
               <ul className="space-y-3 mb-6">
                 {[
                   "Everything in standard cleaning",
@@ -561,7 +585,11 @@ export default function Home() {
             </div>
 
             {/* Move In/Out Cleaning */}
-            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group">
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
+              {/* Perfect for Landlords Badge */}
+              <div className="absolute top-4 right-4 bg-primary-blue text-white text-xs font-bold px-3 py-1 rounded-full">
+                Perfect for Landlords
+              </div>
               <div className="mb-6">
                 {mounted ? (
                   <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
@@ -572,11 +600,16 @@ export default function Home() {
                 )}
               </div>
               <h3 className="text-2xl font-bold text-neutral-dark mb-2">
-                Move In/Out Cleaning
+                Airbnb / Short-Term Rental Turnover
               </h3>
-              <p className="text-2xl font-extrabold text-primary-blue mb-6">
-                Starting at $350
-              </p>
+              <div className="mb-4">
+                <p className="text-2xl font-extrabold text-primary-blue">
+                  From $85*
+                </p>
+                <p className="text-sm text-neutral-gray mt-1">
+                  *Empty property, all-inclusive
+                </p>
+              </div>
               <ul className="space-y-3 mb-6">
                 {[
                   "Complete property deep clean",
@@ -613,6 +646,314 @@ export default function Home() {
               className="inline-flex items-center gap-2 text-primary-blue font-semibold hover:gap-3 transition-all"
             >
               View All Services
+              {mounted && <ArrowRight className="w-5 h-5" />}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Guide Section */}
+      <section id="pricing" className="py-20 lg:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark mb-4">
+              Transparent Pricing, No Surprises
+            </h2>
+            <p className="text-xl text-neutral-gray max-w-2xl mx-auto">
+              Know exactly what to expect before you book. Final price based on
+              home size and condition.
+            </p>
+          </div>
+
+          {/* Pay After Service Badge */}
+          <div className="flex justify-center mb-8">
+            <div className="bg-green-50 border-2 border-green-200 rounded-full px-6 py-2 flex items-center gap-2">
+              {mounted && <CheckCircle2 className="w-5 h-5 text-green-600" />}
+              <span className="text-sm font-semibold text-green-800">
+                💰 Pay After You See Results
+              </span>
+            </div>
+          </div>
+
+          {/* Pricing Table */}
+          <div className="bg-white rounded-2xl border-2 border-neutral-light shadow-xl overflow-hidden mb-8">
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-primary-blue text-white">
+                  <tr>
+                    <th className="px-6 py-4 text-left font-bold">Home Size</th>
+                    <th className="px-6 py-4 text-left font-bold">Bedrooms</th>
+                    <th className="px-6 py-4 text-center font-bold">
+                      Standard Clean
+                    </th>
+                    <th className="px-6 py-4 text-center font-bold">
+                      Deep Clean
+                    </th>
+                    <th className="px-6 py-4 text-center font-bold">
+                      Move In/Out
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-light">
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      Small Apt
+                    </td>
+                    <td className="px-6 py-4 text-neutral-gray">
+                      1 bed / 1 bath
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $115-160
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $220-320
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $85-110
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      Medium Home
+                    </td>
+                    <td className="px-6 py-4 text-neutral-gray">
+                      2 bed / 1-2 bath
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $140-210
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $260-360
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $110-140
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors bg-primary-blue/5">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      Large Home{" "}
+                      <span className="text-xs text-primary-blue">
+                        (Most Common)
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-neutral-gray">
+                      3 bed / 2 bath
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
+                      $170-280
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
+                      $320-400
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
+                      $140-170
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      Extra Large
+                    </td>
+                    <td className="px-6 py-4 text-neutral-gray">
+                      4+ bed / 3+ bath
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $195-350+
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $380-500+
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $170-190+
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Accordion */}
+            <div className="md:hidden">
+              {[
+                {
+                  size: "Small Apt",
+                  beds: "1 bed / 1 bath",
+                  standard: "$115-160",
+                  deep: "$220-320",
+                  moveInOut: "$85-110",
+                },
+                {
+                  size: "Medium Home",
+                  beds: "2 bed / 1-2 bath",
+                  standard: "$140-210",
+                  deep: "$260-360",
+                  moveInOut: "$110-140",
+                },
+                {
+                  size: "Large Home (Most Common)",
+                  beds: "3 bed / 2 bath",
+                  standard: "$170-280",
+                  deep: "$320-400",
+                  moveInOut: "$140-170",
+                },
+                {
+                  size: "Extra Large",
+                  beds: "4+ bed / 3+ bath",
+                  standard: "$195-350+",
+                  deep: "$380-500+",
+                  moveInOut: "$170-190+",
+                },
+              ].map((row, idx) => (
+                <div
+                  key={idx}
+                  className="border-b border-neutral-light last:border-b-0"
+                >
+                  <div className="p-4">
+                    <div className="font-semibold text-neutral-dark mb-2">
+                      {row.size}
+                    </div>
+                    <div className="text-sm text-neutral-gray mb-3">
+                      {row.beds}
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-sm">
+                      <div>
+                        <div className="text-xs text-neutral-gray">
+                          Standard
+                        </div>
+                        <div className="font-bold text-primary-blue">
+                          {row.standard}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs text-neutral-gray">Deep</div>
+                        <div className="font-bold text-primary-blue">
+                          {row.deep}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs text-neutral-gray">
+                          Move In/Out
+                        </div>
+                        <div className="font-bold text-primary-blue">
+                          {row.moveInOut}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Important Notes */}
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <div className="bg-secondary-light-blue rounded-xl p-6">
+              <h3 className="font-bold text-neutral-dark mb-3 flex items-center gap-2">
+                {mounted && <Shield className="w-5 h-5 text-primary-blue" />}
+                What affects your final price?
+              </h3>
+              <ul className="space-y-2 text-sm text-neutral-gray">
+                <li className="flex items-start gap-2">
+                  {mounted && (
+                    <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
+                  )}
+                  <span>Home condition and clutter level</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  {mounted && (
+                    <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
+                  )}
+                  <span>Number of bathrooms</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  {mounted && (
+                    <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
+                  )}
+                  <span>Special requests (inside fridge, oven, etc.)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  {mounted && (
+                    <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
+                  )}
+                  <span>Pet hair or heavy soiling</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  {mounted && (
+                    <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
+                  )}
+                  <span>Access and parking</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-secondary-light-blue rounded-xl p-6">
+              <h3 className="font-bold text-neutral-dark mb-3 flex items-center gap-2">
+                {mounted && <Clock className="w-5 h-5 text-primary-blue" />}
+                How pricing works:
+              </h3>
+              <ol className="space-y-2 text-sm text-neutral-gray list-decimal list-inside">
+                <li>Request free quote with your details</li>
+                <li>We provide exact price within 24 hours</li>
+                <li>No hidden fees—price we quote is what you pay</li>
+                <li>
+                  100% satisfaction guarantee—contact us within 24 hours if
+                  needed
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          {/* Trust Signals */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div className="bg-green-50 border-2 border-green-200 rounded-xl p-4 text-center">
+              {mounted && (
+                <Award className="w-8 h-8 text-green-600 mx-auto mb-2" />
+              )}
+              <div className="font-bold text-neutral-dark mb-1">
+                100% Satisfaction Guarantee
+              </div>
+              <div className="text-xs text-neutral-gray">
+                Not completely satisfied? Contact us within 24 hours and we'll
+                return to re-clean any areas of concern at no charge.
+              </div>
+            </div>
+            <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 text-center">
+              {mounted && (
+                <Shield className="w-8 h-8 text-primary-blue mx-auto mb-2" />
+              )}
+              <div className="font-bold text-neutral-dark mb-1">
+                No Hidden Fees
+              </div>
+              <div className="text-xs text-neutral-gray">
+                The price we quote is the price you pay
+              </div>
+            </div>
+            <div className="bg-purple-50 border-2 border-purple-200 rounded-xl p-4 text-center">
+              {mounted && (
+                <CheckCircle2 className="w-8 h-8 text-purple-600 mx-auto mb-2" />
+              )}
+              <div className="font-bold text-neutral-dark mb-1">
+                Pay After Service
+              </div>
+              <div className="text-xs text-neutral-gray">
+                No payment until you're satisfied
+              </div>
+            </div>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button
+              onClick={() => setIsQuoteModalOpen(true)}
+              className="bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl flex items-center gap-2"
+            >
+              Get Exact Quote
+              {mounted && <ArrowRight className="w-5 h-5" />}
+            </button>
+            <a
+              href="#services"
+              className="border-2 border-primary-blue text-primary-blue px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue hover:text-white transition-all flex items-center gap-2"
+            >
+              See What's Included
               {mounted && <ArrowRight className="w-5 h-5" />}
             </a>
           </div>
@@ -778,176 +1119,10 @@ export default function Home() {
                 Enjoy Your Space
               </h3>
               <p className="text-neutral-gray leading-relaxed">
-                Walk into a spotless home. Not satisfied? We'll make it right
-                with our 100% satisfaction guarantee.
+                Walk into a spotless home. Not completely satisfied? Contact us
+                within 24 hours and we'll return to make it right—free of
+                charge.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 lg:py-32 bg-secondary-light-blue">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-8">
-            {/* Badge */}
-            <div className="flex items-center gap-2">
-              {mounted ? (
-                <Heart className="w-5 h-5 text-primary-blue" />
-              ) : (
-                <IconPlaceholder className="w-5 h-5" />
-              )}
-              <span className="text-sm font-semibold text-primary-blue uppercase tracking-wide">
-                About Us
-              </span>
-            </div>
-
-            {/* Main Heading */}
-            <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
-              Founded on Family & Service
-            </h2>
-
-            {/* Subheading */}
-            <p className="text-2xl font-bold text-primary-blue">
-              Three Brothers. One Mission.
-            </p>
-
-            {/* Body Copy */}
-            <div className="space-y-4 text-neutral-gray leading-relaxed">
-              <p>
-                LordCleaners was born from a simple belief: everyone deserves a
-                clean, peaceful space to call home.
-              </p>
-              <p>
-                Founded by three brothers in Houston, Texas, we saw an
-                opportunity to do things differently. We watched too many people
-                struggle with inconsistent service, missed appointments, and
-                cleaners who treated their work as just another job.
-              </p>
-              <p>
-                We started LordCleaners because we genuinely care. For us,
-                cleaning isn't just about scrubbing floors—it's about creating
-                environments where families can thrive, where stress melts away,
-                and where you can truly relax in your own space.
-              </p>
-              <p>
-                As we serve Houston and surrounding areas, our commitment
-                remains the same: show up on time, deliver exceptional results,
-                and treat every home like it's our own. We're not perfect, but
-                we promise to always put your satisfaction first.
-              </p>
-              <p>
-                This is more than a business to us. It's about serving others
-                and filling the gaps where the industry falls short—one spotless
-                home at a time.
-              </p>
-            </div>
-
-            {/* Stats/Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
-                {mounted ? (
-                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Users className="w-5 h-5 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
-                )}
-                <div>
-                  <div className="text-sm font-semibold text-neutral-dark">
-                    Family-Owned & Operated
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
-                {mounted ? (
-                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
-                )}
-                <div>
-                  <div className="text-sm font-semibold text-neutral-dark">
-                    Houston & Surrounding Areas
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
-                {mounted ? (
-                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Sparkles className="w-5 h-5 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
-                )}
-                <div>
-                  <div className="text-sm font-semibold text-neutral-dark">
-                    Launching 2025
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* What Sets Us Apart Callout Box */}
-          <div className="mt-16 lg:mt-20 bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
-            <h3 className="text-2xl lg:text-3xl font-extrabold text-neutral-dark mb-8 text-center">
-              What Sets Us Apart
-            </h3>
-            <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-              <div className="text-center md:text-left">
-                <div className="flex justify-center md:justify-start mb-3">
-                  {mounted ? (
-                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                      <CheckCircle2 className="w-6 h-6 text-primary-blue" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-12 h-12" />
-                  )}
-                </div>
-                <h4 className="text-lg font-bold text-neutral-dark mb-2">
-                  Consistency You Can Count On
-                </h4>
-                <p className="text-neutral-gray text-sm leading-relaxed">
-                  We show up when we say we will, every single time
-                </p>
-              </div>
-              <div className="text-center md:text-left">
-                <div className="flex justify-center md:justify-start mb-3">
-                  {mounted ? (
-                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                      <Heart className="w-6 h-6 text-primary-blue" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-12 h-12" />
-                  )}
-                </div>
-                <h4 className="text-lg font-bold text-neutral-dark mb-2">
-                  Service from the Heart
-                </h4>
-                <p className="text-neutral-gray text-sm leading-relaxed">
-                  Your satisfaction isn't a metric—it's personal to us
-                </p>
-              </div>
-              <div className="text-center md:text-left">
-                <div className="flex justify-center md:justify-start mb-3">
-                  {mounted ? (
-                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                      <Zap className="w-6 h-6 text-primary-blue" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-12 h-12" />
-                  )}
-                </div>
-                <h4 className="text-lg font-bold text-neutral-dark mb-2">
-                  Always Improving
-                </h4>
-                <p className="text-neutral-gray text-sm leading-relaxed">
-                  New business means we're hungry to earn your trust and exceed
-                  expectations
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -1164,7 +1339,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Houston's Trusted Cleaners */}
+            {/* Kissimmee's Trusted Cleaners */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
               <div className="flex justify-center mb-4">
                 {mounted ? (
@@ -1176,11 +1351,12 @@ export default function Home() {
                 )}
               </div>
               <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Houston's Trusted Cleaners
+                Kissimmee's Trusted Cleaners
               </h3>
               <p className="text-sm text-neutral-gray">
-                Proudly serving Houston and surrounding areas with professional,
-                reliable cleaning services tailored to Texas homes.
+                Proudly serving Kissimmee, FL and surrounding areas with
+                professional, reliable cleaning services tailored to Florida
+                homes.
               </p>
             </div>
 
@@ -1315,11 +1491,180 @@ export default function Home() {
                 )}
               </div>
               <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Satisfaction Guaranteed
+                100% Satisfaction Guarantee
               </h3>
               <p className="text-sm text-neutral-gray">
-                Not happy? We'll re-clean for free or refund 100%
+                Not completely satisfied? Contact us within 24 hours and we'll
+                return to re-clean any areas of concern at no charge. Your
+                happiness is our priority.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 lg:py-32 bg-secondary-light-blue">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-8">
+            {/* Badge */}
+            <div className="flex items-center gap-2">
+              {mounted ? (
+                <Heart className="w-5 h-5 text-primary-blue" />
+              ) : (
+                <IconPlaceholder className="w-5 h-5" />
+              )}
+              <span className="text-sm font-semibold text-primary-blue uppercase tracking-wide">
+                About Us
+              </span>
+            </div>
+
+            {/* Main Heading */}
+            <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
+              Founded on Family & Service
+            </h2>
+
+            {/* Subheading */}
+            <p className="text-2xl font-bold text-primary-blue">
+              Three Brothers. One Mission.
+            </p>
+
+            {/* Body Copy */}
+            <div className="space-y-4 text-neutral-gray leading-relaxed">
+              <p>
+                LordCleaners was born from a simple belief: everyone deserves a
+                clean, peaceful space to call home.
+              </p>
+              <p>
+                Founded by three brothers in Kissimmee, Florida, we saw an
+                opportunity to do things differently. We watched too many people
+                struggle with inconsistent service, missed appointments, and
+                cleaners who treated their work as just another job.
+              </p>
+              <p>
+                We started LordCleaners because we genuinely care. For us,
+                cleaning isn't just about scrubbing floors—it's about creating
+                environments where families can thrive, where stress melts away,
+                and where you can truly relax in your own space.
+              </p>
+              <p>
+                As we serve Kissimmee, FL and surrounding areas, our commitment
+                remains the same: show up on time, deliver exceptional results,
+                and treat every home like it's our own. We're not perfect, but
+                we promise to always put your satisfaction first.
+              </p>
+              <p>
+                This is more than a business to us. It's about serving others
+                and filling the gaps where the industry falls short—one spotless
+                home at a time.
+              </p>
+            </div>
+
+            {/* Stats/Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
+                {mounted ? (
+                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Users className="w-5 h-5 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
+                )}
+                <div>
+                  <div className="text-sm font-semibold text-neutral-dark">
+                    Family-Owned & Operated
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
+                {mounted ? (
+                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
+                )}
+                <div>
+                  <div className="text-sm font-semibold text-neutral-dark">
+                    Kissimmee, FL & Surrounding Areas
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
+                {mounted ? (
+                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Sparkles className="w-5 h-5 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
+                )}
+                <div>
+                  <div className="text-sm font-semibold text-neutral-dark">
+                    Launching 2025
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* What Sets Us Apart Callout Box */}
+          <div className="mt-16 lg:mt-20 bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
+            <h3 className="text-2xl lg:text-3xl font-extrabold text-neutral-dark mb-8 text-center">
+              What Sets Us Apart
+            </h3>
+            <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+              <div className="text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  {mounted ? (
+                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <CheckCircle2 className="w-6 h-6 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-12 h-12" />
+                  )}
+                </div>
+                <h4 className="text-lg font-bold text-neutral-dark mb-2">
+                  Consistency You Can Count On
+                </h4>
+                <p className="text-neutral-gray text-sm leading-relaxed">
+                  We show up when we say we will, every single time
+                </p>
+              </div>
+              <div className="text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  {mounted ? (
+                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <Heart className="w-6 h-6 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-12 h-12" />
+                  )}
+                </div>
+                <h4 className="text-lg font-bold text-neutral-dark mb-2">
+                  Service from the Heart
+                </h4>
+                <p className="text-neutral-gray text-sm leading-relaxed">
+                  Your satisfaction isn't a metric—it's personal to us
+                </p>
+              </div>
+              <div className="text-center md:text-left">
+                <div className="flex justify-center md:justify-start mb-3">
+                  {mounted ? (
+                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
+                      <Zap className="w-6 h-6 text-primary-blue" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-12 h-12" />
+                  )}
+                </div>
+                <h4 className="text-lg font-bold text-neutral-dark mb-2">
+                  Always Improving
+                </h4>
+                <p className="text-neutral-gray text-sm leading-relaxed">
+                  New business means we're hungry to earn your trust and exceed
+                  expectations
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1339,7 +1684,7 @@ export default function Home() {
               {
                 question: "How much does cleaning cost?",
                 answer:
-                  "Our standard cleaning starts at $120 for a 1-bedroom apartment. Prices vary based on home size, number of bathrooms, and service type. Most 3-bedroom homes range from $220-280 for standard cleaning. Request a free quote for an exact price based on your specific needs.",
+                  "Our standard cleaning starts at $115 for homes up to 1,000 sqft. Prices vary based on square footage, number of bedrooms, and bathrooms. For example: 1,000-1,500 sqft is $140, 1,500-2,000 sqft is $170, and 2,000-2,500 sqft is $195. Additional bedrooms are $40 each, and extra bathrooms are $25 each. Request a free quote for an exact price based on your specific needs.",
               },
               {
                 question: "Do I need to provide cleaning supplies?",
@@ -1352,9 +1697,9 @@ export default function Home() {
                   "Standard cleaning typically takes 2-3 hours for an average home. Deep cleaning may take 4-6 hours depending on size and condition.",
               },
               {
-                question: "What if I'm not satisfied?",
+                question: "What if I'm not satisfied with the cleaning?",
                 answer:
-                  "We offer a 100% satisfaction guarantee. If you're not happy, contact us within 24 hours and we'll re-clean the areas of concern for free. We're committed to your satisfaction in Houston and surrounding areas.",
+                  "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right. 🌟",
               },
               {
                 question: "Are your cleaners background-checked?",
@@ -1369,7 +1714,7 @@ export default function Home() {
               {
                 question: "What areas do you serve?",
                 answer:
-                  "We proudly serve Houston, TX and surrounding areas. Enter your zip code during booking to confirm we service your area.",
+                  "We proudly serve Kissimmee, FL and surrounding areas. Enter your zip code during booking to confirm we service your area.",
               },
               {
                 question: "What cleaning products do you use?",
@@ -1509,7 +1854,7 @@ export default function Home() {
                 Professional cleaning services with premium eco-friendly
                 products. We use 100% biodegradable, non-toxic solutions that
                 bring peace and comfort to your home while protecting your
-                family and the planet. Family-owned, serving Houston and
+                family and the planet. Family-owned, serving Kissimmee, FL and
                 surrounding areas.
               </p>
               {/* Social Media Icons */}
@@ -1638,7 +1983,7 @@ export default function Home() {
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
                   <span className="text-sm">
-                    Houston, TX & Surrounding Areas
+                    Kissimmee, FL & Surrounding Areas
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -1647,29 +1992,34 @@ export default function Home() {
                   ) : (
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
-                  <span className="text-sm">Mon-Sat: 8AM - 6PM</span>
+                  <span className="text-sm">Mon-Sat: 8AM - 6PM EST</span>
                 </li>
               </ul>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="border-t border-gray-700 pt-8">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-              <p>© 2025 LordCleaners. All rights reserved.</p>
-              <div className="flex gap-6">
-                <a
-                  href="#"
-                  className="hover:text-primary-blue transition-colors"
-                >
-                  Privacy Policy
-                </a>
-                <a
-                  href="#"
-                  className="hover:text-primary-blue transition-colors"
-                >
-                  Terms of Service
-                </a>
+          <div className="border-t border-gray-700 mt-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p className="text-sm text-gray-400">
+                  © 2025 LordCleaners. All rights reserved.
+                </p>
+                <div className="flex items-center gap-6">
+                  <a
+                    href="#privacy"
+                    className="text-sm text-gray-400 hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </a>
+                  <span className="text-gray-600">|</span>
+                  <a
+                    href="#terms"
+                    className="text-sm text-gray-400 hover:text-white transition-colors"
+                  >
+                    Terms of Service
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1710,6 +2060,16 @@ export default function Home() {
 
       {/* Chatbot Widget */}
       <ChatbotWidget onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
+
+      {/* Mobile Sticky Call Button */}
+      <a
+        href="tel:+1407-536-7428"
+        className="fixed bottom-4 right-4 md:hidden z-40 bg-primary-blue text-white px-6 py-4 rounded-full font-bold shadow-2xl hover:bg-primary-blue-hover transition-all flex items-center gap-2 animate-pulse"
+        aria-label="Call Now"
+      >
+        {mounted && <Phone className="w-5 h-5" />}
+        Call Now
+      </a>
     </div>
   );
 }

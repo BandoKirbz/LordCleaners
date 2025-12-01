@@ -10,13 +10,14 @@ export const faqs: FAQ[] = [
   // PRICING & COSTS
   {
     id: 1,
-    question: "How much does house cleaning cost?",
+    question: "How much does cleaning cost?",
     answer:
-      "Our standard cleaning starts at $120 for a 1-bedroom apartment in Houston. Prices vary based on home size, number of bathrooms, and service type. Most 3-bedroom homes range from $220-280. Request a free quote for an exact price based on your specific needs.",
+      "Our standard cleaning starts at $115 for homes up to 1,000 sqft in Kissimmee, FL. Prices vary based on square footage: 1,000-1,500 sqft is $140, 1,500-2,000 sqft is $170, and 2,000-2,500 sqft is $195. Additional bedrooms are $40 each, and extra bathrooms are $25 each. Request a free quote for an exact price based on your specific needs.",
     keywords: [
       "price",
       "cost",
       "how much",
+      "how much does cleaning cost",
       "pricing",
       "rates",
       "fees",
@@ -24,6 +25,7 @@ export const faqs: FAQ[] = [
       "expensive",
       "cheap",
       "affordable",
+      "house cleaning cost",
     ],
     category: "pricing",
   },
@@ -62,15 +64,20 @@ export const faqs: FAQ[] = [
   // SERVICES & WHAT'S INCLUDED
   {
     id: 4,
-    question: "What's included in a standard cleaning?",
+    question: "What's included in standard cleaning?",
     answer:
-      "Standard cleaning includes: dusting all surfaces, vacuuming carpets and rugs, mopping hard floors, kitchen cleaning (countertops, sinks, exterior appliances), bathroom cleaning (toilets, tubs, showers, sinks, mirrors), trash removal, and light switch/door handle sanitization.",
+      "Our standard cleaning includes everything you need for regular maintenance:\n\n**All Rooms:**\n• Dusting all surfaces, furniture, and decor\n• Vacuuming carpets and rugs thoroughly\n• Mopping hard floors and baseboards\n\n**Kitchen:**\n• Clean countertops, sinks, and exterior appliances\n• Wipe down cabinet fronts and handles\n• Clean stovetop and microwave exterior\n\n**Bathrooms:**\n• Scrub and disinfect toilets, tubs, and showers\n• Clean sinks, counters, and mirrors\n• Wipe down fixtures and chrome\n\n**General:**\n• Empty all trash bins and replace liners\n• Light switch and door handle sanitization\n• Straighten and organize visible areas\n• 100% eco-friendly products used throughout",
     keywords: [
       "standard clean",
-      "included",
+      "standard cleaning",
+      "what's included",
+      "whats included",
+      "included in standard",
       "what do you clean",
       "basic cleaning",
       "regular cleaning",
+      "standard service",
+      "what comes with",
     ],
     category: "services",
   },
@@ -78,13 +85,20 @@ export const faqs: FAQ[] = [
     id: 5,
     question: "What's the difference between standard and deep cleaning?",
     answer:
-      "Deep cleaning includes everything in standard cleaning PLUS: inside ovens, refrigerators, and dishwashers; inside cabinets; behind appliances; detailed baseboard and trim cleaning; light fixtures; window sills and tracks; detailed grout cleaning. Deep cleaning takes 4-6 hours vs 2-3 for standard.",
+      "Great question! Here's the breakdown:\n\n**Standard Cleaning** (2-3 hours):\nPerfect for regular maintenance. Includes dusting, vacuuming, mopping, kitchen and bathroom cleaning, trash removal, and general tidying. Uses eco-friendly products throughout.\n\n**Deep Cleaning** (4-6 hours):\nIncludes everything in standard cleaning PLUS:\n• Inside ovens, refrigerators, and dishwashers\n• Inside cabinets and drawers (emptied by you)\n• Behind and under movable appliances\n• Detailed baseboard and trim cleaning\n• Light fixtures and ceiling fan cleaning\n• Window sills, tracks, and interior glass\n• Door frames and detailed door cleaning\n• Detailed grout cleaning in bathrooms\n• Inside microwave deep clean\n• Shower door and tile deep scrub\n• Closet floors and shelving (if accessible)\n• Air vent cover cleaning\n\n**When to choose each:**\n• Standard: Weekly/bi-weekly maintenance\n• Deep: Seasonal refresh, special events, post-renovation, or homes that haven't been professionally cleaned in months",
     keywords: [
       "deep clean",
+      "deep cleaning",
       "difference",
       "standard vs deep",
+      "standard versus deep",
+      "compare",
+      "comparison",
+      "what's the difference",
       "thorough",
       "intensive",
+      "which one",
+      "should I get",
     ],
     category: "services",
   },
@@ -92,21 +106,24 @@ export const faqs: FAQ[] = [
     id: 6,
     question: "Do you clean inside refrigerators and ovens?",
     answer:
-      "Yes, but only with our deep cleaning service. Standard cleaning covers exterior appliances. Deep cleaning includes the inside of ovens, refrigerators, dishwashers, and microwaves.",
+      "Yes, but only with our deep cleaning service! 🧹\n\n**Standard Cleaning:** Covers exterior of appliances (countertops, stovetop, microwave exterior, fridge exterior)\n\n**Deep Cleaning:** Includes the inside of:\n• Ovens (add $30)\n• Refrigerators (add $25)\n• Dishwashers\n• Microwaves\n\nIf you need appliance cleaning, just mention it when booking your deep clean and we'll add it to your quote!",
     keywords: [
       "refrigerator",
       "oven",
       "inside appliances",
       "fridge",
       "stove",
+      "inside fridge",
+      "inside oven",
+      "appliance cleaning",
     ],
     category: "services",
   },
   {
     id: 7,
-    question: "What is move-in/move-out cleaning?",
+    question: "What is Airbnb/Short-Term Rental Turnover cleaning?",
     answer:
-      "Move-in/out cleaning is a complete deep clean of an empty property. It includes all surfaces, inside all cabinets and closets, all appliances inside and out, windows, baseboards, and detailed cleaning throughout. Perfect for landlords, renters, or new homeowners. Starting at $350.",
+      "Our Airbnb/Short-Term Rental Turnover service is perfect for rental properties between guests. It includes complete cleaning of all surfaces, bathrooms, kitchen, and bedrooms to ensure your property is guest-ready.\n\n**Pricing:**\n• Studio: $85\n• 1 Bedroom: $110\n• 2 Bedrooms: $140\n• 3 Bedrooms: $170\n• 4 Bedrooms: $190\n\n**Add-ons:**\n• Linen change: +$20\n• Supply restock: +$25\n\nPerfect for Airbnb hosts, vacation rentals, and short-term rental properties!",
     keywords: [
       "move out",
       "move in",
@@ -115,13 +132,53 @@ export const faqs: FAQ[] = [
       "vacant",
       "rental",
       "landlord",
+      "airbnb",
+      "short term",
+      "turnover",
+      "vacation rental",
+    ],
+    category: "services",
+  },
+  {
+    id: 32,
+    question: "Standard vs Deep Cleaning: Which should I choose?",
+    answer:
+      "Here's how to decide:\n\n**Choose Standard Cleaning if:**\n✓ You want regular maintenance (weekly, bi-weekly, monthly)\n✓ Your home is in good condition\n✓ You just need routine upkeep\n✓ You want to maintain cleanliness between deep cleans\n\n**Choose Deep Cleaning if:**\n✓ It's been months since a professional clean\n✓ You're preparing for a special event or holiday\n✓ You just moved in or are moving out\n✓ You need appliances cleaned inside (oven, fridge)\n✓ You want a seasonal refresh (spring/fall cleaning)\n✓ You've had renovations or construction\n\n**Pro Tip:** Many customers start with a deep clean, then switch to regular standard cleanings to maintain the results!",
+    keywords: [
+      "which one",
+      "should I get",
+      "choose",
+      "standard or deep",
+      "standard vs deep",
+      "standard versus deep",
+      "standard vs deep cleaning which should i choose",
+      "when to use",
+      "help me decide",
+      "recommendation",
+      "difference between standard and deep",
+      "what's the difference",
+      "compare standard deep",
+    ],
+    category: "services",
+  },
+  {
+    id: 33,
+    question: "What's included in deep cleaning?",
+    answer:
+      "Deep cleaning includes everything in standard cleaning PLUS:\n\n**Inside Appliances:**\n• Inside ovens (add $30)\n• Inside refrigerators (add $25)\n• Inside dishwashers\n• Inside microwaves\n\n**Detailed Areas:**\n• Inside cabinets and drawers (emptied by you)\n• Behind and under movable appliances\n• Detailed baseboard and trim cleaning\n• Light fixtures and ceiling fan cleaning\n• Window sills, tracks, and interior glass\n• Door frames and detailed door cleaning\n• Detailed grout cleaning in bathrooms\n• Shower door and tile deep scrub\n• Closet floors and shelving (if accessible)\n• Air vent cover cleaning\n\n**Pricing:**\n• 1 Bedroom: $220\n• 2 Bedrooms: $260\n• 3 Bedrooms: $320\n• 4 Bedrooms: $380\n• Add $50 for heavy conditions\n• Add $25 for sheet/linen change",
+    keywords: [
+      "deep clean",
+      "deep cleaning",
+      "what's included in deep",
+      "thorough cleaning",
+      "intensive cleaning",
     ],
     category: "services",
   },
   // SUPPLIES & EQUIPMENT
   {
     id: 8,
-    question: "Do you bring your own cleaning supplies and equipment?",
+    question: "Do you bring your own supplies?",
     answer:
       "Yes! We arrive with all professional-grade cleaning supplies and equipment. You don't need to provide anything. We use eco-friendly products that are safe for your family and pets.",
     keywords: [
@@ -129,9 +186,13 @@ export const faqs: FAQ[] = [
       "equipment",
       "products",
       "bring your own",
+      "bring your own supplies",
+      "do you bring",
       "provide",
       "eco friendly",
       "green",
+      "cleaning supplies",
+      "cleaning equipment",
     ],
     category: "supplies",
   },
@@ -172,14 +233,17 @@ export const faqs: FAQ[] = [
     id: 11,
     question: "How do I book a cleaning?",
     answer:
-      "Click the 'Get Free Quote' button, fill out the quick form with your home details, and we'll send you a personalized quote within 24 hours. Once you approve, we'll schedule your cleaning at your preferred time.",
+      "Booking is easy! Click the 'Get Free Quote' button, fill out the quick form with your home details, and we'll send you a personalized quote within 24 hours. Once you approve, we'll schedule your cleaning at your preferred time. You can also call us at (407) 536-7428 or email lordkiqs@gmail.com.",
     keywords: [
       "book",
       "schedule",
       "appointment",
       "how to book",
+      "how do I book",
+      "how do i book a cleaning",
       "reservation",
       "hire",
+      "booking",
     ],
     category: "booking",
   },
@@ -216,7 +280,7 @@ export const faqs: FAQ[] = [
     id: 14,
     question: "What days and hours do you clean?",
     answer:
-      "We clean Monday through Saturday, 8am to 6pm. We'll work around your schedule to find a convenient time for you.",
+      "We clean Monday through Saturday, 8am to 6pm EST. We'll work around your schedule to find a convenient time for you. 📅",
     keywords: [
       "hours",
       "days",
@@ -290,7 +354,7 @@ export const faqs: FAQ[] = [
     id: 20,
     question: "What if I'm not satisfied with the cleaning?",
     answer:
-      "We have a 100% satisfaction guarantee! If you're not happy with any aspect of the cleaning, contact us within 24 hours and we'll return to re-clean those areas at no charge.",
+      "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right. 🌟",
     keywords: [
       "not satisfied",
       "unhappy",
@@ -299,6 +363,9 @@ export const faqs: FAQ[] = [
       "not happy",
       "complaint",
       "quality",
+      "dissatisfied",
+      "make it right",
+      "re-clean",
     ],
     category: "service",
   },
@@ -323,12 +390,12 @@ export const faqs: FAQ[] = [
     id: 23,
     question: "What areas do you serve?",
     answer:
-      "We proudly serve Houston, TX and surrounding areas. Enter your ZIP code when requesting a quote to confirm we service your area.",
+      "We proudly serve Kissimmee, FL and surrounding areas. Enter your ZIP code when requesting a quote to confirm we service your area.",
     keywords: [
       "areas",
       "location",
       "service area",
-      "Houston",
+      "Kissimmee",
       "where",
       "zip code",
       "coverage",
@@ -339,7 +406,7 @@ export const faqs: FAQ[] = [
     id: 24,
     question: "Do you serve my neighborhood?",
     answer:
-      "We serve most of Houston and surrounding areas! Request a free quote and include your ZIP code - we'll confirm coverage when we respond.",
+      "We serve most of Kissimmee, FL and surrounding areas! Request a free quote and include your ZIP code - we'll confirm coverage when we respond.",
     keywords: ["neighborhood", "my area", "near me", "local"],
     category: "location",
   },
@@ -370,7 +437,7 @@ export const faqs: FAQ[] = [
     id: 27,
     question: "Are you a local business?",
     answer:
-      "Yes! LordCleaners is family-owned and operated by three brothers based in Houston. We're committed to serving our local community with professional, reliable cleaning services.",
+      "Yes! LordCleaners is family-owned and operated by three brothers based in Kissimmee, FL. We're committed to serving our local community with professional, reliable cleaning services.",
     keywords: ["local", "family owned", "brothers", "who are you", "about"],
     category: "general",
   },
@@ -436,26 +503,121 @@ export const faqs: FAQ[] = [
     ],
     category: "supplies",
   },
+  // PRICING-SPECIFIC FAQs
+  {
+    id: 34,
+    question: "Is the price negotiable?",
+    answer:
+      "Our pricing is fair and competitive for premium eco-friendly cleaning in Kissimmee, FL. We occasionally offer promotions—ask about current specials! Recurring service automatically includes 15-20% discount.",
+    keywords: [
+      "negotiable",
+      "discount",
+      "deal",
+      "promotion",
+      "special",
+      "lower price",
+      "cheaper",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 35,
+    question: "Why do prices vary?",
+    answer:
+      "Every home is unique! Factors include size, number of bathrooms, current condition, pet hair, and any special requests. We provide exact quotes so you know precisely what you'll pay. No surprises, ever.",
+    keywords: [
+      "why prices vary",
+      "price difference",
+      "why different prices",
+      "factors",
+      "what affects price",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 36,
+    question: "Do you have any hidden fees?",
+    answer:
+      "Never. The price we quote is the final price. We include all supplies, travel, and standard services in one transparent fee. What you see is what you pay.",
+    keywords: [
+      "hidden fees",
+      "extra charges",
+      "additional costs",
+      "surprise fees",
+      "transparent",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 37,
+    question: "Can I get a discount?",
+    answer:
+      "Yes! We offer 15-20% off recurring services (weekly, bi-weekly, monthly). We also occasionally run promotions for new customers—ask when you request a quote!",
+    keywords: [
+      "discount",
+      "promotion",
+      "special offer",
+      "deal",
+      "save money",
+      "cheaper",
+    ],
+    category: "pricing",
+  },
+  {
+    id: 38,
+    question: "When do I pay?",
+    answer:
+      "Payment is due upon completion of service. You see the results before you pay. We accept Venmo, Zelle, credit card, and cash. No payment until you're satisfied!",
+    keywords: [
+      "when do I pay",
+      "payment",
+      "how to pay",
+      "payment methods",
+      "pay after",
+      "payment due",
+    ],
+    category: "payment",
+  },
 ];
 
-// Quick reply questions for initial state
+// Quick reply questions for initial state - mapped to FAQ IDs
 export const quickReplies = [
-  "How much does cleaning cost?",
-  "What's included in standard cleaning?",
-  "Do you bring your own supplies?",
-  "How do I book a cleaning?",
-  "Do you offer recurring service discounts?",
-  "What areas do you serve?",
+  {
+    text: "How much does cleaning cost?",
+    faqId: 1, // Pricing FAQ
+  },
+  {
+    text: "What's included in standard cleaning?",
+    faqId: 4, // Standard cleaning FAQ
+  },
+  {
+    text: "Standard vs Deep Cleaning: Which should I choose?",
+    faqId: 32, // Standard vs Deep comparison FAQ
+  },
+  {
+    text: "Do you bring your own supplies?",
+    faqId: 8, // Supplies FAQ
+  },
+  {
+    text: "How do I book a cleaning?",
+    faqId: 11, // Booking FAQ
+  },
+  {
+    text: "Do you offer recurring service discounts?",
+    faqId: 2, // Discounts FAQ
+  },
 ];
 
 // Popular FAQs for fallback suggestions
 export const popularFAQs = [
-  faqs.find((f) => f.id === 1)!,
-  faqs.find((f) => f.id === 4)!,
-  faqs.find((f) => f.id === 8)!,
-  faqs.find((f) => f.id === 11)!,
-  faqs.find((f) => f.id === 15)!,
-  faqs.find((f) => f.id === 20)!,
+  faqs.find((f) => f.id === 1)!, // Pricing
+  faqs.find((f) => f.id === 4)!, // What's included in standard
+  faqs.find((f) => f.id === 5)!, // Standard vs Deep
+  faqs.find((f) => f.id === 8)!, // Bring own supplies
+  faqs.find((f) => f.id === 11)!, // How to book
+  faqs.find((f) => f.id === 15)!, // Background checked
+  faqs.find((f) => f.id === 20)!, // Satisfaction guarantee
   faqs.find((f) => f.id === 29)!, // Eco-friendly products
+  faqs.find((f) => f.id === 32)!, // Standard vs Deep: Which to choose
 ];
 

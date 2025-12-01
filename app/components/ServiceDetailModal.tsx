@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ArrowRight,
   Leaf,
+  Award,
 } from "lucide-react";
 
 interface ServiceDetailModalProps {
@@ -82,16 +83,16 @@ const ServiceDetailModal = ({
   const serviceConfig = {
     standard: {
       name: "Standard Cleaning",
-      price: "$120",
+      price: "$115",
       tagline: "Perfect for regular maintenance",
       pricingGuide: [
-        { size: "1 Bed / 1 Bath", price: "$120-160" },
-        { size: "2 Bed / 1-2 Bath", price: "$160-210" },
-        { size: "3 Bed / 2 Bath", price: "$220-280" },
-        { size: "Larger Homes (3+ bed)", price: "$280-350+" },
+        { size: "0-1,000 sqft", price: "$115" },
+        { size: "1,000-1,500 sqft", price: "$140" },
+        { size: "1,500-2,000 sqft", price: "$170" },
+        { size: "2,000-2,500 sqft", price: "$195" },
       ],
       pricingNote:
-        "Actual price depends on home size, condition, and specific needs",
+        "Add $40 per extra bedroom • Add $25 per extra bathroom • Prices based on square footage",
       icon: Sparkles,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -178,15 +179,16 @@ const ServiceDetailModal = ({
     },
     deep: {
       name: "Deep Cleaning",
-      price: "$280",
+      price: "$220",
       tagline: "Ideal for seasonal refresh",
       pricingGuide: [
-        { size: "Small apartments/homes", price: "$280-320" },
-        { size: "Medium homes (1,500-2,000 sqft)", price: "$320-380" },
-        { size: "Large homes (2,000+ sqft)", price: "$380-500+" },
+        { size: "1 Bedroom", price: "$220" },
+        { size: "2 Bedrooms", price: "$260" },
+        { size: "3 Bedrooms", price: "$320" },
+        { size: "4 Bedrooms", price: "$380" },
       ],
       pricingNote:
-        "Deep cleaning takes 4-6 hours depending on size and condition",
+        "Add $50 for heavy conditions • Add $30 for oven • Add $25 for fridge • Add $25 for sheet/linen change",
       icon: Zap,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -258,16 +260,18 @@ const ServiceDetailModal = ({
       ],
     },
     moveInOut: {
-      name: "Move In/Out Cleaning",
-      price: "$350",
-      tagline: "Stress-free moving experience",
+      name: "Airbnb / Short-Term Rental Turnover",
+      price: "$85",
+      tagline: "Stress-free turnover experience",
       pricingGuide: [
-        { size: "1-2 Bedroom", price: "$350-450" },
-        { size: "3 Bedroom", price: "$450-550" },
-        { size: "4+ Bedroom or Large Homes", price: "$550-750+" },
+        { size: "Studio", price: "$85" },
+        { size: "1 Bedroom", price: "$110" },
+        { size: "2 Bedrooms", price: "$140" },
+        { size: "3 Bedrooms", price: "$170" },
+        { size: "4 Bedrooms", price: "$190" },
       ],
       pricingNote:
-        "Property must be completely empty. Price includes complete deep cleaning of entire property.",
+        "Add $20 for linen change • Add $25 for supply restock • Perfect for Airbnb and short-term rental turnovers",
       icon: HomeIcon,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -468,6 +472,19 @@ const ServiceDetailModal = ({
               <p className="text-neutral-gray leading-relaxed">
                 You get the same spotless results with peace of mind that your
                 home is truly clean—and healthy.
+              </p>
+            </div>
+          </section>
+
+          {/* Our Satisfaction Guarantee Section */}
+          <section>
+            <h3 className="text-2xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
+              <Award className="w-6 h-6 text-primary-blue" />
+              <span>Our Satisfaction Guarantee</span>
+            </h3>
+            <div className="bg-blue-50 rounded-xl p-6 border-2 border-blue-100">
+              <p className="text-neutral-gray leading-relaxed">
+                We're so confident in our work that we guarantee your satisfaction. If we miss anything or you're not completely happy, just contact us within 24 hours and we'll return to make it right—free of charge. No hassle, no fine print, just exceptional service.
               </p>
             </div>
           </section>

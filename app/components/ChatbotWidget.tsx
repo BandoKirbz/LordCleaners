@@ -10,7 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { generateResponse } from "../utils/smartResponseGenerator";
-import { quickReplies } from "../utils/faqDatabase";
+import { quickReplies, faqs } from "../utils/faqDatabase";
 import type { FAQ } from "../utils/faqDatabase";
 import type { BotResponse } from "../utils/smartResponseGenerator";
 
@@ -178,8 +178,67 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
     }
   };
 
-  const handleQuickReply = (question: string) => {
-    processMessage(question);
+  const handleQuickReply = (questionOrQuickReply: string | { text: string; faqId?: number }) => {
+    // Check if it's a quick reply object with FAQ ID
+    if (typeof questionOrQuickReply === 'object' && questionOrQuickReply.faqId) {
+      // Direct FAQ lookup - bypass keyword matching
+      const faq = faqs.find(f => f.id === questionOrQuickReply.faqId);
+      if (faq) {
+        // Add user message
+        const userMsg: Message = {
+          text: questionOrQuickReply.text,
+          sender: "user",
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, userMsg]);
+        setShowQuickReplies(false);
+
+        // Show typing indicator
+        setIsTyping(true);
+
+        // Simulate processing delay
+        setTimeout(() => {
+          setIsTyping(false);
+          
+          // Create bot response directly from FAQ
+          const botResponse: Message = {
+            text: `💡 ${faq.answer}`,
+            sender: "bot",
+            timestamp: new Date(),
+            suggestedQuestions: getRelatedQuestions(faq.category, faq.id),
+            showQuoteButton: faq.category === "pricing" || faq.category === "booking",
+          };
+          
+          setMessages((prev) => [...prev, botResponse]);
+        }, 600);
+        return;
+      }
+    }
+    
+    // Fallback to regular processing for string questions
+    const questionText = typeof questionOrQuickReply === 'string' 
+      ? questionOrQuickReply 
+      : questionOrQuickReply.text;
+    processMessage(questionText);
+  };
+
+  // Helper function to get related questions based on category
+  const getRelatedQuestions = (category: string, currentFaqId: number): string[] => {
+    const relatedFAQs = faqs
+      .filter(f => f.category === category && f.id !== currentFaqId)
+      .slice(0, 3)
+      .map(f => f.question);
+    
+    // Fallback to popular questions if not enough in same category
+    if (relatedFAQs.length < 2) {
+      const popular = faqs
+        .filter(f => f.id !== currentFaqId)
+        .slice(0, 3 - relatedFAQs.length)
+        .map(f => f.question);
+      return [...relatedFAQs, ...popular].slice(0, 3);
+    }
+    
+    return relatedFAQs;
   };
 
   const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -408,7 +467,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
                           onClick={() => handleQuickReply(reply)}
                           className="px-3 py-2 md:px-4 md:py-2 rounded-full border-2 border-primary-blue text-primary-blue text-xs md:text-sm font-medium hover:bg-primary-blue hover:text-white active:bg-primary-blue active:text-white transition-all touch-manipulation"
                         >
-                          {reply}
+                          {typeof reply === 'string' ? reply : reply.text}
                         </button>
                       ))}
                     </div>
