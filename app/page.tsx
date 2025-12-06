@@ -471,7 +471,61 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            {/* Airbnb / Short-Term Rental Turnover - Cheapest */}
+            <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
+              {/* Perfect for Landlords Badge */}
+              <div className="absolute top-4 right-4 bg-primary-blue text-white text-xs font-bold px-3 py-1 rounded-full">
+                Perfect for Landlords
+              </div>
+              <div className="mb-6">
+                {mounted ? (
+                  <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
+                    <HomeIcon className="w-8 h-8 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-16 h-16" />
+                )}
+              </div>
+              <h3 className="text-2xl font-bold text-neutral-dark mb-2">
+                Airbnb / Short-Term Rental Turnover
+              </h3>
+              <div className="mb-4">
+                <p className="text-2xl font-extrabold text-primary-blue">
+                  From $85*
+                </p>
+                <p className="text-sm text-neutral-gray mt-1">
+                  *Empty property, all-inclusive
+                </p>
+              </div>
+              <ul className="space-y-3 mb-6">
+                {[
+                  "All surfaces detailed and sanitized",
+                  "Ready for new occupants",
+                  "Stress-free turnover experience",
+                  "✓ Chemical-free cleaning, ready for move-in",
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    {mounted ? (
+                      <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    ) : (
+                      <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                    )}
+                    <span className="text-neutral-gray text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={() => {
+                  setSelectedServiceType("moveInOut");
+                  setIsServiceModalOpen(true);
+                }}
+                className="w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
+              >
+                Learn More
+              </button>
+            </div>
+
             {/* Standard Cleaning */}
             <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Most Popular Badge */}
@@ -496,7 +550,7 @@ export default function Home() {
                   From $115*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
-                  *Most homes: $160-220
+                  *Based on square footage
                 </p>
               </div>
               <ul className="space-y-3 mb-6">
@@ -549,17 +603,17 @@ export default function Home() {
               </h3>
               <div className="mb-4">
                 <p className="text-2xl font-extrabold text-primary-blue">
-                  From $220*
+                  From $235*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
-                  *Thorough clean, 4-6 hours
+                  *Standard price + $120
                 </p>
               </div>
               <ul className="space-y-3 mb-6">
                 {[
                   "Everything in standard cleaning",
-                  "Inside appliances and cabinets",
-                  "Baseboards, blinds, and fixtures",
+                  "Baseboards, cabinet fronts, door frames",
+                  "Blinds and detailed fixtures",
                   "Ideal for seasonal refresh",
                   "✓ All-natural products, even for tough jobs",
                 ].map((item, idx) => (
@@ -584,39 +638,38 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Move In/Out Cleaning */}
+            {/* Move In/Out Cleaning - Most Expensive */}
             <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
-              {/* Perfect for Landlords Badge */}
-              <div className="absolute top-4 right-4 bg-primary-blue text-white text-xs font-bold px-3 py-1 rounded-full">
-                Perfect for Landlords
+              {/* Perfect for Movers Badge */}
+              <div className="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                Moving Day Ready
               </div>
               <div className="mb-6">
                 {mounted ? (
                   <div className="w-16 h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
-                    <HomeIcon className="w-8 h-8 text-primary-blue" />
+                    <Calendar className="w-8 h-8 text-primary-blue" />
                   </div>
                 ) : (
                   <IconPlaceholder className="w-16 h-16" />
                 )}
               </div>
               <h3 className="text-2xl font-bold text-neutral-dark mb-2">
-                Airbnb / Short-Term Rental Turnover
+                Move In/Out Cleaning
               </h3>
               <div className="mb-4">
                 <p className="text-2xl font-extrabold text-primary-blue">
-                  From $85*
+                  From $255*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
-                  *Empty property, all-inclusive
+                  *Standard price + $140
                 </p>
               </div>
               <ul className="space-y-3 mb-6">
                 {[
-                  "Complete property deep clean",
-                  "All surfaces detailed and sanitized",
-                  "Ready for new occupants",
-                  "Stress-free moving experience",
-                  "✓ Chemical-free cleaning, ready for move-in",
+                  "Complete deep cleaning of entire property",
+                  "Inside all cabinets, drawers, and appliances",
+                  "Walls, shelving, top of cabinets",
+                  "✓ Move-in ready, spotless condition",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -682,8 +735,9 @@ export default function Home() {
               <table className="w-full">
                 <thead className="bg-primary-blue text-white">
                   <tr>
-                    <th className="px-6 py-4 text-left font-bold">Home Size</th>
-                    <th className="px-6 py-4 text-left font-bold">Bedrooms</th>
+                    <th className="px-6 py-4 text-left font-bold">
+                      Square Footage
+                    </th>
                     <th className="px-6 py-4 text-center font-bold">
                       Standard Clean
                     </th>
@@ -693,78 +747,132 @@ export default function Home() {
                     <th className="px-6 py-4 text-center font-bold">
                       Move In/Out
                     </th>
+                    <th className="px-6 py-4 text-center font-bold">
+                      Airbnb Turnover
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-light">
                   <tr className="hover:bg-secondary-light-blue/30 transition-colors">
                     <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      Small Apt
-                    </td>
-                    <td className="px-6 py-4 text-neutral-gray">
-                      1 bed / 1 bath
+                      0 to 750 sq ft
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $115-160
+                      $115
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $220-320
+                      $235
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $85-110
+                      $255
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $85
                     </td>
                   </tr>
                   <tr className="hover:bg-secondary-light-blue/30 transition-colors">
                     <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      Medium Home
-                    </td>
-                    <td className="px-6 py-4 text-neutral-gray">
-                      2 bed / 1-2 bath
+                      751 to 1,000 sq ft
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $140-210
+                      $135
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $260-360
+                      $255
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $110-140
+                      $275
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $105
                     </td>
                   </tr>
                   <tr className="hover:bg-secondary-light-blue/30 transition-colors bg-primary-blue/5">
                     <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      Large Home{" "}
+                      1,001 to 1,500 sq ft{" "}
                       <span className="text-xs text-primary-blue">
                         (Most Common)
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-neutral-gray">
-                      3 bed / 2 bath
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
+                      $155-175
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $170-280
+                      $275-295
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $320-400
+                      $295-315
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $140-170
+                      $130
                     </td>
                   </tr>
                   <tr className="hover:bg-secondary-light-blue/30 transition-colors">
                     <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      Extra Large
-                    </td>
-                    <td className="px-6 py-4 text-neutral-gray">
-                      4+ bed / 3+ bath
+                      1,501 to 2,000 sq ft
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $195-350+
+                      $200
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $380-500+
+                      $320
                     </td>
                     <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $170-190+
+                      $340
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $160
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      2,001 to 2,500 sq ft
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $240
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $360
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $380
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $185
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      2,501 to 3,000 sq ft
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $280
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $400
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $420
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      $215
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
+                    <td className="px-6 py-4 font-semibold text-neutral-dark">
+                      Over 3,000 sq ft
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      Custom Quote
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      Custom Quote
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      Custom Quote
+                    </td>
+                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
+                      Custom Quote
                     </td>
                   </tr>
                 </tbody>
@@ -775,32 +883,53 @@ export default function Home() {
             <div className="md:hidden">
               {[
                 {
-                  size: "Small Apt",
-                  beds: "1 bed / 1 bath",
-                  standard: "$115-160",
-                  deep: "$220-320",
-                  moveInOut: "$85-110",
+                  sqft: "0 to 750 sq ft",
+                  standard: "$115",
+                  deep: "$235",
+                  moveInOut: "$255",
+                  airbnb: "$85",
                 },
                 {
-                  size: "Medium Home",
-                  beds: "2 bed / 1-2 bath",
-                  standard: "$140-210",
-                  deep: "$260-360",
-                  moveInOut: "$110-140",
+                  sqft: "751 to 1,000 sq ft",
+                  standard: "$135",
+                  deep: "$255",
+                  moveInOut: "$275",
+                  airbnb: "$105",
                 },
                 {
-                  size: "Large Home (Most Common)",
-                  beds: "3 bed / 2 bath",
-                  standard: "$170-280",
-                  deep: "$320-400",
-                  moveInOut: "$140-170",
+                  sqft: "1,001 to 1,500 sq ft",
+                  standard: "$155-175",
+                  deep: "$275-295",
+                  moveInOut: "$295-315",
+                  airbnb: "$130",
                 },
                 {
-                  size: "Extra Large",
-                  beds: "4+ bed / 3+ bath",
-                  standard: "$195-350+",
-                  deep: "$380-500+",
-                  moveInOut: "$170-190+",
+                  sqft: "1,501 to 2,000 sq ft",
+                  standard: "$200",
+                  deep: "$320",
+                  moveInOut: "$340",
+                  airbnb: "$160",
+                },
+                {
+                  sqft: "2,001 to 2,500 sq ft",
+                  standard: "$240",
+                  deep: "$360",
+                  moveInOut: "$380",
+                  airbnb: "$185",
+                },
+                {
+                  sqft: "2,501 to 3,000 sq ft",
+                  standard: "$280",
+                  deep: "$400",
+                  moveInOut: "$420",
+                  airbnb: "$215",
+                },
+                {
+                  sqft: "Over 3,000 sq ft",
+                  standard: "Custom Quote",
+                  deep: "Custom Quote",
+                  moveInOut: "Custom Quote",
+                  airbnb: "Custom Quote",
                 },
               ].map((row, idx) => (
                 <div
@@ -808,13 +937,10 @@ export default function Home() {
                   className="border-b border-neutral-light last:border-b-0"
                 >
                   <div className="p-4">
-                    <div className="font-semibold text-neutral-dark mb-2">
-                      {row.size}
+                    <div className="font-semibold text-neutral-dark mb-3">
+                      {row.sqft}
                     </div>
-                    <div className="text-sm text-neutral-gray mb-3">
-                      {row.beds}
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 text-sm">
+                    <div className="grid grid-cols-2 gap-3 text-sm">
                       <div>
                         <div className="text-xs text-neutral-gray">
                           Standard
@@ -835,6 +961,12 @@ export default function Home() {
                         </div>
                         <div className="font-bold text-primary-blue">
                           {row.moveInOut}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs text-neutral-gray">Airbnb</div>
+                        <div className="font-bold text-primary-blue">
+                          {row.airbnb}
                         </div>
                       </div>
                     </div>
