@@ -25,6 +25,7 @@ interface FormData {
   specialRequests: string;
   inHomeEstimate: boolean;
   referralSource: string;
+  preferredDate: string;
 }
 
 interface FormErrors {
@@ -57,6 +58,7 @@ export default function QuoteModal({
     specialRequests: "",
     inHomeEstimate: false,
     referralSource: "",
+    preferredDate: "",
   });
 
   // Update serviceType when preSelectedService changes
@@ -98,6 +100,7 @@ export default function QuoteModal({
           specialRequests: "",
           inHomeEstimate: false,
           referralSource: "",
+          preferredDate: "",
         });
         setErrors({});
         setSubmitError("");
@@ -199,6 +202,30 @@ export default function QuoteModal({
     setIsSubmitting(true);
 
     try {
+      // Calculate estimated price before submission
+      const estimatedPrice = calculateEstimate();
+
+      // Format the estimate for email
+      let estimateText = "Unable to calculate (missing required fields)";
+      let estimateDetails = "";
+
+      if (estimatedPrice) {
+        estimateText = estimatedPrice;
+
+        // Add pricing breakdown details for business owners
+        if (formData.serviceType === "Deep Cleaning") {
+          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Base Standard Cleaning: Based on ${formData.squareFootage}\n- Deep Cleaning Add-on: +$120\n- Estimated Total: ${estimateText}`;
+        } else if (formData.serviceType === "Move In/Out Cleaning") {
+          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Base Standard Cleaning: Based on ${formData.squareFootage}\n- Move In/Out Add-on: +$140\n- Estimated Total: ${estimateText}`;
+        } else if (
+          formData.serviceType === "Airbnb / Short-Term Rental Turnover"
+        ) {
+          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Airbnb Turnover Rate: ${estimateText} (based on ${formData.squareFootage})\n- Note: Add-ons available (Linen: +$30, Supply reset: +$20)`;
+        } else {
+          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Standard Cleaning Rate: ${estimateText} (based on ${formData.squareFootage})`;
+        }
+      }
+
       // TODO: Replace 'YOUR_FORMSPREE_ID' with actual Formspree form ID after creating account at formspree.io
       // Create account at https://formspree.io and get your form ID
       // Then replace YOUR_FORMSPREE_ID in the URL below
@@ -210,7 +237,7 @@ export default function QuoteModal({
         },
         body: JSON.stringify({
           _to: "lordkiqs@gmail.com",
-          _subject: "New Quote Request from LordCleaners Website",
+          _subject: `💰 Quote Request - ${formData.serviceType} - Est: ${estimateText}`,
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
@@ -226,6 +253,41 @@ export default function QuoteModal({
           specialRequests: formData.specialRequests || "None",
           inHomeEstimate: formData.inHomeEstimate ? "Yes" : "No",
           referralSource: formData.referralSource || "Not specified",
+          preferredDate: formData.preferredDate || "Not specified",
+          estimatedPrice: estimateText,
+          // Include a formatted message for easy reading
+          message: `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 ESTIMATED PRICE: ${estimateText}${estimateDetails}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SERVICE DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Service Type: ${formData.serviceType}
+Property Type: ${formData.propertyType}
+Square Footage: ${formData.squareFootage}
+Bedrooms: ${formData.bedrooms}
+Bathrooms: ${formData.bathrooms}
+Frequency: ${formData.frequency}
+Preferred Service Date: ${formData.preferredDate || "Not specified"}
+
+CUSTOMER INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Preferred Contact Method: ${formData.contactMethod}
+ZIP Code: ${formData.zipCode}
+
+ADDITIONAL INFORMATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Has Pets: ${formData.hasPets || "Not specified"}
+In-Home Estimate Requested: ${formData.inHomeEstimate ? "Yes" : "No"}
+Special Requests: ${formData.specialRequests || "None"}
+Referral Source: ${formData.referralSource || "Not specified"}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+This is an automated quote request from the LordCleaners website.
+Estimated price is based on provided information and may vary based on actual home condition.`,
         }),
       });
 
@@ -248,6 +310,7 @@ export default function QuoteModal({
           specialRequests: "",
           inHomeEstimate: false,
           referralSource: "",
+          preferredDate: "",
         });
       } else {
         throw new Error("Submission failed");
@@ -283,58 +346,90 @@ export default function QuoteModal({
     let baseMax = 0;
 
     // Base pricing by service type and square footage
+    let standardBasePrice = 0;
+
+    // Calculate Standard Cleaning base price
+    if (
+      formData.serviceType === "Standard Cleaning" ||
+      formData.serviceType === "Deep Cleaning" ||
+      formData.serviceType === "Move In/Out Cleaning"
+    ) {
+      if (formData.squareFootage === "0 to 750 sq ft") {
+        standardBasePrice = 115;
+      } else if (formData.squareFootage === "751 to 1000 sq ft") {
+        standardBasePrice = 135;
+      } else if (formData.squareFootage === "1001 to 1250 sq ft") {
+        standardBasePrice = 155;
+      } else if (formData.squareFootage === "1251 to 1500 sq ft") {
+        standardBasePrice = 175;
+      } else if (formData.squareFootage === "1501 to 2000 sq ft") {
+        standardBasePrice = 200;
+      } else if (formData.squareFootage === "2001 to 2500 sq ft") {
+        standardBasePrice = 240;
+      } else if (formData.squareFootage === "2501 to 3000 sq ft") {
+        standardBasePrice = 280;
+      } else if (formData.squareFootage === "Over 3000 sq ft") {
+        // Custom quote - base + $35 per 500 sq ft
+        // For estimate, we'll use a range based on 3000 sq ft base
+        standardBasePrice = 280;
+        baseMin = standardBasePrice;
+        baseMax = standardBasePrice + 100; // Estimate for custom quote
+      }
+    }
+
+    // Apply service-specific pricing
     if (formData.serviceType === "Standard Cleaning") {
-      if (formData.squareFootage === "Under 1,000 sq ft") {
-        baseMin = 115;
-        baseMax = 160;
-      } else if (formData.squareFootage === "1,000 - 1,500 sq ft") {
-        baseMin = 140;
-        baseMax = 210;
-      } else if (formData.squareFootage === "1,500 - 2,000 sq ft") {
-        baseMin = 170;
-        baseMax = 280;
-      } else if (formData.squareFootage === "2,000 - 3,000 sq ft") {
-        baseMin = 195;
-        baseMax = 350;
+      if (formData.squareFootage === "Over 3000 sq ft") {
+        // Already set above
       } else {
-        baseMin = 280;
-        baseMax = 400;
+        baseMin = standardBasePrice;
+        baseMax = standardBasePrice + 20; // Small range for estimate
       }
     } else if (formData.serviceType === "Deep Cleaning") {
-      const bedrooms = parseInt(formData.bedrooms) || 1;
-      if (bedrooms === 1) {
-        baseMin = 220;
-        baseMax = 320;
-      } else if (bedrooms === 2) {
-        baseMin = 260;
-        baseMax = 360;
-      } else if (bedrooms === 3) {
-        baseMin = 320;
-        baseMax = 400;
-      } else if (bedrooms === 4) {
-        baseMin = 380;
-        baseMax = 500;
+      // Deep = Standard + $120
+      if (formData.squareFootage === "Over 3000 sq ft") {
+        baseMin = standardBasePrice + 120;
+        baseMax = standardBasePrice + 220;
       } else {
-        baseMin = 400;
-        baseMax = 600;
+        baseMin = standardBasePrice + 120;
+        baseMax = standardBasePrice + 140;
       }
     } else if (formData.serviceType === "Move In/Out Cleaning") {
-      const bedrooms = parseInt(formData.bedrooms) || 1;
-      if (bedrooms === 0 || formData.bedrooms === "Studio") {
-        baseMin = 85;
-        baseMax = 110;
-      } else if (bedrooms === 1) {
-        baseMin = 110;
-        baseMax = 140;
-      } else if (bedrooms === 2) {
-        baseMin = 140;
-        baseMax = 170;
-      } else if (bedrooms === 3) {
-        baseMin = 170;
-        baseMax = 190;
+      // Move In/Out = Standard + $140
+      if (formData.squareFootage === "Over 3000 sq ft") {
+        baseMin = standardBasePrice + 140;
+        baseMax = standardBasePrice + 240;
       } else {
-        baseMin = 190;
-        baseMax = 250;
+        baseMin = standardBasePrice + 140;
+        baseMax = standardBasePrice + 160;
+      }
+    } else if (formData.serviceType === "Airbnb / Short-Term Rental Turnover") {
+      // Airbnb has its own pricing structure
+      if (formData.squareFootage === "0 to 750 sq ft") {
+        baseMin = 85;
+        baseMax = 85;
+      } else if (formData.squareFootage === "751 to 1000 sq ft") {
+        baseMin = 105;
+        baseMax = 105;
+      } else if (
+        formData.squareFootage === "1001 to 1250 sq ft" ||
+        formData.squareFootage === "1251 to 1500 sq ft"
+      ) {
+        // Both map to 1001-1500 range
+        baseMin = 130;
+        baseMax = 130;
+      } else if (formData.squareFootage === "1501 to 2000 sq ft") {
+        baseMin = 160;
+        baseMax = 160;
+      } else if (formData.squareFootage === "2001 to 2500 sq ft") {
+        baseMin = 185;
+        baseMax = 185;
+      } else if (formData.squareFootage === "2501 to 3000 sq ft") {
+        baseMin = 215;
+        baseMax = 215;
+      } else if (formData.squareFootage === "Over 3000 sq ft") {
+        baseMin = 215;
+        baseMax = 250; // Custom quote estimate
       }
     }
 
@@ -620,24 +715,26 @@ export default function QuoteModal({
                         } focus:ring-2 focus:ring-primary-blue focus:outline-none transition-all`}
                       >
                         <option value="">Select square footage</option>
-                        <option value="Under 1,000 sq ft">
-                          Under 1,000 sq ft
+                        <option value="0 to 750 sq ft">0 to 750 sq ft</option>
+                        <option value="751 to 1000 sq ft">
+                          751 to 1000 sq ft
                         </option>
-                        <option value="1,000 - 1,500 sq ft">
-                          1,000 - 1,500 sq ft
+                        <option value="1001 to 1250 sq ft">
+                          1001 to 1250 sq ft
                         </option>
-                        <option value="1,500 - 2,000 sq ft">
-                          1,500 - 2,000 sq ft
+                        <option value="1251 to 1500 sq ft">
+                          1251 to 1500 sq ft
                         </option>
-                        <option value="2,000 - 3,000 sq ft">
-                          2,000 - 3,000 sq ft
+                        <option value="1501 to 2000 sq ft">
+                          1501 to 2000 sq ft
                         </option>
-                        <option value="3,000 - 4,000 sq ft">
-                          3,000 - 4,000 sq ft
+                        <option value="2001 to 2500 sq ft">
+                          2001 to 2500 sq ft
                         </option>
-                        <option value="Over 4,000 sq ft">
-                          Over 4,000 sq ft
+                        <option value="2501 to 3000 sq ft">
+                          2501 to 3000 sq ft
                         </option>
+                        <option value="Over 3000 sq ft">Over 3000 sq ft</option>
                       </select>
                       {errors.squareFootage && (
                         <p className="mt-1 text-sm text-red-500">
@@ -671,6 +768,9 @@ export default function QuoteModal({
                         <option value="Deep Cleaning">Deep Cleaning</option>
                         <option value="Move In/Out Cleaning">
                           Move In/Out Cleaning
+                        </option>
+                        <option value="Airbnb / Short-Term Rental Turnover">
+                          Airbnb / Short-Term Rental Turnover
                         </option>
                         <option value="Not Sure - Help Me Choose">
                           Not Sure - Help Me Choose
@@ -898,6 +998,31 @@ export default function QuoteModal({
                           Yes, I'd prefer an in-person quote for accuracy
                         </span>
                       </label>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="preferredDate"
+                        className="block text-sm font-medium text-neutral-dark mb-2"
+                      >
+                        Preferred Service Date{" "}
+                        <span className="text-neutral-gray text-xs">
+                          (Optional)
+                        </span>
+                      </label>
+                      <input
+                        type="date"
+                        id="preferredDate"
+                        name="preferredDate"
+                        value={formData.preferredDate}
+                        onChange={handleChange}
+                        min={new Date().toISOString().split("T")[0]}
+                        className="w-full px-4 py-3 rounded-lg border-2 border-neutral-light focus:border-primary-blue focus:ring-2 focus:ring-primary-blue focus:outline-none transition-all"
+                      />
+                      <p className="mt-1 text-xs text-neutral-gray">
+                        Let us know when you'd like the service (if you have a
+                        preference)
+                      </p>
                     </div>
 
                     <div>
