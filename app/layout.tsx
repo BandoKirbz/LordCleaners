@@ -12,6 +12,21 @@ export const metadata: Metadata = {
   title: "LORDCLEANERS - Professional Cleaning Services in Kissimmee, FL",
   description:
     "Professional cleaning done right in Kissimmee, FL. Book online in 60 seconds, sit back, and let our trained cleaners handle the rest. Starting at $115.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "32x32" },
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "16x16" },
+    ],
+    apple: [
+      { url: "/apple-icon.svg", type: "image/svg+xml", sizes: "180x180" },
+    ],
+    shortcut: "/icon.svg",
+  },
+  manifest: "/site.webmanifest",
+  other: {
+    "theme-color": "#3e63dd",
+  },
 };
 
 export default function RootLayout({
@@ -21,7 +36,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased`} suppressHydrationWarning>
+      <body
+        className={`${inter.variable} font-sans antialiased`}
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

@@ -1,0 +1,22 @@
+{
+  "name": "LordCleaners - Professional Cleaning Services",
+  "short_name": "LordCleaners",
+  "description": "Professional cleaning done right in Kissimmee, FL. 100% eco-friendly products, satisfaction guaranteed.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#3e63dd",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/"
+}
