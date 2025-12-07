@@ -373,7 +373,7 @@ export default function Home() {
                 <span>No hidden fees</span>
                 <span>•</span>
                 <span className="text-primary-blue font-semibold">
-                  20% off your first clean
+                  15% off your first clean
                 </span>
               </div>
             </div>
