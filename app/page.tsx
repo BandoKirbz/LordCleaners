@@ -2211,7 +2211,7 @@ export default function Home() {
       {/* Mobile Sticky Call Button */}
       <a
         href="tel:+1407-536-7428"
-        className="fixed bottom-4 right-4 md:hidden z-40 bg-primary-blue text-white px-6 py-4 rounded-full font-bold shadow-2xl hover:bg-primary-blue-hover transition-all flex items-center gap-2 animate-pulse"
+        className="fixed bottom-4 left-4 md:hidden z-40 bg-primary-blue text-white px-6 py-4 rounded-full font-bold shadow-2xl hover:bg-primary-blue-hover transition-all flex items-center gap-2 animate-pulse"
         aria-label="Call Now"
       >
         {mounted && <Phone className="w-5 h-5" />}
