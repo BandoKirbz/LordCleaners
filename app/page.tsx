@@ -2141,7 +2141,7 @@ export default function Home() {
               <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="flex flex-col gap-2">
                   <p className="text-sm text-gray-400">
-                    © 2025 LordServices LLC. All rights reserved.
+                    © 2026 LORDKIQS LLC d/b/a Lord Cleaners. All rights reserved.
                   </p>
                   <p className="text-xs text-gray-500 max-w-2xl">
                     All services subject to our cancellation policy and terms of
