@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { EMAIL_RE } from "@/lib/quote";
 
 export const runtime = "nodejs";
 
@@ -77,7 +78,11 @@ export async function POST(req: Request) {
   }
 
   const rawBody = await req.text();
-  if (!verifySignature(req.headers.get("elevenlabs-signature"), rawBody, secret)) {
+  // content-length can be missing (chunked requests), so check what actually arrived too.
+  if (Buffer.byteLength(rawBody) > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+  }
+  if(!verifySignature(req.headers.get("elevenlabs-signature"), rawBody, secret)) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
 
@@ -175,6 +180,7 @@ ${summary ? `<h3>Summary</h3><p>${esc(summary).replace(/\n/g, "<br>")}</p>` : ""
       body: JSON.stringify({
         from,
         to: to.split(",").map((s) => s.trim()),
+        ...(EMAIL_RE.test(f.email) ? { reply_to: f.email } : {}),
         subject,
         html,
         text,

@@ -356,14 +356,81 @@ const ServiceDetailModal = ({
 
   const serviceConfig = {
     ...baseConfig,
-    // Airbnb turnover shares the empty-property "what's included" content with Move In/Out
     airbnb: {
-      ...baseConfig.moveInOut,
       name: SERVICE_NAMES.airbnb,
       price: formatPrice(lowestPrice("airbnb")),
       tagline: "Stress-free turnover experience",
       pricingGuide: guide("airbnb"),
       pricingNote: `Add ${formatPrice(AIRBNB_ADDONS.linens)} for linens • Add ${formatPrice(AIRBNB_ADDONS.supplyRestock)} for supply restock • Perfect for Airbnb and short-term rental turnovers`,
+      icon: HomeIcon,
+      color: "text-primary-blue",
+      bgColor: "bg-secondary-light-blue",
+      whatIncluded: [
+        {
+          category: "Turnover Cleaning",
+          items: [
+            "Full turnover clean between guests",
+            "Trash taken out",
+          ],
+        },
+        {
+          category: "Kitchen & Bathrooms",
+          items: [
+            "Kitchen reset for the next guest",
+            "Bathroom reset for the next guest",
+          ],
+        },
+        {
+          category: "Linens & Supplies",
+          items: [
+            `Fresh linens and towels staged (linen service +${formatPrice(AIRBNB_ADDONS.linens)})`,
+            `Essentials restocked (+${formatPrice(AIRBNB_ADDONS.supplyRestock)})`,
+          ],
+        },
+        {
+          category: "Property Check",
+          items: ["Damage or missing-item notes with photos"],
+        },
+      ],
+      process: [
+        {
+          step: "1",
+          title: "Book or Schedule",
+          description: "Book a turnover or set a recurring schedule",
+        },
+        {
+          step: "2",
+          title: "Clean After Checkout",
+          description: "We clean once your guest has checked out",
+        },
+        {
+          step: "3",
+          title: "Photo Report",
+          description: "Get photos, plus notes on damage or missing items",
+        },
+        {
+          step: "4",
+          title: "Check-In Ready",
+          description: "Ready for your next guest",
+        },
+      ],
+      perfectFor: [
+        {
+          icon: "🏠",
+          title: "Airbnb & VRBO Hosts",
+          description: "Reliable turnovers between stays",
+        },
+        {
+          icon: "🗝️",
+          title: "Property Managers",
+          description: "Managing short-term rentals",
+        },
+        {
+          icon: "🌴",
+          title: "Vacation Homes",
+          description: "Guest-ready for every arrival",
+        },
+      ],
     },
   };
 
