@@ -105,7 +105,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     lowerInput.includes("emergency")
   ) {
     return {
-      text: "We've got you covered! 🚀 We often accommodate same-day or next-day bookings. We work Monday-Saturday, 8am-6pm. Click 'Get Free Quote' below and mention you need urgent service - our team will prioritize your request!",
+      text: "Need it soon? We work Monday-Saturday, 8am-6pm. Call or text (407) 536-7428 to check availability, or click 'Get My Price' below and mention your date.",
       showQuoteButton: true,
       emoji: "⏰",
     };
@@ -120,7 +120,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     const bedroomMatch = input.match(/(\d+)\s*(bed|bedroom|br)/i);
     const bedrooms = bedroomMatch ? bedroomMatch[1] : "3";
     return {
-      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service. Pricing is based on square footage: ${deepPriceText()} We're pet-friendly and can definitely accommodate your timeline. Click 'Get Free Quote' below and mention your specific needs - we'll make sure everything is perfect! ✨`,
+      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service. Pricing is based on square footage: ${deepPriceText()} Click 'Get My Price' below and mention your pets and timeline so we can match you. ✨`,
       showQuoteButton: true,
       emoji: "🏠",
     };
@@ -155,7 +155,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
 
     if (pricingMatch && bookingMatch) {
       return {
-        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: ${standardPriceText()}\n\n📅 **Availability**: We can often schedule same-day or next-day! We work Monday-Saturday, 8am-6pm.\n\nReady to book? Click 'Get Free Quote' below!`,
+        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: ${standardPriceText()}\n\n📅 **Availability**: We work Monday-Saturday, 8am-6pm. Call or text (407) 536-7428 to check dates.\n\nReady to book? Click 'Get My Price' below!`,
         showQuoteButton: true,
         emoji: "💰",
       };

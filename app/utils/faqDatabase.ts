@@ -77,7 +77,7 @@ export const faqs: FAQ[] = [
     id: 4,
     question: "What's included in standard cleaning?",
     answer:
-      "Our standard cleaning includes everything you need for regular maintenance:\n\n**All Rooms:**\n• Dusting all surfaces, furniture, and decor\n• Vacuuming carpets and rugs thoroughly\n• Mopping hard floors and baseboards\n\n**Kitchen:**\n• Clean countertops, sinks, and exterior appliances\n• Wipe down cabinet fronts and handles\n• Clean stovetop and microwave exterior\n\n**Bathrooms:**\n• Scrub and disinfect toilets, tubs, and showers\n• Clean sinks, counters, and mirrors\n• Wipe down fixtures and chrome\n\n**General:**\n• Empty all trash bins and replace liners\n• Light switch and door handle sanitization\n• Straighten and organize visible areas\n• 100% eco-friendly products used throughout",
+      "Our standard cleaning includes everything you need for regular maintenance:\n\n**All Rooms:**\n• Dusting all surfaces, furniture, and decor\n• Vacuuming carpets and rugs thoroughly\n• Mopping hard floors and baseboards\n\n**Kitchen:**\n• Clean countertops, sinks, and exterior appliances\n• Wipe down cabinet fronts and handles\n• Clean stovetop and microwave exterior\n\n**Bathrooms:**\n• Scrub and disinfect toilets, tubs, and showers\n• Clean sinks, counters, and mirrors\n• Wipe down fixtures and chrome\n\n**General:**\n• Empty all trash bins and replace liners\n• Light switch and door handle sanitization\n• Straighten and organize visible areas",
     keywords: [
       "standard clean",
       "standard cleaning",
@@ -154,7 +154,7 @@ export const faqs: FAQ[] = [
     id: 32,
     question: "Standard vs Deep Cleaning: Which should I choose?",
     answer:
-      "Here's how to decide:\n\n**Choose Standard Cleaning if:**\n✓ You want regular maintenance (weekly, bi-weekly, monthly)\n✓ Your home is in good condition\n✓ You just need routine upkeep\n✓ You want to maintain cleanliness between deep cleans\n\n**Choose Deep Cleaning if:**\n✓ It's been months since a professional clean\n✓ You're preparing for a special event or holiday\n✓ You just moved in or are moving out\n✓ You need appliances cleaned inside (oven, fridge)\n✓ You want a seasonal refresh (spring/fall cleaning)\n✓ You've had renovations or construction\n\n**Pro Tip:** Many customers start with a deep clean, then switch to regular standard cleanings to maintain the results!",
+      "Here's how to decide:\n\n**Choose Standard Cleaning if:**\n• You want regular maintenance (weekly, bi-weekly, monthly)\n• Your home is in good condition\n• You just need routine upkeep\n• You want to maintain cleanliness between deep cleans\n\n**Choose Deep Cleaning if:**\n• It's been months since a professional clean\n• You're preparing for a special event or holiday\n• You just moved in or are moving out\n• You need appliances cleaned inside (oven, fridge)\n• You want a seasonal refresh (spring/fall cleaning)\n• You've had renovations or construction\n\n**Tip:** You can start with a deep clean, then switch to regular standard cleanings to maintain the results.",
     keywords: [
       "which one",
       "should I get",
@@ -191,7 +191,7 @@ export const faqs: FAQ[] = [
     id: 8,
     question: "Do you bring your own supplies?",
     answer:
-      "Yes! We arrive with all professional-grade cleaning supplies and equipment. You don't need to provide anything. We use eco-friendly products that are safe for your family and pets.",
+      "Yes! Your cleaner brings the supplies and equipment, so you don't need to provide anything. Tell us about allergies or product preferences when you request your price.",
     keywords: [
       "supplies",
       "equipment",
@@ -211,7 +211,7 @@ export const faqs: FAQ[] = [
     id: 9,
     question: "Are your cleaning products safe for pets and children?",
     answer:
-      "Absolutely! We use eco-friendly, non-toxic cleaning products that are safe for your entire family, including pets and children. All surfaces are safe to use immediately after cleaning.",
+      "We ask for non-toxic, eco-friendly products. Tell us about pets, children, allergies or sensitivities when you request your price so your cleaner can plan for them.",
     keywords: [
       "pet safe",
       "child safe",
@@ -244,7 +244,7 @@ export const faqs: FAQ[] = [
     id: 11,
     question: "How do I book a cleaning?",
     answer:
-      "Booking is easy! Click the 'Get Free Quote' button, fill out the quick form with your home details, and we'll send you a personalized quote within 24 hours. Once you approve, we'll schedule your cleaning at your preferred time. You can also call us at (407) 536-7428 or email lordkiqs@gmail.com.",
+      "Booking is easy! Click the 'Get My Price' button, fill out the quick form with your home details, and we'll send you a personalized quote within 24 hours. Once you approve, we'll schedule your cleaning at your preferred time. You can also call or text (407) 536-7428 or email lordkiqs@gmail.com.",
     keywords: [
       "book",
       "schedule",
@@ -262,7 +262,7 @@ export const faqs: FAQ[] = [
     id: 12,
     question: "How far in advance do I need to book?",
     answer:
-      "We can often accommodate same-day or next-day bookings! For best availability, we recommend booking 2-3 days in advance, but we're flexible and will do our best to fit you in.",
+      "We recommend booking 2-3 days in advance. If you need it sooner, call or text us and we'll check availability.",
     keywords: [
       "advance",
       "how soon",
@@ -308,7 +308,7 @@ export const faqs: FAQ[] = [
     id: 15,
     question: "Are your cleaners background checked?",
     answer:
-      "Yes! Every cleaner undergoes thorough background checks and is fully trained in our professional cleaning protocols. Your safety and peace of mind are our top priorities.",
+      "LordCleaners matches you with independent local cleaners. Please ask us about background checks for the cleaner assigned to you before your appointment: call or text (407) 536-7428.",
     keywords: [
       "background check",
       "trust",
@@ -324,7 +324,7 @@ export const faqs: FAQ[] = [
     id: 16,
     question: "Are you insured and bonded?",
     answer:
-      "Yes! We are fully insured and bonded. If anything is damaged during cleaning (which is rare), we're covered and will make it right immediately.",
+      "Cleaners are independent, so please ask us about insurance coverage before your appointment: call or text (407) 536-7428. If anything goes wrong during a clean, contact us right away.",
     keywords: [
       "insured",
       "bonded",
@@ -340,7 +340,7 @@ export const faqs: FAQ[] = [
     id: 17,
     question: "Do I need to be home during the cleaning?",
     answer:
-      "No! Most of our clients aren't home during cleaning. You can provide us with a key, garage code, or door code. We respect your trust and handle all access information securely.",
+      "No, you don't have to be. You can arrange access with a key, garage code, or door code.",
     keywords: ["be home", "leave", "present", "away", "key", "access", "trust"],
     category: "trust",
   },
@@ -357,7 +357,7 @@ export const faqs: FAQ[] = [
     id: 19,
     question: "How many cleaners will come?",
     answer:
-      "Depending on your home's size, we send 1-2 professional cleaners. Larger homes may have a team of 2 for efficiency.",
+      "Depending on your home's size, we match you with 1-2 local cleaners. Larger homes may have 2 for efficiency.",
     keywords: ["how many cleaners", "team", "crew", "people"],
     category: "service",
   },
@@ -448,7 +448,7 @@ export const faqs: FAQ[] = [
     id: 27,
     question: "Are you a local business?",
     answer:
-      "Yes! LordCleaners is family-owned and operated by three brothers based in Kissimmee, FL. We're committed to serving our local community with professional, reliable cleaning services.",
+      "Yes! LordCleaners is family-owned and operated by three brothers based in Kissimmee, FL. We match clients with independent local cleaners in our community.",
     keywords: ["local", "family owned", "brothers", "who are you", "about"],
     category: "general",
   },
@@ -465,7 +465,7 @@ export const faqs: FAQ[] = [
     id: 29,
     question: "What cleaning products do you use?",
     answer:
-      "We use exclusively premium, eco-friendly products! All of our cleaning solutions are 100% biodegradable, plant-based, non-toxic, and free from harsh chemicals. They're safe for your family, pets, and the planet while delivering powerful, spotless results.",
+      "We ask for eco-friendly, plant-based products that are biodegradable and non-toxic. If you have allergies or product preferences, tell us when you request your price.",
     keywords: [
       "products",
       "cleaning products",
@@ -483,7 +483,7 @@ export const faqs: FAQ[] = [
     id: 30,
     question: "Are your products safe for my pets and kids?",
     answer:
-      "Absolutely! Our all-natural, non-toxic products are completely safe for children and pets. No harsh fumes, no toxic residue—just a beautifully clean home. Your family can safely use all surfaces immediately after cleaning.",
+      "We ask for non-toxic, eco-friendly products. Tell us about pets, children, allergies or sensitivities when you request your price so your cleaner can plan for them.",
     keywords: [
       "safe",
       "pets",
@@ -503,7 +503,7 @@ export const faqs: FAQ[] = [
     id: 31,
     question: "Do eco-friendly products work as well?",
     answer:
-      "Yes! Our premium biodegradable products deliver the same powerful, spotless results as harsh chemical cleaners—without the toxins. We've selected professional-grade, plant-based solutions that are tough on dirt but gentle on your home.",
+      "Plant-based, biodegradable products handle everyday cleaning well. If there's a tough spot you're worried about, mention it (a photo helps) when you request your price.",
     keywords: [
       "eco friendly work",
       "effective",
@@ -519,7 +519,7 @@ export const faqs: FAQ[] = [
     id: 34,
     question: "Is the price negotiable?",
     answer:
-      `Our pricing is fair and competitive for premium eco-friendly cleaning in Kissimmee, FL. We occasionally offer promotions—ask about current specials! Recurring service automatically includes ${recurringDiscountText} discount.`,
+      `Our pricing is fair and competitive for eco-friendly cleaning in Kissimmee, FL. We occasionally offer promotions—ask about current specials! Recurring service automatically includes ${recurringDiscountText} discount.`,
     keywords: [
       "negotiable",
       "discount",

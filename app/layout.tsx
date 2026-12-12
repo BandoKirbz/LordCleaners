@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "LORDCLEANERS - Professional Cleaning Services in Kissimmee, FL",
+  title: "LORDCLEANERS - Cleaning Services in Kissimmee, FL",
   description:
-    `Professional cleaning done right in Kissimmee, FL. Book online in 60 seconds, sit back, and let our trained cleaners handle the rest. Starting at ${lowestPriceText("standard")}.`,
+    `Get matched with an independent local cleaner in Kissimmee, FL. Request your price online in about a minute, or call or text us. Starting at ${lowestPriceText("standard")}.`,
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://lordcleaners.com"),
   openGraph: {
-    title: "LORDCLEANERS - Professional Cleaning in Kissimmee, FL",
-    description: "Book online in 60 seconds. Trained, insured cleaners. Free quotes with photo upload.",
+    title: "LORDCLEANERS - Cleaning Services in Kissimmee, FL",
+    description: "Get matched with an independent local cleaner. Free quotes with photo upload.",
     type: "website",
     locale: "en_US",
   },

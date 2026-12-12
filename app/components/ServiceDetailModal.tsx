@@ -24,6 +24,7 @@ import {
   tierPriceText,
   type ServiceId,
 } from "@/lib/pricing";
+import { PRIMARY_CTA } from "@/lib/site";
 
 const guide = (service: ServiceId) =>
   SQFT_TIERS.map((t) => ({ size: t.label, price: tierPriceText(t, service) }));
@@ -511,14 +512,13 @@ const ServiceDetailModal = ({
             </h3>
             <div className="bg-green-50 rounded-xl p-6 border-2 border-green-100">
               <p className="text-neutral-gray mb-4 leading-relaxed">
-                We use exclusively premium, all-natural cleaning products for this
-                service:
+                We ask for eco-friendly cleaning products for this service:
               </p>
               <ul className="space-y-2 mb-4">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <span className="text-neutral-gray text-sm">
-                    100% biodegradable formulations
+                    Biodegradable formulations
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -530,7 +530,7 @@ const ServiceDetailModal = ({
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <span className="text-neutral-gray text-sm">
-                    Safe for children, pets, and sensitive individuals
+                    Tell us about children, pets or sensitivities
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -546,10 +546,6 @@ const ServiceDetailModal = ({
                   </span>
                 </li>
               </ul>
-              <p className="text-neutral-gray leading-relaxed">
-                You get the same spotless results with peace of mind that your
-                home is truly clean—and healthy.
-              </p>
             </div>
           </section>
 
@@ -561,7 +557,7 @@ const ServiceDetailModal = ({
             </h3>
             <div className="bg-blue-50 rounded-xl p-6 border-2 border-blue-100">
               <p className="text-neutral-gray leading-relaxed">
-                We're so confident in our work that we guarantee your satisfaction. If we miss anything or you're not completely happy, just contact us within 24 hours and we'll return to make it right—free of charge. No hassle, no fine print, just exceptional service.
+                If anything is missed or you're not happy, contact us within 24 hours and we'll arrange a re-clean free of charge.
               </p>
             </div>
           </section>
@@ -659,7 +655,7 @@ const ServiceDetailModal = ({
               onClick={handleGetQuote}
               className="flex-1 flex items-center justify-center gap-2 bg-primary-blue text-white px-6 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
             >
-              Get Quote for {service.name}
+              {PRIMARY_CTA}
               <ArrowRight className="w-5 h-5" />
             </button>
             <button

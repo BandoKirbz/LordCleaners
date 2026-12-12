@@ -8,7 +8,9 @@ import {
   Minimize2,
   Sparkles,
   ArrowRight,
+  Phone,
 } from "lucide-react";
+import { PHONE_HREF, PRIMARY_CTA } from "@/lib/site";
 import { generateResponse } from "../utils/smartResponseGenerator";
 import { quickReplies, faqs } from "../utils/faqDatabase";
 import type { FAQ } from "../utils/faqDatabase";
@@ -287,11 +289,41 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
 
   return (
     <>
-      {/* Floating Chat Button */}
-      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40">
+      {/* Mobile action bar: the only fixed element on phones */}
+      <nav
+        aria-label="Quick actions"
+        className="md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.6fr_1fr_1fr] gap-2 border-t border-neutral-light bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+      >
+        <button
+          type="button"
+          onClick={onOpenQuoteModal}
+          className="rounded-full bg-primary-blue py-3 text-sm font-bold text-white"
+        >
+          {PRIMARY_CTA}
+        </button>
+        <a
+          href={PHONE_HREF}
+          className="flex items-center justify-center gap-1.5 rounded-full border-2 border-neutral-light py-3 text-sm font-bold text-neutral-dark"
+        >
+          <Phone className="w-4 h-4" />
+          Call
+        </a>
+        <button
+          type="button"
+          onClick={isOpen ? handleClose : handleOpen}
+          aria-expanded={isOpen}
+          className="flex items-center justify-center gap-1.5 rounded-full border-2 border-neutral-light py-3 text-sm font-bold text-neutral-dark"
+        >
+          <MessageCircle className="w-4 h-4" />
+          Chat
+        </button>
+      </nav>
+
+      {/* Floating Chat Button (desktop) */}
+      <div className="hidden md:block fixed bottom-6 right-6 z-40">
         {/* Badge */}
         {showBadge && !isOpen && (
-          <div className="absolute bottom-16 md:bottom-20 right-0 bg-white rounded-lg shadow-xl p-3 max-w-[200px] border-2 border-primary-blue/20 animate-slideUp">
+          <div className="absolute bottom-20 right-0bg-white rounded-lg shadow-xl p-3 max-w-[200px] border-2 border-primary-blue/20 animate-slideUp">
             <div className="flex items-start gap-2">
               <div className="flex-1">
                 <p className="text-sm font-semibold text-neutral-dark">
@@ -333,7 +365,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
       {isOpen && (
         <div
           ref={widgetRef}
-          className="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-40 w-[calc(100vw-2rem)] md:w-96 h-[600px] max-h-[85vh] md:max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col animate-slideUp"
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-24 md:right-6 z-40 w-[calc(100vw-2rem)] md:w-96 h-[600px] max-h-[calc(100dvh-10rem)] md:max-h-[80vh]bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col animate-slideUp"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-primary-blue via-[#4E73E5] to-accent-cyan rounded-t-2xl p-3 md:p-4 flex items-center justify-between">
@@ -343,7 +375,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="text-white font-bold text-base md:text-lg truncate">Chat with us</h3>
-                <p className="text-white/80 text-xs">We typically reply in minutes</p>
+                <p className="text-white/80 text-xs">Pricing and service questions</p>
               </div>
             </div>
             <div className="flex items-center gap-1 md:gap-2 flex-shrink-0">
@@ -427,7 +459,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
                           onClick={handleTalkToHuman}
                           className="mt-3 w-full bg-primary-blue text-white rounded-lg px-4 py-3 md:py-2 text-sm font-semibold hover:bg-primary-blue-hover active:bg-primary-blue-hover transition-colors flex items-center justify-center gap-2 touch-manipulation"
                         >
-                          Get Free Quote
+                          {PRIMARY_CTA}
                           <ArrowRight className="w-4 h-4" />
                         </button>
                       )}
@@ -508,7 +540,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
                     <ArrowRight className="w-3 h-3" />
                   </button>
                   <p className="text-xs text-neutral-gray">
-                    Powered by LordCleaners AI
+                    Automated assistant
                   </p>
                 </div>
               </div>

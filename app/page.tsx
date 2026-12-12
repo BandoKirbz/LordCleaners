@@ -38,16 +38,12 @@ import {
   MapPin,
   Mail,
   Phone,
-  Facebook,
-  Instagram,
-  Twitter,
   X,
   Menu,
-  Globe,
-  Recycle,
   Sprout,
-  MessageCircle,
 } from "lucide-react";
+import Link from "next/link";
+import { PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA } from "@/lib/site";
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -166,7 +162,7 @@ export default function Home() {
               onClick={() => setIsQuoteModalOpen(true)}
               className="hidden md:flex items-center gap-2 bg-primary-blue text-white px-6 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
             >
-              Book Now
+              {PRIMARY_CTA}
             </button>
 
             {/* Mobile Hamburger */}
@@ -223,7 +219,7 @@ export default function Home() {
                   }}
                   className="w-full mt-2 px-4 py-3 bg-primary-blue text-white rounded-lg font-bold hover:bg-primary-blue-hover transition-all shadow-lg"
                 >
-                  Book Now
+                  {PRIMARY_CTA}
                 </button>
               </div>
             </div>
@@ -231,8 +227,9 @@ export default function Home() {
         </div>
       </nav>
 
+      <main>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-secondary-light-blue via-white to-secondary-light-blue pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-secondary-light-blue via-white to-secondary-light-blue pt-20 pb-12 lg:pt-40 lg:pb-32 overflow-hidden">
         {/* Decorative floating elements */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Floating sparkles */}
@@ -259,34 +256,19 @@ export default function Home() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Column */}
-            <div className="space-y-8">
-              {/* Availability Badges */}
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <div className="relative">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                    <div className="absolute inset-0 w-3 h-3 bg-green-500 rounded-full animate-ping opacity-75"></div>
-                  </div>
-                  <span className="text-sm font-medium text-neutral-gray">
-                    Available in Your Area
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 bg-green-100 text-green-800 rounded-full px-3 py-1">
-                  {mounted ? (
-                    <Leaf className="w-3 h-3 text-green-600" />
-                  ) : (
-                    <IconPlaceholder className="w-3 h-3" />
-                  )}
-                  <span className="text-xs font-semibold">
-                    100% Non-Toxic Products
-                  </span>
-                </div>
+          <div className="grid lg:grid-cols-2 gap-5 lg:gap-16 items-center">
+            {/* Left Column. On mobile its children join the grid so the photo can sit under the headline. */}
+            <div className="contents lg:block lg:space-y-8">
+              {/* Location */}
+              <div className="order-1 flex items-center gap-2">
+                <div className="w-3 h-3 bg-green-600 rounded-full" aria-hidden="true"></div>
+                <span className="text-sm font-medium text-neutral-gray">
+                  Serving Kissimmee, FL &amp; nearby
+                </span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-5xl lg:text-6xl font-extrabold leading-tight text-neutral-dark">
+              <h1 className="order-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-neutral-dark">
                 Your space,
                 <br />
                 <span className="text-primary-blue">spotless.</span>
@@ -295,14 +277,13 @@ export default function Home() {
               </h1>
 
               {/* Subheadline */}
-              <p className="text-xl text-neutral-gray leading-relaxed">
-                Premium eco-friendly cleaning done right. All-natural, non-toxic
-                products that deliver spotless results while protecting your
-                family and the planet. Book online in 60 seconds.
+              <p className="order-6 text-lg lg:text-xl text-neutral-gray leading-relaxed">
+                We match you with independent local cleaners. Tell us about your
+                space and get your price, online or by phone.
               </p>
 
-              {/* Trust Badges */}
-              <div className="flex flex-wrap items-center gap-6">
+              {/* Value props */}
+              <div className="order-7 flex flex-wrap items-center gap-4 lg:gap-6">
                 <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
                   <div className="p-1.5 rounded-lg bg-secondary-light-blue group-hover/badge:bg-primary-blue/10 transition-colors">
                     {mounted ? (
@@ -312,7 +293,7 @@ export default function Home() {
                     )}
                   </div>
                   <span className="text-sm font-medium text-neutral-dark">
-                    Professional, Trained Cleaners
+                    Independent Local Cleaners
                   </span>
                 </div>
                 <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
@@ -336,67 +317,49 @@ export default function Home() {
                     )}
                   </div>
                   <span className="text-sm font-medium text-neutral-dark">
-                    Same-Day Booking
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
-                  <div className="p-1.5 rounded-lg bg-green-50 group-hover/badge:bg-green-100 transition-colors">
-                    {mounted ? (
-                      <Leaf className="w-4 h-4 text-green-600 group-hover/badge:scale-110 transition-transform" />
-                    ) : (
-                      <IconPlaceholder className="w-4 h-4" />
-                    )}
-                  </div>
-                  <span className="text-sm font-medium text-neutral-dark">
-                    100% Eco-Friendly
+                    Upfront Pricing
                   </span>
                 </div>
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="order-5 flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={() => setIsQuoteModalOpen(true)}
                   className="group flex items-center justify-center gap-2 bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
                 >
-                  Book a Cleaning
+                  {PRIMARY_CTA}
                   {mounted ? (
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   ) : (
                     <IconPlaceholder className="w-5 h-5" />
                   )}
                 </button>
-                <button
-                  onClick={() => setIsQuoteModalOpen(true)}
-                  className="flex items-center justify-center gap-2 bg-white text-neutral-dark px-8 py-4 rounded-full font-bold text-lg border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all"
+                {/* Phones get Call in the bottom bar, so this is for larger screens */}
+                <a
+                  href={PHONE_HREF}
+                  className="hidden sm:flex items-center justify-center gap-2 bg-white text-neutral-dark px-8 py-4 rounded-full font-bold text-lg border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all"
                 >
-                  Get Free Quote
-                </button>
+                  Call {PHONE_DISPLAY}
+                </a>
               </div>
 
-              {/* Fine Print */}
-              <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-gray">
-                <span className="flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-accent-gold" />
-                  From {lowestPriceText("standard")}* • Recurring discounts available • No hidden fees
-                  <br />
-                  <span className="text-sm">
-                    *Final price based on home size and condition
+              {/* Price line */}
+              <div className="order-4 text-neutral-gray">
+                <p className="text-lg font-bold text-neutral-dark">
+                  From {lowestPriceText("standard")}* ·{" "}
+                  <span className="text-primary-blue">
+                    {DISCOUNTS.firstClean}% off your first clean
                   </span>
-                </span>
-                <span>•</span>
-                <span>No hidden fees</span>
-                <span>•</span>
-                <span className="text-primary-blue font-semibold">
-                  {DISCOUNTS.firstClean}% off your first clean
-                </span>
+                </p>
+                <p className="text-sm">*Final price based on home size and condition</p>
               </div>
             </div>
 
             {/* Right Column */}
-            <div className="relative">
+            <div className="relative order-3 lg:order-none">
               {/* Hero Image with Cleaning Photo */}
-              <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl group">
+              <div className="relative w-full aspect-[4/3] lg:aspect-squarerounded-2xl overflow-hidden shadow-2xl group">
                 {/* Actual cleaning image */}
                 <Image
                   src="/pro_cleaners.jpg"
@@ -519,7 +482,7 @@ export default function Home() {
                   "Turnover cleaning between guests",
                   "Fresh linens staged with optional linen service",
                   "Essentials restocked as an add-on",
-                  "✓ Chemical-free cleaning, ready for the next check-in",
+                  "Ready for the next check-in",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -545,9 +508,9 @@ export default function Home() {
             {/* Standard Cleaning */}
             <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Most Popular Badge */}
-              <div className="absolute top-4 right-4 bg-accent-gold text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+              <div className="absolute top-4 right-4 bg-accent-gold text-neutral-dark text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                 <Award className="w-3 h-3" />
-                Most Popular
+                Routine Upkeep
               </div>
               <div className="mb-6">
                 {mounted ? (
@@ -575,7 +538,6 @@ export default function Home() {
                   "Kitchen and bathroom cleaning",
                   "Trash removal and surface wiping",
                   "Perfect for regular maintenance",
-                  "✓ 100% eco-friendly products used throughout",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -601,7 +563,7 @@ export default function Home() {
             {/* Deep Cleaning */}
             <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Best Value Badge */}
-              <div className="absolute top-4 right-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+              <div className="absolute top-4 right-4 bg-green-800 text-whitetext-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 Best Value for First Clean
               </div>
@@ -631,7 +593,6 @@ export default function Home() {
                   "Baseboards, cabinet fronts, door frames",
                   "Blinds and detailed fixtures",
                   "Ideal for seasonal refresh",
-                  "✓ All-natural products, even for tough jobs",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -685,7 +646,7 @@ export default function Home() {
                   "Complete deep cleaning of entire property",
                   "Inside all cabinets, drawers, and appliances",
                   "Walls, shelving, top of cabinets",
-                  "✓ Move-in ready, spotless condition",
+                  "Move-in ready condition",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
@@ -707,16 +668,6 @@ export default function Home() {
                 Learn More
               </button>
             </div>
-          </div>
-
-          <div className="text-center">
-            <a
-              href="#services"
-              className="inline-flex items-center gap-2 text-primary-blue font-semibold hover:gap-3 transition-all"
-            >
-              View All Services
-              {mounted && <ArrowRight className="w-5 h-5" />}
-            </a>
           </div>
         </div>
       </section>
@@ -780,7 +731,7 @@ export default function Home() {
                           <>
                             {" "}
                             <span className="text-xs text-primary-blue">
-                              (Most Common)
+                              (Mid-size)
                             </span>
                           </>
                         )}
@@ -954,7 +905,7 @@ export default function Home() {
               onClick={() => setIsQuoteModalOpen(true)}
               className="bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl flex items-center gap-2"
             >
-              Get Exact Quote
+              {PRIMARY_CTA}
               {mounted && <ArrowRight className="w-5 h-5" />}
             </button>
             <a
@@ -1030,7 +981,7 @@ export default function Home() {
                 onClick={() => setIsQuoteModalOpen(true)}
                 className="flex items-center gap-2 bg-primary-blue text-white px-6 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl whitespace-nowrap"
               >
-                Ask About Recurring Discounts
+                {PRIMARY_CTA}
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>
@@ -1074,11 +1025,10 @@ export default function Home() {
                 </div>
               </div>
               <h3 className="text-2xl font-bold text-neutral-dark mb-4">
-                Book Online
+                Request Your Price
               </h3>
               <p className="text-neutral-gray leading-relaxed">
-                Choose your service and schedule in 60 seconds. No phone calls,
-                no hassle - just a few clicks and you're done.
+                Request online in about a minute, or call or text us.
               </p>
             </div>
 
@@ -1099,11 +1049,11 @@ export default function Home() {
                 </div>
               </div>
               <h3 className="text-2xl font-bold text-neutral-dark mb-4">
-                We Clean
+                Get Matched
               </h3>
               <p className="text-neutral-gray leading-relaxed">
-                Our background-checked professionals arrive on time with all
-                supplies. Sit back while we work our magic.
+                We pair you with an independent local cleaner and confirm a
+                time that works for you.
               </p>
             </div>
 
@@ -1156,7 +1106,7 @@ export default function Home() {
 
               {/* Heading */}
               <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
-                Premium Clean, Zero Compromise
+                A Clean Home, Gentler Products
               </h2>
 
               {/* Subheading */}
@@ -1169,8 +1119,7 @@ export default function Home() {
                 <p>
                   At LordCleaners, we believe you shouldn't have to choose
                   between a spotless home and a healthy planet. That's why we've
-                  committed to using only premium, eco-conscious cleaning
-                  solutions.
+                  committed to eco-conscious cleaning solutions.
                 </p>
 
                 <div>
@@ -1184,7 +1133,7 @@ export default function Home() {
                       ) : (
                         <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                       )}
-                      <span>100% biodegradable formulations</span>
+                      <span>Biodegradable formulations</span>
                     </li>
                     <li className="flex items-start gap-2">
                       {mounted ? (
@@ -1192,7 +1141,7 @@ export default function Home() {
                       ) : (
                         <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                       )}
-                      <span>All-natural, plant-based ingredients</span>
+                      <span>Plant-based ingredients</span>
                     </li>
                     <li className="flex items-start gap-2">
                       {mounted ? (
@@ -1200,7 +1149,7 @@ export default function Home() {
                       ) : (
                         <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                       )}
-                      <span>Zero harsh chemicals or toxic fumes</span>
+                      <span>No harsh chemicals or strong fumes</span>
                     </li>
                     <li className="flex items-start gap-2">
                       {mounted ? (
@@ -1208,23 +1157,7 @@ export default function Home() {
                       ) : (
                         <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                       )}
-                      <span>Non-toxic and safe for children and pets</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      {mounted ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      ) : (
-                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                      )}
-                      <span>EPA Safer Choice certified</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      {mounted ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      ) : (
-                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                      )}
-                      <span>Cruelty-free and ethically sourced</span>
+                      <span>Non-toxic options; tell us about children or pets</span>
                     </li>
                   </ul>
                 </div>
@@ -1233,15 +1166,9 @@ export default function Home() {
                   <strong className="text-neutral-dark">
                     What This Means for You:
                   </strong>{" "}
-                  You get the same powerful, spotless results without exposing
-                  your family to harmful chemicals. No toxic residue on
-                  surfaces. No harsh fumes lingering after we leave. Just a
-                  beautifully clean, healthy home.
-                </p>
-
-                <p>
-                  It's premium cleaning the way it should be—effective, safe,
-                  and environmentally responsible.
+                  Effective cleaning that is mindful of your home and the
+                  environment. If you have allergies or product preferences,
+                  tell us when you request your price.
                 </p>
               </div>
 
@@ -1250,7 +1177,7 @@ export default function Home() {
                 onClick={() => setIsQuoteModalOpen(true)}
                 className="group flex items-center gap-2 bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
               >
-                Get Free Quote
+                {PRIMARY_CTA}
                 {mounted ? (
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 ) : (
@@ -1270,7 +1197,7 @@ export default function Home() {
                 ) : (
                   <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
                 )}
-                <h4 className="font-bold text-neutral-dark">100% Natural</h4>
+                <h4 className="font-bold text-neutral-dark">Eco-Minded</h4>
               </div>
 
               {/* Icon Card 2: Biodegradable */}
@@ -1347,7 +1274,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Kissimmee's Trusted Cleaners */}
+            {/* Local */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
               <div className="flex justify-center mb-4">
                 {mounted ? (
@@ -1359,16 +1286,15 @@ export default function Home() {
                 )}
               </div>
               <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Kissimmee's Trusted Cleaners
+                Local Cleaners
               </h3>
               <p className="text-sm text-neutral-gray">
-                Proudly serving Kissimmee, FL and surrounding areas with
-                professional, reliable cleaning services tailored to Florida
-                homes.
+                We connect you with independent cleaners in Kissimmee, FL and
+                surrounding areas.
               </p>
             </div>
 
-            {/* Fully Insured */}
+            {/* Upfront pricing */}
             <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
               <div className="flex justify-center mb-4">
                 {mounted ? (
@@ -1380,91 +1306,11 @@ export default function Home() {
                 )}
               </div>
               <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Fully Insured
+                Upfront Pricing
               </h3>
               <p className="text-sm text-neutral-gray">
-                Complete peace of mind with comprehensive liability coverage
-              </p>
-            </div>
-
-            {/* Premium Eco-Friendly Products */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center">
-                    <Leaf className="w-7 h-7 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Premium Eco-Friendly Products
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                We exclusively use all-natural, non-toxic, 100% biodegradable
-                cleaning products. Safe for your family, pets, and the planet.
-              </p>
-            </div>
-
-            {/* Premium Service Standards */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                    <Award className="w-7 h-7 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Premium Service, Every Time
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                Professional-grade equipment, meticulous attention to detail,
-                and cleaners who take pride in their work. We deliver
-                excellence.
-              </p>
-            </div>
-
-            {/* Health-Conscious Cleaning */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center">
-                    <Heart className="w-7 h-7 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Health-Conscious Cleaning
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                No toxic fumes, no harsh chemicals, no respiratory irritants.
-                You can breathe easy the moment we're done—literally.
-              </p>
-            </div>
-
-            {/* Environmentally Responsible */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center">
-                    <Globe className="w-7 h-7 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Eco-Conscious Cleanliness
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                100% biodegradable products that break down naturally without
-                harming waterways or ecosystems. Clean homes, clean planet.
+                See starting prices by home size and get your quote before you
+                commit.
               </p>
             </div>
 
@@ -1483,7 +1329,7 @@ export default function Home() {
                 Flexible Scheduling
               </h3>
               <p className="text-sm text-neutral-gray">
-                Book same-day or schedule weeks ahead - we work around your life
+                Pick a time that suits you: one-time, weekly, bi-weekly or monthly
               </p>
             </div>
 
@@ -1503,8 +1349,7 @@ export default function Home() {
               </h3>
               <p className="text-sm text-neutral-gray">
                 Not completely satisfied? Contact us within 24 hours and we'll
-                return to re-clean any areas of concern at no charge. Your
-                happiness is our priority.
+                arrange a re-clean of those areas at no charge.
               </p>
             </div>
           </div>
@@ -1635,7 +1480,7 @@ export default function Home() {
                   Consistency You Can Count On
                 </h4>
                 <p className="text-neutral-gray text-sm leading-relaxed">
-                  We show up when we say we will, every single time
+                  Clear appointment times, agreed with you in advance
                 </p>
               </div>
               <div className="text-center md:text-left">
@@ -1696,7 +1541,7 @@ export default function Home() {
               {
                 question: "Do I need to provide cleaning supplies?",
                 answer:
-                  "No! We bring all professional-grade equipment and eco-friendly supplies. You don't need to provide anything.",
+                  "No! Your cleaner brings the equipment and supplies. You don't need to provide anything.",
               },
               {
                 question: "How long does a cleaning take?",
@@ -1709,9 +1554,9 @@ export default function Home() {
                   "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right.",
               },
               {
-                question: "Are your cleaners background-checked?",
+                question: "Who does the cleaning?",
                 answer:
-                  "Absolutely. Every team member undergoes thorough background checks and is fully trained in our cleaning protocols.",
+                  "LordCleaners is a matching service: we pair you with an independent local cleaner. If you have questions about who is coming, ask us before your appointment.",
               },
               {
                 question: "Can I schedule recurring cleanings?",
@@ -1725,23 +1570,12 @@ export default function Home() {
               {
                 question: "What cleaning products do you use?",
                 answer:
-                  "We use exclusively premium, eco-friendly cleaning products. All of our products are 100% biodegradable, plant-based, non-toxic, and free from harsh chemicals. They're safe for your family, pets, and the environment while delivering powerful, spotless results. We believe you shouldn't have to compromise between a clean home and a healthy home.",
+                  "We ask for eco-friendly, plant-based products that are biodegradable and non-toxic. If you have allergies or product preferences, tell us when you request your price.",
               },
               {
                 question: "Are your products safe for pets and children?",
                 answer:
-                  "Absolutely! Our all-natural, non-toxic products are completely safe for children and pets. Unlike harsh chemical cleaners, our eco-friendly solutions have no toxic fumes or residue. Your family can safely use all surfaces immediately after we're done cleaning.",
-              },
-              {
-                question:
-                  "Do eco-friendly products clean as well as regular cleaners?",
-                answer:
-                  "Yes! Our premium biodegradable products deliver the same spotless, powerful results as harsh chemical cleaners—just without the toxins. We've carefully selected professional-grade, plant-based solutions that are tough on dirt but gentle on your home and health.",
-              },
-              {
-                question: "Do I need to leave the house after you clean?",
-                answer:
-                  "No! One of the best benefits of our eco-friendly approach is that you don't need to vacate during or after cleaning. There are no harsh fumes or toxic residue—just fresh, clean air and spotless surfaces you can use immediately.",
+                  "We ask for non-toxic, eco-friendly products. Tell us about pets, children, allergies or sensitivities when you request your price so your cleaner can plan for them.",
               },
               {
                 question: "What is your cancellation policy?",
@@ -1796,19 +1630,19 @@ export default function Home() {
               onClick={() => setIsQuoteModalOpen(true)}
               className="group flex items-center justify-center gap-2 bg-white text-primary-blue px-8 py-4 rounded-full font-bold text-lg hover:bg-white/90 transition-all shadow-lg hover:shadow-xl"
             >
-              Book Now
+              {PRIMARY_CTA}
               {mounted ? (
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               ) : (
                 <IconPlaceholder className="w-5 h-5" />
               )}
             </button>
-            <button
-              onClick={() => setIsQuoteModalOpen(true)}
+            <a
+              href={PHONE_HREF}
               className="flex items-center justify-center gap-2 bg-transparent text-white px-8 py-4 rounded-full font-bold text-lg border-2 border-white/50 hover:border-white transition-all"
             >
-              Get Free Quote
-            </button>
+              Call {PHONE_DISPLAY}
+            </a>
           </div>
 
           {/* Trust Indicators */}
@@ -1819,7 +1653,7 @@ export default function Home() {
               ) : (
                 <IconPlaceholder className="w-4 h-4" />
               )}
-              <span>Fully Insured</span>
+              <span>Upfront Pricing</span>
             </div>
             <div className="flex items-center gap-2">
               {mounted ? (
@@ -1835,14 +1669,16 @@ export default function Home() {
               ) : (
                 <IconPlaceholder className="w-4 h-4" />
               )}
-              <span>Same-Day Booking</span>
+              <span>Local Cleaners</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300">
+      </main>
+
+      {/* Footer (bottom padding keeps it clear of the mobile action bar) */}
+      <footer className="bg-gray-900 text-gray-300 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 mb-12">
             {/* Column 1: Company Info */}
@@ -1861,48 +1697,9 @@ export default function Home() {
                 Modern cleaning done right.
               </p>
               <p className="text-sm text-gray-400 mb-6 leading-relaxed">
-                Professional cleaning services with premium eco-friendly
-                products. We use 100% biodegradable, non-toxic solutions that
-                bring peace and comfort to your home while protecting your
-                family and the planet. Family-owned, serving Kissimmee, FL and
-                surrounding areas.
+                A family-owned service that matches you with independent local
+                cleaners in Kissimmee, FL and surrounding areas.
               </p>
-              {/* Social Media Icons */}
-              <div className="flex gap-4">
-                <a
-                  href="#"
-                  aria-label="Facebook"
-                  className="w-10 h-10 bg-gray-800 hover:bg-primary-blue rounded-full flex items-center justify-center transition-colors"
-                >
-                  {mounted ? (
-                    <Facebook className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
-                  ) : (
-                    <IconPlaceholder className="w-5 h-5" />
-                  )}
-                </a>
-                <a
-                  href="#"
-                  aria-label="Instagram"
-                  className="w-10 h-10 bg-gray-800 hover:bg-primary-blue rounded-full flex items-center justify-center transition-colors"
-                >
-                  {mounted ? (
-                    <Instagram className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
-                  ) : (
-                    <IconPlaceholder className="w-5 h-5" />
-                  )}
-                </a>
-                <a
-                  href="#"
-                  aria-label="Twitter"
-                  className="w-10 h-10 bg-gray-800 hover:bg-primary-blue rounded-full flex items-center justify-center transition-colors"
-                >
-                  {mounted ? (
-                    <Twitter className="w-5 h-5 text-gray-400 hover:text-white transition-colors" />
-                  ) : (
-                    <IconPlaceholder className="w-5 h-5" />
-                  )}
-                </a>
-              </div>
             </div>
 
             {/* Column 2: Quick Links */}
@@ -1948,7 +1745,7 @@ export default function Home() {
                     onClick={() => setIsQuoteModalOpen(true)}
                     className="text-sm hover:text-primary-blue transition-colors text-left"
                   >
-                    Get Free Quote
+                    {PRIMARY_CTA}
                   </button>
                 </li>
               </ul>
@@ -1980,7 +1777,7 @@ export default function Home() {
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
                   <a
-                    href="tel:+1407-536-7428"
+                    href={PHONE_HREF}
                     className="text-sm hover:text-primary-blue transition-colors"
                   >
                     (407) 536-7428
@@ -2016,7 +1813,7 @@ export default function Home() {
                   <p className="text-sm text-gray-400">
                     © 2026 LORDKIQS LLC d/b/a Lord Cleaners. All rights reserved.
                   </p>
-                  <p className="text-xs text-gray-500 max-w-2xl">
+                  <p className="text-xs text-gray-400 max-w-2xl">
                     All services subject to our cancellation policy and terms of
                     service. Estimates provided sight-unseen are based on
                     information provided and may be adjusted upon arrival if
@@ -2026,19 +1823,19 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="flex items-center gap-6">
-                  <a
-                    href="#privacy"
+                  <Link
+                    href="/privacy"
                     className="text-sm text-gray-400 hover:text-white transition-colors"
                   >
                     Privacy Policy
-                  </a>
+                  </Link>
                   <span className="text-gray-600">|</span>
-                  <a
-                    href="#terms"
+                  <Link
+                    href="/terms"
                     className="text-sm text-gray-400 hover:text-white transition-colors"
                   >
                     Terms of Service
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -2082,15 +1879,6 @@ export default function Home() {
       {/* Chatbot Widget */}
       <ChatbotWidget onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
 
-      {/* Mobile Sticky Call Button */}
-      <a
-        href="tel:+1407-536-7428"
-        className="fixed bottom-4 left-4 md:hidden z-40 bg-primary-blue text-white px-6 py-4 rounded-full font-bold shadow-2xl hover:bg-primary-blue-hover transition-all flex items-center gap-2 animate-pulse"
-        aria-label="Call Now"
-      >
-        {mounted && <Phone className="w-5 h-5" />}
-        Call Now
-      </a>
     </div>
   );
 }
