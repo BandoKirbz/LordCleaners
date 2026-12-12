@@ -13,6 +13,7 @@ import {
   OTHER_FEES,
   RECURRING_MAX,
   SQFT_TIERS,
+  extraBathroomText,
   formatPrice,
   lowestPriceText,
   recurringBreakdownText,
@@ -31,7 +32,6 @@ import {
   Home as HomeIcon,
   Calendar,
   Users,
-  Leaf,
   Award,
   ChevronDown,
   Heart,
@@ -40,10 +40,18 @@ import {
   Phone,
   X,
   Menu,
-  Sprout,
 } from "lucide-react";
 import Link from "next/link";
-import { ECO_NOTE, PAYMENT_NOTE, PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA } from "@/lib/site";
+import {
+  AI_CALL_NOTE,
+  ECO_NOTE,
+  GUARANTEE_TEXT,
+  PAYMENT_NOTE,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  PRIMARY_CTA,
+  REQUEST_NOTE,
+} from "@/lib/site";
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -125,17 +133,23 @@ export default function Home() {
                 <IconPlaceholder className="w-6 h-6" />
               )}
               <span className="text-xl font-extrabold text-neutral-dark bg-gradient-to-r from-neutral-dark to-primary-blue bg-clip-text text-transparent">
-                LORDCLEANERS
+                Lord Cleaners
               </span>
             </div>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden md:flex items-center gap-4 lg:gap-8 whitespace-nowrap text-sm lg:text-base">
               <a
                 href="#services"
                 className="text-neutral-gray hover:text-neutral-dark transition-colors font-medium"
               >
                 Services
+              </a>
+              <a
+                href="#pricing"
+                className="text-neutral-gray hover:text-neutral-dark transition-colors font-medium"
+              >
+                Pricing
               </a>
               <a
                 href="#how-it-works"
@@ -195,6 +209,12 @@ export default function Home() {
                   Services
                 </button>
                 <button
+                  onClick={() => handleMobileNavClick("pricing")}
+                  className="w-full text-left px-4 py-3 text-neutral-gray hover:text-neutral-dark hover:bg-secondary-light-blue rounded-lg transition-colors font-medium"
+                >
+                  Pricing
+                </button>
+                <button
                   onClick={() => handleMobileNavClick("how-it-works")}
                   className="w-full text-left px-4 py-3 text-neutral-gray hover:text-neutral-dark hover:bg-secondary-light-blue rounded-lg transition-colors font-medium"
                 >
@@ -221,6 +241,14 @@ export default function Home() {
                 >
                   {PRIMARY_CTA}
                 </button>
+                <a
+                  href={PHONE_HREF}
+                  className="flex items-center gap-2 px-4 pt-3 font-bold text-neutral-dark"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call {PHONE_DISPLAY}
+                </a>
+                <p className="px-4 text-xs text-neutral-gray">{AI_CALL_NOTE}</p>
               </div>
             </div>
           )}
@@ -277,7 +305,7 @@ export default function Home() {
               </h1>
 
               {/* Subheadline */}
-              <p className="order-6 text-lg lg:text-xl text-neutral-gray leading-relaxed">
+              <p className="order-3 text-lg lg:text-xl text-neutral-gray leading-relaxed">
                 We match you with independent local cleaners. Tell us about your
                 space and get your price, online or by phone.
               </p>
@@ -305,7 +333,7 @@ export default function Home() {
                     )}
                   </div>
                   <span className="text-sm font-medium text-neutral-dark">
-                    100% Satisfaction Guarantee
+                    Free Re-Clean Guarantee
                   </span>
                 </div>
                 <div className="flex items-center gap-2 group/badge hover:scale-105 transition-transform">
@@ -323,7 +351,8 @@ export default function Home() {
               </div>
 
               {/* CTA Buttons */}
-              <div className="order-5 flex flex-col sm:flex-row gap-4">
+              <div id="hero-cta" className="order-5">
+                <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={() => setIsQuoteModalOpen(true)}
                   className="group flex items-center justify-center gap-2 bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
@@ -342,22 +371,28 @@ export default function Home() {
                 >
                   Call {PHONE_DISPLAY}
                 </a>
+                </div>
+                <p className="mt-3 text-sm font-medium text-neutral-dark">{REQUEST_NOTE}</p>
+                <p className="mt-1 hidden sm:block text-xs text-neutral-gray">{AI_CALL_NOTE}</p>
               </div>
 
               {/* Price line */}
               <div className="order-4 text-neutral-gray">
                 <p className="text-lg font-bold text-neutral-dark">
-                  From {lowestPriceText("standard")}* ·{" "}
-                  <span className="text-primary-blue">
-                    {DISCOUNTS.firstClean}% off your first clean
+                  From {lowestPriceText("standard")}*{" "}
+                  <span className="text-sm font-medium text-neutral-gray">
+                    (standard clean, {SQFT_TIERS[0].label})
                   </span>
                 </p>
-                <p className="text-sm">*Final price based on home size and condition</p>
+                <p className="text-sm font-semibold text-primary-blue">
+                  Founding-customer launch pricing: {DISCOUNTS.firstClean}% off your first clean
+                </p>
+                <p className="text-sm">*Price moves with home size, bathrooms and condition</p>
               </div>
             </div>
 
             {/* Right Column */}
-            <div className="relative order-3 lg:order-none">
+            <div className="relative order-6 lg:order-none">
               {/* Hero Image with Cleaning Photo */}
               <div className="relative w-full aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden shadow-2xl group">
                 {/* Actual cleaning image */}
@@ -409,23 +444,15 @@ export default function Home() {
 
               {/* Grand Opening Special Card */}
               <div className="absolute bottom-6 left-6 bg-white rounded-xl shadow-xl p-4 flex flex-col gap-2 min-w-[180px] border-2 border-primary-blue/20 hover:border-primary-blue/40 transition-all hover:scale-105">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="text-lg animate-bounce"
-                    style={{ animationDuration: "2s" }}
-                  >
-                    🎉
-                  </span>
-                  <span className="text-sm font-bold text-neutral-dark">
-                    Grand Opening
-                  </span>
-                </div>
+                <span className="self-start rounded-full bg-primary-blue px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                  Grand Opening
+                </span>
                 <div className="text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
                   {DISCOUNTS.firstClean}% OFF
                 </div>
                 <div className="text-xs text-neutral-gray flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-accent-gold" />
-                  First Clean Only
+                  Founding customers · first clean
                 </div>
               </div>
 
@@ -437,6 +464,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Low-risk summary */}
+      <section aria-labelledby="low-risk-title" className="py-10 lg:py-14 bg-white border-b border-neutral-light">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="low-risk-title" className="text-2xl font-extrabold text-neutral-dark mb-6 text-center">
+            New here? Here&apos;s why it&apos;s low-risk
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { title: "Pay after the clean", body: "By card, Venmo, Zelle or cash, once you've seen the results." },
+              { title: "Price upfront", body: "You get your price before anyone arrives." },
+              { title: "Free re-clean", body: GUARANTEE_TEXT },
+              { title: "Local owners, by phone", body: `Call ${PHONE_DISPLAY}. ${AI_CALL_NOTE}` },
+            ].map((item) => (
+              <li key={item.title} className="rounded-2xl border-2 border-neutral-light p-5">
+                <h3 className="flex items-center gap-2 font-bold text-neutral-dark mb-1">
+                  <CheckCircle2 className="w-5 h-5 text-primary-blue flex-shrink-0" />
+                  {item.title}
+                </h3>
+                <p className="text-sm text-neutral-gray">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Services Section */}
       <section id="services" className="py-20 lg:py-32 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -445,8 +497,9 @@ export default function Home() {
               Our Services
             </h2>
             <p className="text-xl text-neutral-gray">
-              Professional cleaning tailored to your needs
+              Four services, priced by home size
             </p>
+            <p className="mt-2 text-sm text-neutral-gray">{ECO_NOTE}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
@@ -690,7 +743,7 @@ export default function Home() {
             <div className="bg-green-50 border-2 border-green-200 rounded-full px-6 py-2 flex items-center gap-2">
               {mounted && <CheckCircle2 className="w-5 h-5 text-green-600" />}
               <span className="text-sm font-semibold text-green-800">
-                💰 Pay After You See Results · Card, Venmo, Zelle or Cash
+                Pay After You See Results · Card, Venmo, Zelle or Cash
               </span>
             </div>
           </div>
@@ -821,7 +874,7 @@ export default function Home() {
                   {mounted && (
                     <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
                   )}
-                  <span>Number of bathrooms</span>
+                  <span>Number of bathrooms ({extraBathroomText})</span>
                 </li>
                 <li className="flex items-start gap-2">
                   {mounted && (
@@ -853,10 +906,6 @@ export default function Home() {
                 <li>Request free quote with your details</li>
                 <li>We provide exact price within 24 hours</li>
                 <li>No hidden fees—price we quote is what you pay</li>
-                <li>
-                  100% satisfaction guarantee—contact us within 24 hours if
-                  needed
-                </li>
               </ol>
             </div>
           </div>
@@ -868,11 +917,10 @@ export default function Home() {
                 <Award className="w-8 h-8 text-green-600 mx-auto mb-2" />
               )}
               <div className="font-bold text-neutral-dark mb-1">
-                100% Satisfaction Guarantee
+                Free Re-Clean Guarantee
               </div>
               <div className="text-xs text-neutral-gray">
-                Not completely satisfied? Contact us within 24 hours and we'll
-                return to re-clean any areas of concern at no charge.
+                Tell us within 24 hours if we miss something
               </div>
             </div>
             <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 text-center">
@@ -920,7 +968,7 @@ export default function Home() {
       </section>
 
       {/* Recurring Discount Section */}
-      <section className="py-20 lg:py-32 bg-secondary-light-blue">
+      <section className="py-12 lg:py-16 bg-secondary-light-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-white to-secondary-light-blue rounded-2xl p-8 lg:p-12 border-2 border-primary-blue/20 shadow-xl">
             <div className="flex items-start gap-4 mb-6">
@@ -936,7 +984,7 @@ export default function Home() {
                   Save with Recurring Service
                 </h2>
                 <p className="text-lg text-neutral-gray mb-6">
-                  Book weekly, bi-weekly, or monthly cleaning and save {recurringDiscountText} on
+                  Choose weekly, bi-weekly, or monthly cleaning and save {recurringDiscountText} on
                   every visit. Lock in consistent service and lower prices.
                 </p>
               </div>
@@ -992,7 +1040,7 @@ export default function Home() {
       {/* How It Works Section */}
       <section
         id="how-it-works"
-        className="py-20 lg:py-32 bg-secondary-light-blue"
+        className="pt-4 pb-16 lg:pt-8 lg:pb-24 bg-secondary-light-blue"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -1028,7 +1076,8 @@ export default function Home() {
                 Request Your Price
               </h3>
               <p className="text-neutral-gray leading-relaxed">
-                Request online in about a minute, or call or text us.
+                Request online in about a minute, or call or text us. We
+                confirm your price within 24 hours.
               </p>
             </div>
 
@@ -1077,174 +1126,8 @@ export default function Home() {
                 Enjoy Your Space
               </h3>
               <p className="text-neutral-gray leading-relaxed">
-                Walk into a spotless home. Not completely satisfied? Contact us
-                within 24 hours and we'll return to make it right—free of
-                charge.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Eco-Friendly Promise Section */}
-      <section className="py-20 lg:py-32 bg-green-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Column - Content */}
-            <div className="space-y-6">
-              {/* Badge */}
-              <div className="flex items-center gap-2">
-                {mounted ? (
-                  <Leaf className="w-5 h-5 text-green-600" />
-                ) : (
-                  <IconPlaceholder className="w-5 h-5" />
-                )}
-                <span className="text-sm font-semibold text-green-800 bg-green-100 px-3 py-1 rounded-full uppercase tracking-wide">
-                  Eco-Friendly Options
-                </span>
-              </div>
-
-              {/* Heading */}
-              <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
-                A Clean Home, Gentler Products
-              </h2>
-
-              {/* Subheading */}
-              <p className="text-2xl font-bold text-green-700">
-                Gentler options when you ask for them.
-              </p>
-
-              {/* Body Text */}
-              <div className="space-y-4 text-neutral-gray leading-relaxed">
-                <p>{ECO_NOTE}</p>
-                <p>
-                  If you have allergies or product preferences, tell us when you
-                  request your price.
-                </p>
-              </div>
-
-              {/* CTA Button */}
-              <button
-                onClick={() => setIsQuoteModalOpen(true)}
-                className="group flex items-center gap-2 bg-primary-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-blue-hover transition-all shadow-lg hover:shadow-xl"
-              >
-                {PRIMARY_CTA}
-                {mounted ? (
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                ) : (
-                  <IconPlaceholder className="w-5 h-5" />
-                )}
-              </button>
-            </div>
-
-            {/* Right Column - Icon Grid */}
-            <div className="grid grid-cols-3 gap-3 lg:gap-6">
-              {[
-                { icon: Leaf, label: "Eco-Friendly on Request" },
-                { icon: Heart, label: "Pet-Safe on Request" },
-                { icon: Sprout, label: "Your Preferences" },
-              ].map(({ icon: Icon, label }) => (
-                <div key={label} className="bg-white rounded-xl p-4 lg:p-6 shadow-lg text-center">
-                  {mounted ? (
-                    <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <Icon className="w-7 h-7 text-green-600" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-14 h-14 mx-auto mb-4" />
-                  )}
-                  <h3 className="text-sm lg:text-base font-bold text-neutral-dark">{label}</h3>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us Section */}
-      <section className="py-20 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold text-neutral-dark mb-4">
-              Why Choose LordCleaners
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Local */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                    <MapPin className="w-7 h-7 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Local Cleaners
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                We connect you with independent cleaners across Central Florida.
-              </p>
-            </div>
-
-            {/* Upfront pricing */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                    <Shield className="w-7 h-7 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Upfront Pricing
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                See starting prices by home size and get your quote before you
-                commit.
-              </p>
-            </div>
-
-            {/* Flexible Scheduling */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                    <Clock className="w-7 h-7 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                Flexible Scheduling
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                Pick a time that suits you: one-time, weekly, bi-weekly or monthly
-              </p>
-            </div>
-
-            {/* Satisfaction Guaranteed */}
-            <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-              <div className="flex justify-center mb-4">
-                {mounted ? (
-                  <div className="w-14 h-14 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                    <Award className="w-7 h-7 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-14 h-14" />
-                )}
-              </div>
-              <h3 className="text-lg font-bold text-neutral-dark mb-2">
-                100% Satisfaction Guarantee
-              </h3>
-              <p className="text-sm text-neutral-gray">
-                Not completely satisfied? Contact us within 24 hours and we'll
-                arrange a re-clean of those areas at no charge.
+                Walk into a spotless home, and pay once you&apos;ve seen the
+                results.
               </p>
             </div>
           </div>
@@ -1252,7 +1135,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 lg:py-32 bg-secondary-light-blue">
+      <section id="about" className="py-16 lg:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-8">
             {/* Badge */}
@@ -1269,42 +1152,35 @@ export default function Home() {
 
             {/* Main Heading */}
             <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
-              Founded on Family & Service
-            </h2>
-
-            {/* Subheading */}
-            <p className="text-2xl font-bold text-primary-blue">
               Three Brothers. One Mission.
-            </p>
+            </h2>
 
             {/* Body Copy */}
             <div className="space-y-4 text-neutral-gray leading-relaxed">
+              <p className="text-lg font-semibold text-neutral-dark">
+                We hold every booking to the same standards, and we answer for
+                them:
+              </p>
+              <ul className="space-y-2">
+                {[
+                  "An appointment time agreed with you in advance",
+                  "A written list of what each service includes",
+                  "No additional charges without your approval",
+                ].map((standard) => (
+                  <li key={standard} className="flex items-start gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    <span>{standard}</span>
+                  </li>
+                ))}
+              </ul>
               <p>
-                LordCleaners was born from a simple belief: everyone deserves a
-                clean, peaceful space to call home.
+                Lord Cleaners is a family-owned matching service started by three
+                brothers in Central Florida, after watching people struggle with
+                missed appointments and inconsistent cleaning.
               </p>
               <p>
-                Founded by three brothers in Central Florida, we saw an
-                opportunity to do things differently. We watched too many people
-                struggle with inconsistent service, missed appointments, and
-                cleaners who treated their work as just another job.
-              </p>
-              <p>
-                We started LordCleaners because we genuinely care. For us,
-                cleaning isn't just about scrubbing floors—it's about creating
-                environments where families can thrive, where stress melts away,
-                and where you can truly relax in your own space.
-              </p>
-              <p>
-                As we serve Central Florida, our commitment
-                remains the same: show up on time, deliver exceptional results,
-                and treat every home like it's our own. We're not perfect, but
-                we promise to always put your satisfaction first.
-              </p>
-              <p>
-                This is more than a business to us. It's about serving others
-                and filling the gaps where the industry falls short—one spotless
-                home at a time.
+                Your cleaner is independent. We stay accountable to you: if
+                something isn&apos;t right, you call us.
               </p>
             </div>
 
@@ -1348,70 +1224,9 @@ export default function Home() {
                 )}
                 <div>
                   <div className="text-sm font-semibold text-neutral-dark">
-                    EST 2025
+                    Est. 2025
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* What Sets Us Apart Callout Box */}
-          <div className="mt-16 lg:mt-20 bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
-            <h3 className="text-2xl lg:text-3xl font-extrabold text-neutral-dark mb-8 text-center">
-              What Sets Us Apart
-            </h3>
-            <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-              <div className="text-center md:text-left">
-                <div className="flex justify-center md:justify-start mb-3">
-                  {mounted ? (
-                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                      <CheckCircle2 className="w-6 h-6 text-primary-blue" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-12 h-12" />
-                  )}
-                </div>
-                <h4 className="text-lg font-bold text-neutral-dark mb-2">
-                  Consistency You Can Count On
-                </h4>
-                <p className="text-neutral-gray text-sm leading-relaxed">
-                  Clear appointment times, agreed with you in advance
-                </p>
-              </div>
-              <div className="text-center md:text-left">
-                <div className="flex justify-center md:justify-start mb-3">
-                  {mounted ? (
-                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                      <Heart className="w-6 h-6 text-primary-blue" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-12 h-12" />
-                  )}
-                </div>
-                <h4 className="text-lg font-bold text-neutral-dark mb-2">
-                  Service from the Heart
-                </h4>
-                <p className="text-neutral-gray text-sm leading-relaxed">
-                  Your satisfaction isn't a metric—it's personal to us
-                </p>
-              </div>
-              <div className="text-center md:text-left">
-                <div className="flex justify-center md:justify-start mb-3">
-                  {mounted ? (
-                    <div className="w-12 h-12 bg-secondary-light-blue rounded-xl flex items-center justify-center">
-                      <Zap className="w-6 h-6 text-primary-blue" />
-                    </div>
-                  ) : (
-                    <IconPlaceholder className="w-12 h-12" />
-                  )}
-                </div>
-                <h4 className="text-lg font-bold text-neutral-dark mb-2">
-                  Always Improving
-                </h4>
-                <p className="text-neutral-gray text-sm leading-relaxed">
-                  New business means we're hungry to earn your trust and exceed
-                  expectations
-                </p>
               </div>
             </div>
           </div>
@@ -1446,12 +1261,12 @@ export default function Home() {
               {
                 question: "What if I'm not satisfied with the cleaning?",
                 answer:
-                  "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right.",
+                  GUARANTEE_TEXT,
               },
               {
                 question: "Who does the cleaning?",
                 answer:
-                  "LordCleaners is a matching service: we pair you with an independent local cleaner. If you have questions about who is coming, ask us before your appointment.",
+                  "Lord Cleaners is a matching service: we pair you with an independent local cleaner. If you have questions about who is coming, ask us before your appointment.",
               },
               {
                 question: "Can I schedule recurring cleanings?",
@@ -1460,7 +1275,7 @@ export default function Home() {
               {
                 question: "What areas do you serve?",
                 answer:
-                  "We proudly serve Central Florida. Enter your zip code during booking to confirm we service your area.",
+                  "We proudly serve Central Florida. Enter your zip code when you request your price to confirm we service your area.",
               },
               {
                 question: "What cleaning products do you use?",
@@ -1514,14 +1329,16 @@ export default function Home() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-20 lg:py-32 bg-gradient-to-br from-primary-blue via-[#4E73E5] to-accent-cyan">
+      <section id="final-cta" className="py-20 lg:py-32 bg-gradient-to-br from-primary-blue via-[#4E73E5] to-accent-cyan">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl lg:text-5xl font-extrabold text-white mb-4">
             Ready for a spotless space?
           </h2>
           <p className="text-xl text-white/90 mb-8">
-            Book your first clean and get {DISCOUNTS.firstClean}% off • Recurring service discounts
-            available
+            {REQUEST_NOTE}
+            <span className="mt-2 block text-base">
+              Launch pricing for founding customers: {DISCOUNTS.firstClean}% off your first clean
+            </span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -1543,6 +1360,7 @@ export default function Home() {
               Call {PHONE_DISPLAY}
             </a>
           </div>
+          <p className="-mt-4 mb-8 text-sm text-white">{AI_CALL_NOTE}</p>
 
           {/* Trust Indicators */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-white/80 text-sm">
@@ -1553,14 +1371,6 @@ export default function Home() {
                 <IconPlaceholder className="w-4 h-4" />
               )}
               <span>Upfront Pricing</span>
-            </div>
-            <div className="flex items-center gap-2">
-              {mounted ? (
-                <CheckCircle2 className="w-4 h-4" />
-              ) : (
-                <IconPlaceholder className="w-4 h-4" />
-              )}
-              <span>100% Satisfaction</span>
             </div>
             <div className="flex items-center gap-2">
               {mounted ? (
@@ -1589,12 +1399,9 @@ export default function Home() {
                   <IconPlaceholder className="w-6 h-6" />
                 )}
                 <h3 className="text-xl font-extrabold text-white">
-                  LORDCLEANERS
+                  Lord Cleaners
                 </h3>
               </div>
-              <p className="text-sm text-gray-400 mb-2 font-medium">
-                Modern cleaning done right.
-              </p>
               <p className="text-sm text-gray-400 mb-6 leading-relaxed">
                 A family-owned service that matches you with independent local
                 cleaners across Central Florida.
@@ -1613,6 +1420,14 @@ export default function Home() {
                     className="text-sm hover:text-primary-blue transition-colors"
                   >
                     Services
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#pricing"
+                    className="text-sm hover:text-primary-blue transition-colors"
+                  >
+                    Pricing
                   </a>
                 </li>
                 <li>
@@ -1675,12 +1490,15 @@ export default function Home() {
                   ) : (
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
-                  <a
-                    href={PHONE_HREF}
-                    className="text-sm hover:text-primary-blue transition-colors"
-                  >
-                    (407) 536-7428
-                  </a>
+                  <div>
+                    <a
+                      href={PHONE_HREF}
+                      className="text-sm hover:text-primary-blue transition-colors"
+                    >
+                      {PHONE_DISPLAY}
+                    </a>
+                    <p className="text-xs text-gray-400 mt-1">{AI_CALL_NOTE}</p>
+                  </div>
                 </li>
                 <li className="flex items-start gap-3">
                   {mounted ? (
@@ -1698,7 +1516,7 @@ export default function Home() {
                   ) : (
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
-                  <span className="text-sm">Mon-Sat: 8AM - 6PM EST</span>
+                  <span className="text-sm">Mon-Sat: 8AM - 6PM ET</span>
                 </li>
               </ul>
             </div>

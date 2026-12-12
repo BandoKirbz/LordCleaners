@@ -41,6 +41,25 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
   const [showBadge, setShowBadge] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
+  // The mobile action bar gets out of the way while the page's own CTAs are on screen.
+  const [ctaVisible, setCtaVisible] = useState(true);
+
+  useEffect(() => {
+    const targets = ["hero-cta", "final-cta"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setCtaVisible(visible.size > 0);
+    });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const widgetRef = useRef<HTMLDivElement>(null);
@@ -106,7 +125,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
     if (messages.length === 0) {
       setMessages([
         {
-          text: "👋 Hi! How can we help you today?",
+          text: "Hi! How can we help you today?",
           sender: "bot",
           timestamp: new Date(),
         },
@@ -204,7 +223,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
           
           // Create bot response directly from FAQ
           const botResponse: Message = {
-            text: `💡 ${faq.answer}`,
+            text: faq.answer,
             sender: "bot",
             timestamp: new Date(),
             suggestedQuestions: getRelatedQuestions(faq.category, faq.id),
@@ -292,7 +311,9 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
       {/* Mobile action bar: the only fixed element on phones */}
       <nav
         aria-label="Quick actions"
-        className="md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.6fr_1fr_1fr] gap-2 border-t border-neutral-light bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.6fr_1fr_1fr] gap-2 border-t border-neutral-light bg-white px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] transition-all ${
+          ctaVisible && !isOpen ? "invisible translate-y-full" : "visible translate-y-0"
+        }`}
       >
         <button
           type="button"
@@ -447,7 +468,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
                               onClick={() => handleQuickReply(faq.question)}
                               className="block w-full text-left text-xs bg-white/70 hover:bg-white active:bg-white rounded px-3 py-2.5 md:py-2 transition-colors border border-gray-200 touch-manipulation"
                             >
-                              💡 {faq.question}
+                              {faq.question}
                             </button>
                           ))}
                         </div>
