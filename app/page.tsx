@@ -359,7 +359,7 @@ export default function Home() {
             {/* Right Column */}
             <div className="relative order-3 lg:order-none">
               {/* Hero Image with Cleaning Photo */}
-              <div className="relative w-full aspect-[4/3] lg:aspect-squarerounded-2xl overflow-hidden shadow-2xl group">
+              <div className="relative w-full aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden shadow-2xl group">
                 {/* Actual cleaning image */}
                 <Image
                   src="/pro_cleaners.jpg"

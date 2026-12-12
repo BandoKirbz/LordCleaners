@@ -323,7 +323,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
       <div className="hidden md:block fixed bottom-6 right-6 z-40">
         {/* Badge */}
         {showBadge && !isOpen && (
-          <div className="absolute bottom-20 right-0bg-white rounded-lg shadow-xl p-3 max-w-[200px] border-2 border-primary-blue/20 animate-slideUp">
+          <div className="absolute bottom-20 right-0 bg-white rounded-lg shadow-xl p-3 max-w-[200px] border-2 border-primary-blue/20 animate-slideUp">
             <div className="flex items-start gap-2">
               <div className="flex-1">
                 <p className="text-sm font-semibold text-neutral-dark">
@@ -365,7 +365,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
       {isOpen && (
         <div
           ref={widgetRef}
-          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-24 md:right-6 z-40 w-[calc(100vw-2rem)] md:w-96 h-[600px] max-h-[calc(100dvh-10rem)] md:max-h-[80vh]bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col animate-slideUp"
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-24 md:right-6 z-40 w-[calc(100vw-2rem)] md:w-96 h-[600px] max-h-[calc(100dvh-10rem)] md:max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col animate-slideUp"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-primary-blue via-[#4E73E5] to-accent-cyan rounded-t-2xl p-3 md:p-4 flex items-center justify-between">
