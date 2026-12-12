@@ -563,7 +563,7 @@ export default function Home() {
             {/* Deep Cleaning */}
             <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Best Value Badge */}
-              <div className="absolute top-4 right-4 bg-green-800 text-whitetext-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+              <div className="absolute top-4 right-4 bg-green-800 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 Best Value for First Clean
               </div>
