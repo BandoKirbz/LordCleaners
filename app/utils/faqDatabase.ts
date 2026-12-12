@@ -11,6 +11,9 @@ import {
 } from "@/lib/pricing";
 import {
   CANCELLATION_NOTE,
+  DISCOUNT_STACK_NOTE,
+  FOUNDING_OFFER_TEXT,
+  VETTING_NOTE,
   ECO_NOTE,
   GUARANTEE_TEXT,
   PAYMENT_NOTE,
@@ -58,7 +61,7 @@ export const faqs: FAQ[] = [
     id: 2,
     question: "Do you offer recurring service discounts?",
     answer:
-      `Yes! Save ${recurringDiscountText} when you book regular cleaning services. ${recurringBreakdownText}. Lock in consistent service at lower prices!`,
+      `Yes! Save ${recurringDiscountText} when you book regular cleaning services. ${recurringBreakdownText}. ${DISCOUNT_STACK_NOTE}`,
     keywords: [
       "discount",
       "recurring",
@@ -333,11 +336,15 @@ export const faqs: FAQ[] = [
   // TRUST & SAFETY
   {
     id: 15,
-    question: "Are your cleaners background checked?",
+    question: "Are your cleaners vetted?",
     answer:
-      "Lord Cleaners matches you with independent local cleaners. Please ask us about background checks for the cleaner assigned to you before your appointment: call or text (407) 536-7428.",
+      `${VETTING_NOTE} If there is anything else you need to know about your cleaner, ask us before you book: call or text (407) 536-7428.`,
     keywords: [
       "background check",
+      "background checked",
+      "vetting",
+      "interviewed",
+      "verified",
       "trust",
       "safe",
       "reliable",
@@ -571,7 +578,7 @@ export const faqs: FAQ[] = [
     id: 34,
     question: "Is the price negotiable?",
     answer:
-      `Our prices are published by home size. As launch pricing, founding customers get their first clean at a discount, and recurring service includes a ${recurringDiscountText} discount.`,
+      `Our prices are published by home size. ${FOUNDING_OFFER_TEXT} Recurring service saves ${recurringDiscountText}. ${DISCOUNT_STACK_NOTE}`,
     keywords: [
       "negotiable",
       "discount",
@@ -615,11 +622,14 @@ export const faqs: FAQ[] = [
     id: 37,
     question: "Can I get a discount?",
     answer:
-      `Yes! As launch pricing for founding customers, your first clean is ${DISCOUNTS.firstClean}% off. We also offer ${recurringDiscountText} off recurring services (weekly, bi-weekly, monthly).`,
+      `Yes! ${FOUNDING_OFFER_TEXT} We also offer ${recurringDiscountText} off recurring services (weekly, bi-weekly, monthly). ${DISCOUNT_STACK_NOTE}`,
     keywords: [
       "discount",
       "promotion",
       "special offer",
+      "first clean",
+      "founding",
+      "launch pricing",
       "deal",
       "save money",
       "cheaper",

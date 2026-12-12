@@ -7,6 +7,7 @@ import {
   SERVICE_NAMES,
   breakdownText,
   estimateFor,
+  extraBathroomNote,
   formatRange,
   serviceIdFromName,
   sqftOptionLabel,
@@ -467,6 +468,9 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                   <p className="text-sm font-semibold text-neutral-dark">Your estimated range</p>
                   <p className="text-2xl font-extrabold text-primary-blue">{estimatedPrice}</p>
                   <p className="text-xs text-neutral-gray">Final price depends on home condition and requests.</p>
+                  {serviceIdFromName(formData.serviceType) === "standard" && (
+                    <p className="mt-1 text-xs text-neutral-gray">{extraBathroomNote}</p>
+                  )}
                 </div>
               )}
 

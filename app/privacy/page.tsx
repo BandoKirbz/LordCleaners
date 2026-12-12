@@ -33,6 +33,10 @@ export default function PrivacyPage() {
           text or email. We use them to prepare your quote and plan the clean.
         </li>
         <li>
+          For Airbnb turnovers, before and after photos of the property are
+          taken as a record of the clean.
+        </li>
+        <li>
           If you call us, an automated AI receptionist may answer. A summary of
           the call, including the details you give, is emailed to us.
         </li>

@@ -3,12 +3,15 @@ import Link from "next/link";
 import {
   CANCELLATION_NOTE,
   CONTACT_EMAIL,
+  DISCOUNT_STACK_NOTE,
+  FOUNDING_OFFER_TEXT,
   GUARANTEE_TEXT,
   PAYMENT_NOTE,
   PHONE_DISPLAY,
   PHONE_HREF,
   PRICE_PROMISE,
 } from "@/lib/site";
+import { extraBathroomNote, recurringBreakdownText } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Terms of Service - Lord Cleaners",
@@ -36,6 +39,12 @@ export default function TermsPage() {
         Prices shown on the site and in the request form are estimates. The final
         price depends on the size and condition of your space and is confirmed
         with you before the appointment. {PRICE_PROMISE} {PAYMENT_NOTE}
+      </p>
+      <p>{extraBathroomNote}</p>
+
+      <h2 className="text-xl font-bold">Discounts</h2>
+      <p>
+        {FOUNDING_OFFER_TEXT} {recurringBreakdownText}. {DISCOUNT_STACK_NOTE}
       </p>
 
       <h2 className="text-xl font-bold">Booking and cancellation</h2>

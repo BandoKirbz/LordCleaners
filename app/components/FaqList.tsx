@@ -7,7 +7,15 @@ import {
   recurringBreakdownText,
   standardPriceText,
 } from "@/lib/pricing";
-import { CANCELLATION_NOTE, ECO_NOTE, GUARANTEE_TEXT, PAYMENT_NOTE, WHO_CLEANS_TEXT } from "@/lib/site";
+import {
+  CANCELLATION_NOTE,
+  DISCOUNT_STACK_NOTE,
+  ECO_NOTE,
+  FOUNDING_OFFER_TEXT,
+  GUARANTEE_TEXT,
+  PAYMENT_NOTE,
+  WHO_CLEANS_TEXT,
+} from "@/lib/site";
 import { SERVICE_AREA_LINE } from "@/lib/serviceArea";
 
 /** The first TOP_COUNT are always shown; the rest sit behind "See all FAQs". */
@@ -45,7 +53,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "Can I schedule recurring cleanings?",
-    answer: `Yes! We offer weekly, bi-weekly, and monthly recurring services with discounts up to ${RECURRING_MAX}%. ${recurringBreakdownText}. You can manage your schedule anytime.`,
+    answer: `Yes! We offer weekly, bi-weekly, and monthly recurring services with discounts up to ${RECURRING_MAX}%. ${recurringBreakdownText}. ${DISCOUNT_STACK_NOTE} You can manage your schedule anytime.`,
+  },
+  {
+    question: "Is there a first-clean discount?",
+    answer: `${FOUNDING_OFFER_TEXT} ${DISCOUNT_STACK_NOTE}`,
   },
   {
     question: "What cleaning products do you use?",

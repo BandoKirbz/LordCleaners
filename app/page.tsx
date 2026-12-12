@@ -11,7 +11,7 @@ import {
   DISCOUNTS,
   MOVE_IN_OUT_ADDON,
   SQFT_TIERS,
-  extraBathroomText,
+  extraBathroomNote,
   formatPrice,
   lowestPriceText,
   recurringDiscountText,
@@ -41,6 +41,10 @@ import Link from "next/link";
 import {
   AI_CALL_NOTE,
   CANCELLATION_NOTE,
+  DISCOUNT_STACK_NOTE,
+  FOUNDING_OFFER_END_SHORT,
+  FOUNDING_OFFER_TEXT,
+  VETTING_NOTE,
   ECO_NOTE,
   GUARANTEE_TEXT,
   PHONE_DISPLAY,
@@ -384,7 +388,7 @@ export default function Home() {
                   </span>
                 </p>
                 <p className="text-sm font-semibold text-primary-blue">
-                  Founding-customer launch pricing: {DISCOUNTS.firstClean}% off your first clean
+                  {FOUNDING_OFFER_TEXT}
                 </p>
                 <p className="text-sm">*Price moves with home size, bathrooms and condition</p>
               </div>
@@ -445,7 +449,11 @@ export default function Home() {
                 <div className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
                   {DISCOUNTS.firstClean}% OFF
                 </div>
-                <div className="text-xs text-neutral-gray">Founding customers · first clean</div>
+                <div className="text-xs text-neutral-gray">
+                  Founding customers · first clean
+                  <br />
+                  through {FOUNDING_OFFER_END_SHORT}
+                </div>
               </div>
 
               {/* Decorative corner accent */}
@@ -811,7 +819,7 @@ export default function Home() {
             </h3>
             <ul className="list-disc pl-5 space-y-1 text-sm text-neutral-gray md:columns-2">
               <li>Home condition and clutter level</li>
-              <li>Number of bathrooms ({extraBathroomText})</li>
+              <li>Number of bathrooms. {extraBathroomNote}</li>
               <li>Special requests (inside fridge, oven, etc.)</li>
               <li>Pet hair or heavy soiling</li>
               <li>Access and parking</li>
@@ -862,7 +870,8 @@ export default function Home() {
             </div>
 
             <p className="text-xs md:text-sm text-neutral-gray pt-3 border-t border-neutral-light">
-              One-time cleans are at standard rates. All recurring services include priority scheduling.
+              One-time cleans are at standard rates. All recurring services include priority scheduling.{" "}
+              <span className="font-semibold text-neutral-dark">{DISCOUNT_STACK_NOTE}</span>
             </p>
           </div>
         </div>
@@ -901,6 +910,23 @@ export default function Home() {
               </li>
             ))}
           </ol>
+
+          <div className="mt-3 md:mt-8 rounded-2xl bg-white p-4 md:p-6 shadow-lg">
+            <h3 className="mb-2 md:mb-4 font-bold text-neutral-dark md:text-xl lg:text-center">
+              How matching works
+            </h3>
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-neutral-gray lg:grid lg:grid-cols-5 lg:gap-8 lg:space-y-0">
+              {[
+                VETTING_NOTE,
+                "You get your cleaner's first name before the visit.",
+                "Every job follows our written checklist for your service.",
+                "Airbnb turnovers include before/after photos.",
+                `You pay only after the clean, and the owners stay reachable at ${PHONE_DISPLAY}.`,
+              ].map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -979,7 +1005,7 @@ export default function Home() {
           <p className="text-base md:text-xl text-white/90 mb-5 md:mb-8">
             {REQUEST_NOTE}
             <span className="mt-2 block text-base">
-              Launch pricing for founding customers: {DISCOUNTS.firstClean}% off your first clean
+              {FOUNDING_OFFER_TEXT}
             </span>
           </p>
 

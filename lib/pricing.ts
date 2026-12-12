@@ -168,11 +168,12 @@ export const tierBullets = (service: ServiceId) =>
 export const tierSentence = (service: ServiceId) =>
   pricedTiers.map((t) => `${t.label.replace(" sq ft", " sqft")} is ${tierPriceText(t, service)}`).join(", ");
 
-export const extraBathroomText = `extra bathrooms beyond ${EXTRA_BATHROOM.includedBathrooms} are ${formatPrice(EXTRA_BATHROOM.fee)} each on Standard cleaning`;
+/** Mirrors estimateFor(): Standard only, counted in whole bathrooms beyond the included ones. */
+export const extraBathroomNote = `Standard cleaning includes ${EXTRA_BATHROOM.includedBathrooms} bathrooms; each full bathroom beyond ${EXTRA_BATHROOM.includedBathrooms} adds ${formatPrice(EXTRA_BATHROOM.fee)} (half baths aren't counted). Deep, Move In/Out and Airbnb prices don't add this fee.`;
 
 /** Chatbot-style answer to "how much does cleaning cost?". */
 export function standardPriceText(): string {
-  return `Our standard cleaning starts at ${lowestPriceText("standard")} for homes up to 750 sqft. Prices by size: ${tierSentence("standard")}. Homes over 3,000 sqft get a custom quote. ${extraBathroomText[0].toUpperCase()}${extraBathroomText.slice(1)}.`;
+  return `Our standard cleaning starts at ${lowestPriceText("standard")} for homes up to 750 sqft. Prices by size: ${tierSentence("standard")}. Homes over 3,000 sqft get a custom quote. ${extraBathroomNote}`;
 }
 
 export function deepPriceText(): string {

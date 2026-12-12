@@ -63,6 +63,8 @@ expectFaq("are your products safe for my dog?", 9, 30);
 expectFaq("what is your cancellation policy?", 39);
 expectFaq("are you insured?", 16);
 expectFaq("are your cleaners background checked?", 15);
+expectFaq("are your cleaners vetted?", 15);
+expectFaq("when does the founding discount end?", 37);
 expectFaq("do you clean offices?", 21);
 expectFaq("do you clean windows?", 33);
 expectFaq("do you clean carpets?", 4);

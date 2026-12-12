@@ -13,11 +13,11 @@ import {
 import {
   AIRBNB_ADDONS,
   DEEP_ADDON,
-  EXTRA_BATHROOM,
   MOVE_IN_OUT_ADDON,
   OTHER_FEES,
   SERVICE_NAMES,
   SQFT_TIERS,
+  extraBathroomNote,
   formatPrice,
   lowestPrice,
   tierPriceText,
@@ -102,7 +102,7 @@ const ServiceDetailModal = ({
       price: formatPrice(lowestPrice("standard")),
       tagline: "Perfect for regular maintenance",
       pricingGuide: guide("standard"),
-      pricingNote: `Add ${formatPrice(EXTRA_BATHROOM.fee)} per bathroom beyond ${EXTRA_BATHROOM.includedBathrooms} • Prices based on square footage`,
+      pricingNote: `Prices are based on square footage. ${extraBathroomNote}`,
       icon: Sparkles,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -394,7 +394,7 @@ const ServiceDetailModal = ({
         {
           step: "3",
           title: "Photo Report",
-          description: "Get photos, plus notes on damage or missing items",
+          description: "Get before and after photos, plus notes on damage or missing items",
         },
         {
           step: "4",

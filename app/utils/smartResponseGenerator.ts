@@ -200,7 +200,7 @@ const FOLLOW_UPS: Record<string, string[]> = {
   booking: [
     "How much does cleaning cost?",
     "What's included in standard cleaning?",
-    "Are your cleaners background checked?",
+    "Are your cleaners vetted?",
   ],
 };
 
