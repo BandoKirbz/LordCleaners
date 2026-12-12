@@ -400,10 +400,11 @@ export default function Home() {
                   src="/hero-clean-kitchen.jpg"
                   alt="Bright, freshly cleaned white kitchen"
                   fill
-                  className="object-cover"
+                  // Framed to leave the cookbook on the right-hand counter out of shot
+                  className="object-cover object-left origin-left scale-[1.32] lg:scale-100 lg:object-[20%_center]"
                   preload
                   fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1023px) 132vw, 864px"
                 />
 
                 {/* Gradient overlay for better text readability and brand color */}
@@ -929,9 +930,8 @@ export default function Home() {
                 Lord Cleaners started at home. Our mother showed us what it means
                 to care for a space, and for the people in it. We are three
                 brothers with one promise: to help everyone who reaches out with
-                good, caring service. We&apos;ll treat every home like it&apos;s
-                hers, show up when we say we will, and make sure you&apos;re
-                genuinely taken care of. And if something isn&apos;t right, call
+                good, caring service. We&apos;ll match you with care, stand behind
+                every booking, and make sure you&apos;re genuinely taken care of. And if something isn&apos;t right, call
                 us. We&apos;ll answer for it.
               </p>
             </div>
