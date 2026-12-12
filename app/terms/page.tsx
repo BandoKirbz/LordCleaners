@@ -27,8 +27,8 @@ export default function TermsPage() {
       <h2 className="text-xl font-bold">What we do</h2>
       <p>
         Lord Cleaners is a matching service. We connect people who need cleaning
-        with independent local cleaners in Orlando and nearby parts of
-        Central Florida. The cleaners are independent and are not Lord Cleaners employees.
+        with independent local cleaners in Kissimmee, Orlando and nearby
+        parts of Central Florida. The cleaners are independent and are not Lord Cleaners employees.
       </p>
 
       <h2 className="text-xl font-bold">Prices and estimates</h2>

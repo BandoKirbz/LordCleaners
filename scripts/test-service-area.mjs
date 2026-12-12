@@ -21,7 +21,7 @@ registerHooks({
 
 const area = await import("../lib/serviceArea.ts");
 const pricing = await import("../lib/pricing.ts");
-const { isValidZipFormat, getZipArea, zipMessage, FULL_SERVICE_AREAS, AIRBNB_ONLY_AREAS } = area;
+const { isValidZipFormat, getZipArea, zipError, SERVICE_ZIPS } = area;
 
 let failed = 0;
 function test(name, fn) {
@@ -34,9 +34,7 @@ function test(name, fn) {
   }
 }
 
-const { standard, deep, airbnb } = pricing.SERVICE_NAMES;
-const fullZips = Object.values(FULL_SERVICE_AREAS).flat();
-const airbnbZips = Object.values(AIRBNB_ONLY_AREAS).flat();
+const allZips = Object.values(SERVICE_ZIPS).flat();
 
 test("valid formats", () => {
   for (const zip of ["32789", "00000"]) assert.equal(isValidZipFormat(zip), true, zip);
@@ -44,39 +42,38 @@ test("valid formats", () => {
 test("invalid formats", () => {
   for (const zip of ["", "3278", "327890", "32789-1234", "3278a", " 32789"]) {
     assert.equal(isValidZipFormat(zip), false, JSON.stringify(zip));
-    assert.equal(zipMessage(zip, standard).blocks, true);
+    assert.equal(zipError(zip), area.ZIP_FORMAT_MESSAGE);
   }
 });
-test("full-service ZIP 32789", () => {
-  assert.deepEqual(getZipArea("32789"), { status: "full", city: "Winter Park" });
-  assert.equal(zipMessage("32789", standard), null);
-  assert.equal(zipMessage("32789", airbnb), null);
-});
-test("Airbnb-only ZIP 34741", () => {
-  assert.deepEqual(getZipArea("34741"), { status: "airbnb-only", city: "Kissimmee" });
-  assert.equal(zipMessage("34741", airbnb), null);
-  assert.equal(zipMessage("34741", ""), null);
-  for (const service of [standard, deep, "Not Sure - Help Me Choose"]) {
-    assert.equal(zipMessage("34741", service).blocks, false, service);
+test("served ZIPs", () => {
+  for (const [zip, city] of [["34741", "Kissimmee"], ["34769", "St. Cloud"], ["33896", "Davenport"], ["32789", "Winter Park"]]) {
+    assert.deepEqual(getZipArea(zip), { served: true, city }, zip);
+    assert.equal(zipError(zip), null, zip);
   }
 });
-test("out-of-area ZIP 10001 blocks", () => {
-  assert.deepEqual(getZipArea("10001"), { status: "out" });
-  assert.deepEqual(zipMessage("10001", airbnb), { message: area.ZIP_OUT_MESSAGE, blocks: true });
+test("out-of-area ZIPs are blocked", () => {
+  // Lake Mary, Oviedo, Altamonte Springs, New York
+  for (const zip of ["32746", "32765", "32701", "10001"]) {
+    assert.deepEqual(getZipArea(zip), { served: false }, zip);
+    assert.equal(zipError(zip), area.ZIP_OUT_MESSAGE, zip);
+  }
 });
 test("no ZIP listed twice", () => {
-  const all = [...fullZips, ...airbnbZips];
-  assert.deepEqual(all.filter((z, i) => all.indexOf(z) !== i), []);
-  assert.equal(all.every(isValidZipFormat), true);
+  assert.deepEqual(allZips.filter((z, i) => allZips.indexOf(z) !== i), []);
+  assert.equal(allZips.every(isValidZipFormat), true);
 });
 test("list sizes match the source data", () => {
-  assert.equal(FULL_SERVICE_AREAS.Orlando.length, 32);
-  assert.equal(fullZips.length, 42);
-  assert.equal(airbnbZips.length, 13);
+  assert.equal(SERVICE_ZIPS.Orlando.length, 32);
+  assert.equal(allZips.length, 54);
 });
-test("service-area sentence names every city and neighborhood", () => {
-  const names = [...Object.keys(FULL_SERVICE_AREAS), ...Object.keys(AIRBNB_ONLY_AREAS), ...area.ORLANDO_NEIGHBORHOODS];
-  for (const name of names) assert.ok(area.SERVICE_AREA_LINE.includes(name), name);
+test("service-area sentence names every area and none of the dropped ones", () => {
+  for (const name of [...area.CORE_AREAS, ...area.EXTENDED_AREAS]) assert.ok(area.SERVICE_AREA_LINE.includes(name), name);
+  for (const name of ["Lake Mary", "Oviedo", "Altamonte"]) assert.ok(!area.SERVICE_AREA_LINE.includes(name), name);
+});
+test("extra-bathroom fee: Standard only, whole bathrooms beyond 2", () => {
+  const max = (service, baths) => pricing.estimateFor(service, "1501 to 2000 sq ft", baths).max;
+  assert.deepEqual([2, 2.5, 3, 3.5, 4].map((n) => max("standard", n) - max("standard", 2)), [0, 0, 25, 25, 50]);
+  for (const service of ["deep", "moveInOut", "airbnb"]) assert.equal(max(service, 4), max(service, 2), service);
 });
 test("every square-footage form value still estimates", () => {
   for (const option of pricing.SQFT_FORM_OPTIONS) {

@@ -49,7 +49,7 @@ expectFaq("How much is a deep clean?", 1, 33);
 expectFaq("what areas do you serve?", 23);
 expectFaq("do you serve Orlando?", 23);
 expectFaq("where are you located", 23);
-for (const city of ["Winter Park", "Kissimmee", "Dr. Phillips", "Lake Mary", "Clermont", "Altamonte Springs"]) {
+for (const city of ["Winter Park", "Kissimmee", "Dr. Phillips", "St. Cloud", "Celebration", "ChampionsGate", "Reunion", "Four Corners", "Clermont"]) {
   expectFaq(`do you serve ${city}?`, 23);
 }
 expectFaq("who does the cleaning?", 46);

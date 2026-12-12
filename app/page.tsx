@@ -1025,7 +1025,7 @@ export default function Home() {
               </div>
               <p className="text-sm text-gray-400 md:mb-6 leading-relaxed">
                 A family-owned service that matches you with independent local
-                cleaners in Orlando and nearby.
+                cleaners in Orlando, Kissimmee and nearby.
               </p>
             </div>
 

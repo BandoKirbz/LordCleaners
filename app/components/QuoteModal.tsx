@@ -19,7 +19,7 @@ import {
   contactErrors,
   PREFERRED_TIMES,
 } from "@/lib/quote";
-import { zipMessage } from "@/lib/serviceArea";
+import { zipError as checkZip } from "@/lib/serviceArea";
 import { PHONE_DISPLAY, PRIMARY_CTA } from "@/lib/site";
 
 interface Photo {
@@ -90,14 +90,12 @@ function Field({
   label,
   required,
   error,
-  note,
   children,
 }: {
   id: string;
   label: string;
   required?: boolean;
   error?: string;
-  note?: string;
   children: ReactNode;
 }) {
   return (
@@ -109,11 +107,6 @@ function Field({
       {error && (
         <p id={`${id}-error`} className="mt-1 text-sm text-red-600">
           {error}
-        </p>
-      )}
-      {note && (
-        <p id={`${id}-note`} role="status" className="mt-1 text-sm font-medium text-primary-blue">
-          {note}
         </p>
       )}
     </div>
@@ -256,8 +249,8 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
     if (!formData.squareFootage) next.squareFootage = "Please select the size";
     if (!formData.bedrooms) next.bedrooms = "Please select bedrooms";
     if (!formData.bathrooms) next.bathrooms = "Please select bathrooms";
-    const zipProblem = zipMessage(formData.zipCode, formData.serviceType);
-    if (zipProblem?.blocks) next.zipCode = zipProblem.message;
+    const zipProblem = checkZip(formData.zipCode);
+    if (zipProblem) next.zipCode = zipProblem;
     if (!formData.name.trim()) next.name = "Name is required";
     Object.assign(next, contactErrors(formData.email, formData.phone));
     setErrors(next);
@@ -331,12 +324,10 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
 
   const estimatedPrice = calculateEstimate();
   // Speak up once the ZIP is complete, left, or submitted; not on the first keystroke.
-  const zipNotice =
+  const zipError =
     zipTouched || errors.zipCode || formData.zipCode.length === 5
-      ? zipMessage(formData.zipCode, formData.serviceType)
-      : null;
-  const zipError = zipNotice?.blocks ? zipNotice.message : undefined;
-  const zipNote = zipNotice && !zipNotice.blocks ? zipNotice.message : undefined;
+      ? (checkZip(formData.zipCode) ?? undefined)
+      : undefined;
 
   if (!isOpen) return null;
 
@@ -491,7 +482,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     className={inputClass(errors.name)}
                   />
                 </Field>
-                <Field id="zipCode" label="ZIP code" required error={zipError} note={zipNote}>
+                <Field id="zipCode" label="ZIP code" required error={zipError}>
                   <input
                     type="text"
                     id="zipCode"
@@ -503,7 +494,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     onChange={handleChange}
                     onBlur={() => setZipTouched(true)}
                     aria-invalid={zipError ? true : undefined}
-                    aria-describedby={zipError ? "zipCode-error" : zipNote ? "zipCode-note" : undefined}
+                    aria-describedby={zipError ? "zipCode-error" : undefined}
                     className={inputClass(zipError)}
                   />
                 </Field>

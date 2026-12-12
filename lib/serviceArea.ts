@@ -1,15 +1,21 @@
 /**
- * Where Lord Cleaners works. Edit this file to add/remove areas.
+ * Where Lord Cleaners works. Edit this file to add/remove areas. Every service is
+ * offered in every area listed here: a ZIP is either served or it isn't.
  *
  * ZIP lists compiled Dec 2026 from zip-codes.com city pages (USPS standard ZIPs by
- * primary city; PO Box/unique ZIPs excluded). Neighborhoods (Baldwin Park, College
- * Park, Lake Nona, Dr. Phillips) are inside Orlando ZIPs.
+ * primary city; PO Box/unique ZIPs excluded). Neighborhoods and communities map to
+ * these ZIPs:
+ *  - Celebration, Reunion and parts of Four Corners: Kissimmee ZIPs
+ *  - ChampionsGate (33896) and parts of Four Corners (33837): Davenport ZIPs
+ *  - Parts of Four Corners (34714): Clermont ZIPs
+ *  - Baldwin Park, College Park, Lake Nona, Dr. Phillips: Orlando ZIPs
  */
 import { PHONE_DISPLAY } from "./site";
-import { SERVICE_NAMES } from "./pricing";
 
-/** Every service is offered here. */
-export const FULL_SERVICE_AREAS: Record<string, readonly string[]> = {
+/** ZIPs by USPS primary city. Each ZIP appears once. */
+export const SERVICE_ZIPS: Record<string, readonly string[]> = {
+  Kissimmee: ["34741", "34743", "34744", "34746", "34747", "34758", "34759"],
+  "St. Cloud": ["34769", "34771", "34772", "34773"],
   Orlando: [
     "32801", "32803", "32804", "32805", "32806", "32807", "32808", "32809", "32810", "32811",
     "32812", "32814", "32817", "32818", "32819", "32820", "32821", "32822", "32824", "32825",
@@ -20,58 +26,36 @@ export const FULL_SERVICE_AREAS: Record<string, readonly string[]> = {
   Maitland: ["32751"],
   Windermere: ["34786"],
   "Winter Garden": ["34787"],
-  "Altamonte Springs": ["32701", "32714"],
-  "Lake Mary": ["32746"],
-  Oviedo: ["32765", "32766"],
-};
-
-/** Only Airbnb / short-term rental turnovers are offered here. */
-export const AIRBNB_ONLY_AREAS: Record<string, readonly string[]> = {
-  Kissimmee: ["34741", "34743", "34744", "34746", "34747", "34758", "34759"],
   Davenport: ["33837", "33896", "33897"],
   Clermont: ["34711", "34714", "34715"],
 };
 
-/** Named in copy and search; their ZIPs are part of the Orlando list. */
-export const ORLANDO_NEIGHBORHOODS = ["Baldwin Park", "College Park", "Lake Nona", "Dr. Phillips"] as const;
+/** Names used in copy and chatbot search. The two groups only change the sentence wording. */
+export const CORE_AREAS = [
+  "Kissimmee", "Celebration", "St. Cloud", "Orlando", "Lake Nona", "Dr. Phillips",
+  "Windermere", "Winter Garden", "College Park", "Baldwin Park", "Winter Park", "Maitland",
+] as const;
+export const EXTENDED_AREAS = ["Davenport", "ChampionsGate", "Reunion", "Four Corners", "Clermont"] as const;
 
-/** The full customer-facing sentence. Update it when you edit the lists above. */
-export const SERVICE_AREA_LINE =
-  "Serving Orlando, Winter Park, Baldwin Park, College Park, Maitland, Lake Nona, Dr. Phillips, Windermere, Winter Garden, Altamonte Springs, Lake Mary & Oviedo — plus Airbnb turnovers in Kissimmee, Davenport & Clermont.";
-export const SERVICE_AREA_SHORT = "Serving Orlando & nearby";
+const nameList = (names: readonly string[]) => `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
 
-export type ZipArea =
-  | { status: "full" | "airbnb-only"; city: string }
-  | { status: "out"; city?: undefined };
+export const SERVICE_AREA_LINE = `Serving ${nameList(CORE_AREAS)} — plus ${nameList(EXTENDED_AREAS)}, including vacation-rental turnovers.`;
+export const SERVICE_AREA_SHORT = "Serving Orlando, Kissimmee & nearby";
+
+export type ZipArea = { served: true; city: string } | { served: false };
 
 export const isValidZipFormat = (zip: string): boolean => /^\d{5}$/.test(zip);
 
-const findCity = (areas: Record<string, readonly string[]>, zip: string) =>
-  Object.keys(areas).find((city) => areas[city].includes(zip));
-
 export function getZipArea(zip: string): ZipArea {
-  const full = findCity(FULL_SERVICE_AREAS, zip);
-  if (full) return { status: "full", city: full };
-  const airbnb = findCity(AIRBNB_ONLY_AREAS, zip);
-  if (airbnb) return { status: "airbnb-only", city: airbnb };
-  return { status: "out" };
+  const city = Object.keys(SERVICE_ZIPS).find((name) => SERVICE_ZIPS[name].includes(zip));
+  return city ? { served: true, city } : { served: false };
 }
 
 export const ZIP_FORMAT_MESSAGE = "Enter a 5-digit ZIP code";
 export const ZIP_OUT_MESSAGE = `We don't serve this ZIP yet — call ${PHONE_DISPLAY} and we'll see what we can do`;
-export const ZIP_AIRBNB_ONLY_MESSAGE =
-  "In this area we currently offer Airbnb turnovers — call us for other services";
 
-/**
- * Inline message for the quote form, or null when there is nothing to say.
- * `blocks` = the form must not be submitted.
- */
-export function zipMessage(zip: string, serviceName: string): { message: string; blocks: boolean } | null {
-  if (!isValidZipFormat(zip)) return { message: ZIP_FORMAT_MESSAGE, blocks: true };
-  const { status } = getZipArea(zip);
-  if (status === "out") return { message: ZIP_OUT_MESSAGE, blocks: true };
-  if (status === "airbnb-only" && serviceName && serviceName !== SERVICE_NAMES.airbnb) {
-    return { message: ZIP_AIRBNB_ONLY_MESSAGE, blocks: false };
-  }
-  return null;
+/** Inline error for the quote form (the form can't be sent while there is one), or null. */
+export function zipError(zip: string): string | null {
+  if (!isValidZipFormat(zip)) return ZIP_FORMAT_MESSAGE;
+  return getZipArea(zip).served ? null : ZIP_OUT_MESSAGE;
 }

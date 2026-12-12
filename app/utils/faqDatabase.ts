@@ -18,9 +18,8 @@ import {
   WHO_CLEANS_TEXT,
 } from "@/lib/site";
 import {
-  AIRBNB_ONLY_AREAS,
-  FULL_SERVICE_AREAS,
-  ORLANDO_NEIGHBORHOODS,
+  CORE_AREAS,
+  EXTENDED_AREAS,
   SERVICE_AREA_LINE,
 } from "@/lib/serviceArea";
 
@@ -434,10 +433,10 @@ export const faqs: FAQ[] = [
       "areas",
       "location",
       "service area",
-      ...Object.keys(FULL_SERVICE_AREAS),
-      ...Object.keys(AIRBNB_ONLY_AREAS),
-      ...ORLANDO_NEIGHBORHOODS,
-      "Altamonte",
+      ...CORE_AREAS,
+      ...EXTENDED_AREAS,
+      "Saint Cloud",
+      "Champions Gate",
       "Central Florida",
       "where",
       "located",
