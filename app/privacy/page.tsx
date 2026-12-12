@@ -16,8 +16,8 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
       <p className="text-sm text-neutral-gray">Last updated December 2026</p>
       <p>
-        Lord Cleaners matches people in Kissimmee, Orlando and nearby
-        parts of Central Florida with independent local cleaners. This page explains what we collect and what we do with
+        Lord Cleaners matches people in Central Florida and
+        surrounding areas with independent local cleaners. This page explains what we collect and what we do with
         it.
       </p>
 

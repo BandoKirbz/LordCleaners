@@ -219,7 +219,7 @@ function getHelpfulFallback(): BotResponse {
   const popular = getRandomPopularFAQs(3);
   
   return {
-    text: `I can't answer that one. Call or text (407) 536-7428, or use the quote form (tap 'Get My Price' below) and ask in your request.\n\nHere are some questions I can answer:`,
+    text: `I can't answer that one. Call or text (407) 536-7428, or use the quote form (tap 'Get My Price' below) and ask in your request. Asking about your town? Even outside our listed areas, we may still be able to help.\n\nHere are some questions I can answer:`,
     faqs: popular,
     showQuoteButton: true,
     suggestedQuestions: [

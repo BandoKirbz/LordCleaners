@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Lord Cleaners - Cleaning Services in Orlando, Kissimmee & Central Florida",
+  title: "Lord Cleaners - Cleaning Services in Central Florida & Surrounding Areas",
   description:
-    `Get matched with an independent local cleaner in Orlando, Kissimmee and nearby. Request your price online in about a minute, or call or text us. Starting at ${lowestPriceText("standard")}.`,
+    `Get matched with an independent local cleaner in Orlando, Kissimmee, Central Florida & surrounding areas. Request your price online in about a minute, or call or text us. Starting at ${lowestPriceText("standard")}.`,
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://lordcleaners.com"),
   openGraph: {
-    title: "Lord Cleaners - Cleaning Services in Orlando, Kissimmee & Central Florida",
-    description: "Get matched with an independent local cleaner in Orlando, Kissimmee and nearby. Free quotes.",
+    title: "Lord Cleaners - Cleaning Services in Central Florida & Surrounding Areas",
+    description: "Get matched with an independent local cleaner in Central Florida & surrounding areas. Free quotes.",
     type: "website",
     locale: "en_US",
   },

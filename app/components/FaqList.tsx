@@ -16,7 +16,7 @@ import {
   PAYMENT_NOTE,
   WHO_CLEANS_TEXT,
 } from "@/lib/site";
-import { SERVICE_AREA_LINE } from "@/lib/serviceArea";
+import { OUTSIDE_AREA_INVITE, SERVICE_AREA_LINE } from "@/lib/serviceArea";
 
 /** The first TOP_COUNT are always shown; the rest sit behind "See all FAQs". */
 const TOP_COUNT = 5;
@@ -40,7 +40,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What areas do you serve?",
-    answer: `${SERVICE_AREA_LINE} Enter your ZIP code when you request your price to confirm your address.`,
+    answer: `${SERVICE_AREA_LINE} ${OUTSIDE_AREA_INVITE}`,
   },
   {
     question: "Do I need to provide cleaning supplies?",

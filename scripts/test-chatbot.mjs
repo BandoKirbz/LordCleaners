@@ -49,9 +49,14 @@ expectFaq("How much is a deep clean?", 1, 33);
 expectFaq("what areas do you serve?", 23);
 expectFaq("do you serve Orlando?", 23);
 expectFaq("where are you located", 23);
-for (const city of ["Winter Park", "Kissimmee", "Dr. Phillips", "St. Cloud", "Celebration", "ChampionsGate", "Reunion", "Four Corners", "Clermont"]) {
+for (const city of ["Winter Park", "Kissimmee", "Dr. Phillips", "St. Cloud", "Celebration", "ChampionsGate", "Reunion", "Four Corners", "Clermont", "Lakeland", "Winter Haven", "Haines City", "Auburndale", "Lake Wales", "Poinciana"]) {
   expectFaq(`do you serve ${city}?`, 23);
 }
+// Places we don't list still get an invitation, never a flat no
+expectFaq("do you serve Tampa?", 23);
+expectFaq("do you come to Sanford?", 23);
+expectText("do you serve Lake Mary?", "Just outside? Send a request or call (407) 536-7428");
+expectText("can you help in New Smyrna Beach?", "we may still be able to help");
 expectFaq("who does the cleaning?", 46);
 expectFaq("are there hidden fees?", 3, 36, 43);
 expectFaq("do you bring supplies?", 8);

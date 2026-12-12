@@ -23,6 +23,7 @@ import {
 import {
   CORE_AREAS,
   EXTENDED_AREAS,
+  OUTSIDE_AREA_INVITE,
   SERVICE_AREA_LINE,
 } from "@/lib/serviceArea";
 
@@ -435,7 +436,7 @@ export const faqs: FAQ[] = [
     id: 23,
     question: "What areas do you serve?",
     answer:
-      `${SERVICE_AREA_LINE} Enter your ZIP code when requesting a quote to confirm your address.`,
+      `${SERVICE_AREA_LINE} ${OUTSIDE_AREA_INVITE}`,
     keywords: [
       "areas",
       "location",
@@ -444,6 +445,16 @@ export const faqs: FAQ[] = [
       ...EXTENDED_AREAS,
       "Saint Cloud",
       "Champions Gate",
+      "Polk County",
+      "do you come",
+      "come to",
+      "do you go to",
+      "travel to",
+      "drive to",
+      "do you cover",
+      "do you service",
+      "outside your area",
+      "outside the area",
       "Central Florida",
       "where",
       "located",
@@ -457,7 +468,7 @@ export const faqs: FAQ[] = [
     id: 24,
     question: "Do you serve my neighborhood?",
     answer:
-      `${SERVICE_AREA_LINE} Include your ZIP code in your request and we'll confirm coverage.`,
+      `${SERVICE_AREA_LINE} ${OUTSIDE_AREA_INVITE}`,
     keywords: ["neighborhood", "my area", "near me", "local"],
     category: "location",
   },
