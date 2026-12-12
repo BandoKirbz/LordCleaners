@@ -2,6 +2,12 @@
 
 import { useState, useEffect, FormEvent } from "react";
 import { X, CheckCircle2, Loader2, ImagePlus } from "lucide-react";
+import {
+  breakdownText,
+  estimateFor,
+  formatRange,
+  serviceIdFromName,
+} from "@/lib/pricing";
 import { MAX_IMAGES, MAX_IMAGE_BYTES, HONEYPOT_FIELD, EMAIL_RE, isValidPhone, CONTACT_FALLBACK } from "@/lib/quote";
 
 interface Photo {
@@ -271,16 +277,9 @@ export default function QuoteModal({
         estimateText = estimatedPrice;
 
         // Add pricing breakdown details for business owners
-        if (formData.serviceType === "Deep Cleaning") {
-          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Base Standard Cleaning: Based on ${formData.squareFootage}\n- Deep Cleaning Add-on: +$120\n- Estimated Total: ${estimateText}`;
-        } else if (formData.serviceType === "Move In/Out Cleaning") {
-          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Base Standard Cleaning: Based on ${formData.squareFootage}\n- Move In/Out Add-on: +$140\n- Estimated Total: ${estimateText}`;
-        } else if (
-          formData.serviceType === "Airbnb / Short-Term Rental Turnover"
-        ) {
-          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Airbnb Turnover Rate: ${estimateText} (based on ${formData.squareFootage})\n- Note: Add-ons available (Linen: +$30, Supply reset: +$20)`;
-        } else {
-          estimateDetails = `\n\nPRICING BREAKDOWN:\n- Standard Cleaning Rate: ${estimateText} (based on ${formData.squareFootage})`;
+        const service = serviceIdFromName(formData.serviceType);
+        if (service) {
+          estimateDetails = breakdownText(service, formData.squareFootage, estimateText);
         }
       }
 
@@ -355,123 +354,14 @@ export default function QuoteModal({
     onClose();
   };
 
-  // Calculate estimated price range
+  // Estimate comes from lib/pricing.ts (same numbers as the website table)
   const calculateEstimate = (): string | null => {
-    if (
-      !formData.serviceType ||
-      !formData.squareFootage ||
-      !formData.bedrooms ||
-      !formData.bathrooms
-    ) {
+    const service = serviceIdFromName(formData.serviceType);
+    if (!service || !formData.squareFootage || !formData.bedrooms || !formData.bathrooms) {
       return null;
     }
-
-    let baseMin = 0;
-    let baseMax = 0;
-
-    // Base pricing by service type and square footage
-    let standardBasePrice = 0;
-
-    // Calculate Standard Cleaning base price
-    if (
-      formData.serviceType === "Standard Cleaning" ||
-      formData.serviceType === "Deep Cleaning" ||
-      formData.serviceType === "Move In/Out Cleaning"
-    ) {
-      if (formData.squareFootage === "0 to 750 sq ft") {
-        standardBasePrice = 115;
-      } else if (formData.squareFootage === "751 to 1000 sq ft") {
-        standardBasePrice = 135;
-      } else if (formData.squareFootage === "1001 to 1250 sq ft") {
-        standardBasePrice = 155;
-      } else if (formData.squareFootage === "1251 to 1500 sq ft") {
-        standardBasePrice = 175;
-      } else if (formData.squareFootage === "1501 to 2000 sq ft") {
-        standardBasePrice = 200;
-      } else if (formData.squareFootage === "2001 to 2500 sq ft") {
-        standardBasePrice = 240;
-      } else if (formData.squareFootage === "2501 to 3000 sq ft") {
-        standardBasePrice = 280;
-      } else if (formData.squareFootage === "Over 3000 sq ft") {
-        // Custom quote - base + $35 per 500 sq ft
-        // For estimate, we'll use a range based on 3000 sq ft base
-        standardBasePrice = 280;
-        baseMin = standardBasePrice;
-        baseMax = standardBasePrice + 100; // Estimate for custom quote
-      }
-    }
-
-    // Apply service-specific pricing
-    if (formData.serviceType === "Standard Cleaning") {
-      if (formData.squareFootage === "Over 3000 sq ft") {
-        // Already set above
-      } else {
-        baseMin = standardBasePrice;
-        baseMax = standardBasePrice + 20; // Small range for estimate
-      }
-    } else if (formData.serviceType === "Deep Cleaning") {
-      // Deep = Standard + $120
-      if (formData.squareFootage === "Over 3000 sq ft") {
-        baseMin = standardBasePrice + 120;
-        baseMax = standardBasePrice + 220;
-      } else {
-        baseMin = standardBasePrice + 120;
-        baseMax = standardBasePrice + 140;
-      }
-    } else if (formData.serviceType === "Move In/Out Cleaning") {
-      // Move In/Out = Standard + $140
-      if (formData.squareFootage === "Over 3000 sq ft") {
-        baseMin = standardBasePrice + 140;
-        baseMax = standardBasePrice + 240;
-      } else {
-        baseMin = standardBasePrice + 140;
-        baseMax = standardBasePrice + 160;
-      }
-    } else if (formData.serviceType === "Airbnb / Short-Term Rental Turnover") {
-      // Airbnb has its own pricing structure
-      if (formData.squareFootage === "0 to 750 sq ft") {
-        baseMin = 85;
-        baseMax = 85;
-      } else if (formData.squareFootage === "751 to 1000 sq ft") {
-        baseMin = 105;
-        baseMax = 105;
-      } else if (
-        formData.squareFootage === "1001 to 1250 sq ft" ||
-        formData.squareFootage === "1251 to 1500 sq ft"
-      ) {
-        // Both map to 1001-1500 range
-        baseMin = 130;
-        baseMax = 130;
-      } else if (formData.squareFootage === "1501 to 2000 sq ft") {
-        baseMin = 160;
-        baseMax = 160;
-      } else if (formData.squareFootage === "2001 to 2500 sq ft") {
-        baseMin = 185;
-        baseMax = 185;
-      } else if (formData.squareFootage === "2501 to 3000 sq ft") {
-        baseMin = 215;
-        baseMax = 215;
-      } else if (formData.squareFootage === "Over 3000 sq ft") {
-        baseMin = 215;
-        baseMax = 250; // Custom quote estimate
-      }
-    }
-
-    // Adjust for extra bathrooms (Standard Cleaning only)
-    if (formData.serviceType === "Standard Cleaning") {
-      const bathrooms = parseFloat(formData.bathrooms) || 1;
-      if (bathrooms > 2) {
-        const extraBaths = Math.floor(bathrooms - 2);
-        baseMin += extraBaths * 25;
-        baseMax += extraBaths * 25;
-      }
-    }
-
-    if (baseMin > 0 && baseMax > 0) {
-      return `$${baseMin}-${baseMax}`;
-    }
-
-    return null;
+    const range = estimateFor(service, formData.squareFootage, parseFloat(formData.bathrooms) || 1);
+    return range ? formatRange(range) : null;
   };
 
   const estimatedPrice = calculateEstimate();

@@ -6,6 +6,20 @@ import QuoteModal from "./components/QuoteModal";
 import ServiceDetailModal from "./components/ServiceDetailModal";
 import ChatbotWidget from "./components/ChatbotWidget";
 import {
+  DEEP_ADDON,
+  DISCOUNTS,
+  MOVE_IN_OUT_ADDON,
+  OTHER_FEES,
+  RECURRING_MAX,
+  SQFT_TIERS,
+  formatPrice,
+  lowestPriceText,
+  recurringBreakdownText,
+  recurringDiscountText,
+  standardPriceText,
+  tierPriceText,
+} from "@/lib/pricing";
+import {
   Sparkles,
   Shield,
   CheckCircle2,
@@ -40,7 +54,7 @@ export default function Home() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
   const [selectedServiceType, setSelectedServiceType] = useState<
-    "standard" | "deep" | "moveInOut" | null
+    "standard" | "deep" | "moveInOut" | "airbnb" | null
   >(null);
   const [preSelectedService, setPreSelectedService] = useState<string>("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -363,7 +377,7 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-gray">
                 <span className="flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-accent-gold" />
-                  From $115* • Recurring discounts available • No hidden fees
+                  From {lowestPriceText("standard")}* • Recurring discounts available • No hidden fees
                   <br />
                   <span className="text-sm">
                     *Final price based on home size and condition
@@ -373,7 +387,7 @@ export default function Home() {
                 <span>No hidden fees</span>
                 <span>•</span>
                 <span className="text-primary-blue font-semibold">
-                  15% off your first clean
+                  {DISCOUNTS.firstClean}% off your first clean
                 </span>
               </div>
             </div>
@@ -443,7 +457,7 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
-                  15% OFF
+                  {DISCOUNTS.firstClean}% OFF
                 </div>
                 <div className="text-xs text-neutral-gray flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-accent-gold" />
@@ -492,7 +506,7 @@ export default function Home() {
               </h3>
               <div className="mb-4">
                 <p className="text-2xl font-extrabold text-primary-blue">
-                  From $85*
+                  From {lowestPriceText("airbnb")}*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
                   *Empty property, all-inclusive
@@ -517,7 +531,7 @@ export default function Home() {
               </ul>
               <button
                 onClick={() => {
-                  setSelectedServiceType("moveInOut");
+                  setSelectedServiceType("airbnb");
                   setIsServiceModalOpen(true);
                 }}
                 className="w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
@@ -547,7 +561,7 @@ export default function Home() {
               </h3>
               <div className="mb-4">
                 <p className="text-2xl font-extrabold text-primary-blue">
-                  From $115*
+                  From {lowestPriceText("standard")}*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
                   *Based on square footage
@@ -603,10 +617,10 @@ export default function Home() {
               </h3>
               <div className="mb-4">
                 <p className="text-2xl font-extrabold text-primary-blue">
-                  From $235*
+                  From {lowestPriceText("deep")}*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
-                  *Standard price + $120
+                  *Standard price + {formatPrice(DEEP_ADDON)}
                 </p>
               </div>
               <ul className="space-y-3 mb-6">
@@ -658,10 +672,10 @@ export default function Home() {
               </h3>
               <div className="mb-4">
                 <p className="text-2xl font-extrabold text-primary-blue">
-                  From $255*
+                  From {lowestPriceText("moveInOut")}*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
-                  *Standard price + $140
+                  *Standard price + {formatPrice(MOVE_IN_OUT_ADDON)}
                 </p>
               </div>
               <ul className="space-y-3 mb-6">
@@ -753,185 +767,45 @@ export default function Home() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-neutral-light">
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      0 to 750 sq ft
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $115
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $235
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $255
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $85
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      751 to 1,000 sq ft
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $135
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $255
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $275
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $105
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors bg-primary-blue/5">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      1,001 to 1,500 sq ft{" "}
-                      <span className="text-xs text-primary-blue">
-                        (Most Common)
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $155-175
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $275-295
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $295-315
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue text-lg">
-                      $130
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      1,501 to 2,000 sq ft
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $200
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $320
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $340
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $160
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      2,001 to 2,500 sq ft
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $240
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $360
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $380
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $185
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      2,501 to 3,000 sq ft
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $280
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $400
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $420
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      $215
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-secondary-light-blue/30 transition-colors">
-                    <td className="px-6 py-4 font-semibold text-neutral-dark">
-                      Over 3,000 sq ft
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      Custom Quote
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      Custom Quote
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      Custom Quote
-                    </td>
-                    <td className="px-6 py-4 text-center font-bold text-primary-blue">
-                      Custom Quote
-                    </td>
-                  </tr>
+                  {SQFT_TIERS.map((t) => (
+                    <tr
+                      key={t.id}
+                      className={`hover:bg-secondary-light-blue/30 transition-colors${t.mostCommon ? " bg-primary-blue/5" : ""}`}
+                    >
+                      <td className="px-6 py-4 font-semibold text-neutral-dark">
+                        {t.label}
+                        {t.mostCommon && (
+                          <>
+                            {" "}
+                            <span className="text-xs text-primary-blue">
+                              (Most Common)
+                            </span>
+                          </>
+                        )}
+                      </td>
+                      {(["standard", "deep", "moveInOut", "airbnb"] as const).map((svc) => (
+                        <td
+                          key={svc}
+                          className={`px-6 py-4 text-center font-bold text-primary-blue${t.mostCommon ? " text-lg" : ""}`}
+                        >
+                          {tierPriceText(t, svc)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
 
             {/* Mobile Accordion */}
             <div className="md:hidden">
-              {[
-                {
-                  sqft: "0 to 750 sq ft",
-                  standard: "$115",
-                  deep: "$235",
-                  moveInOut: "$255",
-                  airbnb: "$85",
-                },
-                {
-                  sqft: "751 to 1,000 sq ft",
-                  standard: "$135",
-                  deep: "$255",
-                  moveInOut: "$275",
-                  airbnb: "$105",
-                },
-                {
-                  sqft: "1,001 to 1,500 sq ft",
-                  standard: "$155-175",
-                  deep: "$275-295",
-                  moveInOut: "$295-315",
-                  airbnb: "$130",
-                },
-                {
-                  sqft: "1,501 to 2,000 sq ft",
-                  standard: "$200",
-                  deep: "$320",
-                  moveInOut: "$340",
-                  airbnb: "$160",
-                },
-                {
-                  sqft: "2,001 to 2,500 sq ft",
-                  standard: "$240",
-                  deep: "$360",
-                  moveInOut: "$380",
-                  airbnb: "$185",
-                },
-                {
-                  sqft: "2,501 to 3,000 sq ft",
-                  standard: "$280",
-                  deep: "$400",
-                  moveInOut: "$420",
-                  airbnb: "$215",
-                },
-                {
-                  sqft: "Over 3,000 sq ft",
-                  standard: "Custom Quote",
-                  deep: "Custom Quote",
-                  moveInOut: "Custom Quote",
-                  airbnb: "Custom Quote",
-                },
-              ].map((row, idx) => (
+              {SQFT_TIERS.map((t) => ({
+                sqft: t.label,
+                standard: tierPriceText(t, "standard"),
+                deep: tierPriceText(t, "deep"),
+                moveInOut: tierPriceText(t, "moveInOut"),
+                airbnb: tierPriceText(t, "airbnb"),
+              })).map((row, idx) => (
                 <div
                   key={idx}
                   className="border-b border-neutral-light last:border-b-0"
@@ -1109,7 +983,7 @@ export default function Home() {
                   Save with Recurring Service
                 </h2>
                 <p className="text-lg text-neutral-gray mb-6">
-                  Book weekly, bi-weekly, or monthly cleaning and save 15-20% on
+                  Book weekly, bi-weekly, or monthly cleaning and save {recurringDiscountText} on
                   every visit. Lock in consistent service and lower prices.
                 </p>
               </div>
@@ -1126,7 +1000,7 @@ export default function Home() {
               <div className="bg-white rounded-xl p-4 border-2 border-neutral-light">
                 <div className="text-sm text-neutral-gray mb-1">Weekly</div>
                 <div className="text-2xl font-bold text-primary-blue mb-1">
-                  Save 20%
+                  Save {DISCOUNTS.weekly}%
                 </div>
                 <div className="text-xs text-neutral-gray">
                   Best value for regular maintenance
@@ -1135,7 +1009,7 @@ export default function Home() {
               <div className="bg-white rounded-xl p-4 border-2 border-neutral-light">
                 <div className="text-sm text-neutral-gray mb-1">Bi-Weekly</div>
                 <div className="text-2xl font-bold text-neutral-dark mb-1">
-                  Save 18%
+                  Save {DISCOUNTS.biweekly}%
                 </div>
                 <div className="text-xs text-neutral-gray">
                   Perfect balance of frequency and savings
@@ -1148,7 +1022,7 @@ export default function Home() {
                 <span className="font-semibold text-neutral-dark">
                   Monthly:
                 </span>{" "}
-                Save 15% • All recurring services include priority scheduling
+                Save {DISCOUNTS.monthly}% • All recurring services include priority scheduling
               </div>
               <button
                 onClick={() => setIsQuoteModalOpen(true)}
@@ -1815,8 +1689,7 @@ export default function Home() {
             {[
               {
                 question: "How much does cleaning cost?",
-                answer:
-                  "Our standard cleaning starts at $115 for homes up to 1,000 sqft. Prices vary based on square footage, number of bedrooms, and bathrooms. For example: 1,000-1,500 sqft is $140, 1,500-2,000 sqft is $170, and 2,000-2,500 sqft is $195. Additional bedrooms are $40 each, and extra bathrooms are $25 each. Request a free quote for an exact price based on your specific needs.",
+                answer: `${standardPriceText()} Request a free quote for an exact price based on your specific needs.`,
               },
               {
                 question: "Do I need to provide cleaning supplies?",
@@ -1840,8 +1713,7 @@ export default function Home() {
               },
               {
                 question: "Can I schedule recurring cleanings?",
-                answer:
-                  "Yes! We offer weekly, bi-weekly, and monthly recurring services with discounts up to 20%. Book weekly service and save 20%, bi-weekly saves 18%, and monthly saves 15%. You can manage your schedule anytime.",
+                answer: `Yes! We offer weekly, bi-weekly, and monthly recurring services with discounts up to ${RECURRING_MAX}%. ${recurringBreakdownText}. You can manage your schedule anytime.`,
               },
               {
                 question: "What areas do you serve?",
@@ -1871,8 +1743,7 @@ export default function Home() {
               },
               {
                 question: "What is your cancellation policy?",
-                answer:
-                  "We understand plans change! If you need to cancel or reschedule your appointment, we kindly ask for 48 hours advance notice. Cancellations made with less than 48 hours notice will incur a $40 fee. Same-day cancellations will be charged the full $40 fee. To avoid fees, please contact us as soon as you know you need to reschedule - we're always happy to find a new time that works for you!",
+                answer: `We understand plans change! If you need to cancel or reschedule your appointment, we kindly ask for 48 hours advance notice. Cancellations made with less than 48 hours notice will incur a ${formatPrice(OTHER_FEES.cancellation)} fee. Same-day cancellations will be charged the full ${formatPrice(OTHER_FEES.cancellation)} fee. To avoid fees, please contact us as soon as you know you need to reschedule - we're always happy to find a new time that works for you!`,
               },
             ].map((faq, index) => (
               <div
@@ -1914,7 +1785,7 @@ export default function Home() {
             Ready for a spotless space?
           </h2>
           <p className="text-xl text-white/90 mb-8">
-            Book your first clean and get 15% off • Recurring service discounts
+            Book your first clean and get {DISCOUNTS.firstClean}% off • Recurring service discounts
             available
           </p>
 
@@ -2188,6 +2059,7 @@ export default function Home() {
               standard: "Standard Cleaning",
               deep: "Deep Cleaning",
               moveInOut: "Move In/Out Cleaning",
+              airbnb: "Airbnb / Short-Term Rental Turnover",
             };
             setPreSelectedService(serviceMap[serviceType] || "");
             setIsQuoteModalOpen(true);

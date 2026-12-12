@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { lowestPriceText } from "@/lib/pricing";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -11,7 +12,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "LORDCLEANERS - Professional Cleaning Services in Kissimmee, FL",
   description:
-    "Professional cleaning done right in Kissimmee, FL. Book online in 60 seconds, sit back, and let our trained cleaners handle the rest. Starting at $115.",
+    `Professional cleaning done right in Kissimmee, FL. Book online in 60 seconds, sit back, and let our trained cleaners handle the rest. Starting at ${lowestPriceText("standard")}.`,
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

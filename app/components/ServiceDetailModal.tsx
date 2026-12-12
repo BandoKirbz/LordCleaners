@@ -11,11 +11,27 @@ import {
   Leaf,
   Award,
 } from "lucide-react";
+import {
+  AIRBNB_ADDONS,
+  DEEP_ADDON,
+  EXTRA_BATHROOM,
+  MOVE_IN_OUT_ADDON,
+  OTHER_FEES,
+  SERVICE_NAMES,
+  SQFT_TIERS,
+  formatPrice,
+  lowestPrice,
+  tierPriceText,
+  type ServiceId,
+} from "@/lib/pricing";
+
+const guide = (service: ServiceId) =>
+  SQFT_TIERS.map((t) => ({ size: t.label, price: tierPriceText(t, service) }));
 
 interface ServiceDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
-  serviceType: "standard" | "deep" | "moveInOut";
+  serviceType: "standard" | "deep" | "moveInOut" | "airbnb";
   onGetQuote?: (serviceType: string) => void;
 }
 
@@ -80,19 +96,13 @@ const ServiceDetailModal = ({
   if (!isOpen) return null;
 
   // Service configuration
-  const serviceConfig = {
+  const baseConfig = {
     standard: {
       name: "Standard Cleaning",
-      price: "$115",
+      price: formatPrice(lowestPrice("standard")),
       tagline: "Perfect for regular maintenance",
-      pricingGuide: [
-        { size: "0-1,000 sqft", price: "$115" },
-        { size: "1,000-1,500 sqft", price: "$140" },
-        { size: "1,500-2,000 sqft", price: "$170" },
-        { size: "2,000-2,500 sqft", price: "$195" },
-      ],
-      pricingNote:
-        "Add $40 per extra bedroom • Add $25 per extra bathroom • Prices based on square footage",
+      pricingGuide: guide("standard"),
+      pricingNote: `Add ${formatPrice(EXTRA_BATHROOM.fee)} per bathroom beyond ${EXTRA_BATHROOM.includedBathrooms} • Prices based on square footage`,
       icon: Sparkles,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -179,16 +189,10 @@ const ServiceDetailModal = ({
     },
     deep: {
       name: "Deep Cleaning",
-      price: "$220",
+      price: formatPrice(lowestPrice("deep")),
       tagline: "Ideal for seasonal refresh",
-      pricingGuide: [
-        { size: "1 Bedroom", price: "$220" },
-        { size: "2 Bedrooms", price: "$260" },
-        { size: "3 Bedrooms", price: "$320" },
-        { size: "4 Bedrooms", price: "$380" },
-      ],
-      pricingNote:
-        "Add $50 for heavy conditions • Add $30 for oven • Add $25 for fridge • Add $25 for sheet/linen change",
+      pricingGuide: guide("deep"),
+      pricingNote: `Standard price + ${formatPrice(DEEP_ADDON)} • Add ${formatPrice(OTHER_FEES.heavyCondition)} for heavy conditions • Add ${formatPrice(OTHER_FEES.oven)} for oven • Add ${formatPrice(OTHER_FEES.fridge)} for fridge • Add ${formatPrice(OTHER_FEES.deepLinenChange)} for sheet/linen change`,
       icon: Zap,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -260,18 +264,11 @@ const ServiceDetailModal = ({
       ],
     },
     moveInOut: {
-      name: "Airbnb / Short-Term Rental Turnover",
-      price: "$85",
-      tagline: "Stress-free turnover experience",
-      pricingGuide: [
-        { size: "Studio", price: "$85" },
-        { size: "1 Bedroom", price: "$110" },
-        { size: "2 Bedrooms", price: "$140" },
-        { size: "3 Bedrooms", price: "$170" },
-        { size: "4 Bedrooms", price: "$190" },
-      ],
-      pricingNote:
-        "Add $20 for linen change • Add $25 for supply restock • Perfect for Airbnb and short-term rental turnovers",
+      name: "Move In/Out Cleaning",
+      price: formatPrice(lowestPrice("moveInOut")),
+      tagline: "Stress-free move-in or move-out",
+      pricingGuide: guide("moveInOut"),
+      pricingNote: `Standard price + ${formatPrice(MOVE_IN_OUT_ADDON)} • Empty property required`,
       icon: HomeIcon,
       color: "text-primary-blue",
       bgColor: "bg-secondary-light-blue",
@@ -354,6 +351,19 @@ const ServiceDetailModal = ({
           description: "Getting your deposit back",
         },
       ],
+    },
+  };
+
+  const serviceConfig = {
+    ...baseConfig,
+    // Airbnb turnover shares the empty-property "what's included" content with Move In/Out
+    airbnb: {
+      ...baseConfig.moveInOut,
+      name: SERVICE_NAMES.airbnb,
+      price: formatPrice(lowestPrice("airbnb")),
+      tagline: "Stress-free turnover experience",
+      pricingGuide: guide("airbnb"),
+      pricingNote: `Add ${formatPrice(AIRBNB_ADDONS.linens)} for linens • Add ${formatPrice(AIRBNB_ADDONS.supplyRestock)} for supply restock • Perfect for Airbnb and short-term rental turnovers`,
     },
   };
 

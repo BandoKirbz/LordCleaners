@@ -7,6 +7,7 @@ import {
   type Intent,
 } from "./conversationalResponses";
 import { findRelevantFAQ, getRandomPopularFAQs } from "./faqMatcher";
+import { deepPriceText, standardPriceText } from "@/lib/pricing";
 
 export interface BotResponse {
   text: string;
@@ -119,7 +120,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     const bedroomMatch = input.match(/(\d+)\s*(bed|bedroom|br)/i);
     const bedrooms = bedroomMatch ? bedroomMatch[1] : "3";
     return {
-      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service (starting at $220 for 1-bedroom, $260 for 2-bedroom, $320 for 3-bedroom, or $380 for 4-bedroom). We're pet-friendly and can definitely accommodate your timeline. Click 'Get Free Quote' below and mention your specific needs - we'll make sure everything is perfect! ✨`,
+      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service. Pricing is based on square footage: ${deepPriceText()} We're pet-friendly and can definitely accommodate your timeline. Click 'Get Free Quote' below and mention your specific needs - we'll make sure everything is perfect! ✨`,
       showQuoteButton: true,
       emoji: "🏠",
     };
@@ -154,7 +155,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
 
     if (pricingMatch && bookingMatch) {
       return {
-        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: Our standard cleaning starts at $115 for homes up to 1,000 sqft. Prices vary by square footage: 1,000-1,500 sqft is $140, 1,500-2,000 sqft is $170, and 2,000-2,500 sqft is $195. Additional bedrooms are $40 each, and extra bathrooms are $25 each.\n\n📅 **Availability**: We can often schedule same-day or next-day! We work Monday-Saturday, 8am-6pm.\n\nReady to book? Click 'Get Free Quote' below!`,
+        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: ${standardPriceText()}\n\n📅 **Availability**: We can often schedule same-day or next-day! We work Monday-Saturday, 8am-6pm.\n\nReady to book? Click 'Get Free Quote' below!`,
         showQuoteButton: true,
         emoji: "💰",
       };
@@ -335,4 +336,3 @@ export function generateResponse(userInput: string): BotResponse {
   // 5. No match - provide helpful fallback
   return getHelpfulFallback(correctedInput);
 }
-

@@ -1,3 +1,14 @@
+import {
+  DEEP_ADDON,
+  OTHER_FEES,
+  airbnbPriceText,
+  formatPrice,
+  recurringBreakdownText,
+  recurringDiscountText,
+  standardPriceText,
+  tierBullets,
+} from "@/lib/pricing";
+
 export interface FAQ {
   id: number;
   question: string;
@@ -12,7 +23,7 @@ export const faqs: FAQ[] = [
     id: 1,
     question: "How much does cleaning cost?",
     answer:
-      "Our standard cleaning starts at $115 for homes up to 1,000 sqft in Kissimmee, FL. Prices vary based on square footage: 1,000-1,500 sqft is $140, 1,500-2,000 sqft is $170, and 2,000-2,500 sqft is $195. Additional bedrooms are $40 each, and extra bathrooms are $25 each. Request a free quote for an exact price based on your specific needs.",
+      `${standardPriceText()} Request a free quote for an exact price based on your specific needs.`,
     keywords: [
       "price",
       "cost",
@@ -33,7 +44,7 @@ export const faqs: FAQ[] = [
     id: 2,
     question: "Do you offer recurring service discounts?",
     answer:
-      "Yes! Save 15-20% when you book regular cleaning services. Weekly service saves 20%, bi-weekly saves 18%, and monthly saves 15%. Lock in consistent service at lower prices!",
+      `Yes! Save ${recurringDiscountText} when you book regular cleaning services. ${recurringBreakdownText}. Lock in consistent service at lower prices!`,
     keywords: [
       "discount",
       "recurring",
@@ -106,7 +117,7 @@ export const faqs: FAQ[] = [
     id: 6,
     question: "Do you clean inside refrigerators and ovens?",
     answer:
-      "Yes, but only with our deep cleaning service! 🧹\n\n**Standard Cleaning:** Covers exterior of appliances (countertops, stovetop, microwave exterior, fridge exterior)\n\n**Deep Cleaning:** Includes the inside of:\n• Ovens (add $30)\n• Refrigerators (add $25)\n• Dishwashers\n• Microwaves\n\nIf you need appliance cleaning, just mention it when booking your deep clean and we'll add it to your quote!",
+      `Yes, but only with our deep cleaning service! 🧹\n\n**Standard Cleaning:** Covers exterior of appliances (countertops, stovetop, microwave exterior, fridge exterior)\n\n**Deep Cleaning:** Includes the inside of:\n• Ovens (add ${formatPrice(OTHER_FEES.oven)})\n• Refrigerators (add ${formatPrice(OTHER_FEES.fridge)})\n• Dishwashers\n• Microwaves\n\nIf you need appliance cleaning, just mention it when booking your deep clean and we'll add it to your quote!`,
     keywords: [
       "refrigerator",
       "oven",
@@ -123,7 +134,7 @@ export const faqs: FAQ[] = [
     id: 7,
     question: "What is Airbnb/Short-Term Rental Turnover cleaning?",
     answer:
-      "Our Airbnb/Short-Term Rental Turnover service is perfect for rental properties between guests. It includes complete cleaning of all surfaces, bathrooms, kitchen, and bedrooms to ensure your property is guest-ready.\n\n**Pricing:**\n• Studio: $85\n• 1 Bedroom: $110\n• 2 Bedrooms: $140\n• 3 Bedrooms: $170\n• 4 Bedrooms: $190\n\n**Add-ons:**\n• Linen change: +$20\n• Supply restock: +$25\n\nPerfect for Airbnb hosts, vacation rentals, and short-term rental properties!",
+      `Our Airbnb/Short-Term Rental Turnover service is perfect for rental properties between guests. It includes complete cleaning of all surfaces, bathrooms, kitchen, and bedrooms to ensure your property is guest-ready.\n\n${airbnbPriceText()}\n\nPerfect for Airbnb hosts, vacation rentals, and short-term rental properties!`,
     keywords: [
       "move out",
       "move in",
@@ -165,7 +176,7 @@ export const faqs: FAQ[] = [
     id: 33,
     question: "What's included in deep cleaning?",
     answer:
-      "Deep cleaning includes everything in standard cleaning PLUS:\n\n**Inside Appliances:**\n• Inside ovens (add $30)\n• Inside refrigerators (add $25)\n• Inside dishwashers\n• Inside microwaves\n\n**Detailed Areas:**\n• Inside cabinets and drawers (emptied by you)\n• Behind and under movable appliances\n• Detailed baseboard and trim cleaning\n• Light fixtures and ceiling fan cleaning\n• Window sills, tracks, and interior glass\n• Door frames and detailed door cleaning\n• Detailed grout cleaning in bathrooms\n• Shower door and tile deep scrub\n• Closet floors and shelving (if accessible)\n• Air vent cover cleaning\n\n**Pricing:**\n• 1 Bedroom: $220\n• 2 Bedrooms: $260\n• 3 Bedrooms: $320\n• 4 Bedrooms: $380\n• Add $50 for heavy conditions\n• Add $25 for sheet/linen change",
+      `Deep cleaning includes everything in standard cleaning PLUS:\n\n**Inside Appliances:**\n• Inside ovens (add ${formatPrice(OTHER_FEES.oven)})\n• Inside refrigerators (add ${formatPrice(OTHER_FEES.fridge)})\n• Inside dishwashers\n• Inside microwaves\n\n**Detailed Areas:**\n• Inside cabinets and drawers (emptied by you)\n• Behind and under movable appliances\n• Detailed baseboard and trim cleaning\n• Light fixtures and ceiling fan cleaning\n• Window sills, tracks, and interior glass\n• Door frames and detailed door cleaning\n• Detailed grout cleaning in bathrooms\n• Shower door and tile deep scrub\n• Closet floors and shelving (if accessible)\n• Air vent cover cleaning\n\n**Pricing (Standard price + ${formatPrice(DEEP_ADDON)}):**\n${tierBullets("deep")}\n• Over 3,000 sqft: Custom Quote\n• Add ${formatPrice(OTHER_FEES.heavyCondition)} for heavy conditions\n• Add ${formatPrice(OTHER_FEES.deepLinenChange)} for sheet/linen change`,
     keywords: [
       "deep clean",
       "deep cleaning",
@@ -508,7 +519,7 @@ export const faqs: FAQ[] = [
     id: 34,
     question: "Is the price negotiable?",
     answer:
-      "Our pricing is fair and competitive for premium eco-friendly cleaning in Kissimmee, FL. We occasionally offer promotions—ask about current specials! Recurring service automatically includes 15-20% discount.",
+      `Our pricing is fair and competitive for premium eco-friendly cleaning in Kissimmee, FL. We occasionally offer promotions—ask about current specials! Recurring service automatically includes ${recurringDiscountText} discount.`,
     keywords: [
       "negotiable",
       "discount",
@@ -552,7 +563,7 @@ export const faqs: FAQ[] = [
     id: 37,
     question: "Can I get a discount?",
     answer:
-      "Yes! We offer 15-20% off recurring services (weekly, bi-weekly, monthly). We also occasionally run promotions for new customers—ask when you request a quote!",
+      `Yes! We offer ${recurringDiscountText} off recurring services (weekly, bi-weekly, monthly). We also occasionally run promotions for new customers—ask when you request a quote!`,
     keywords: [
       "discount",
       "promotion",
@@ -583,7 +594,7 @@ export const faqs: FAQ[] = [
     id: 39,
     question: "What is your cancellation policy?",
     answer:
-      "We kindly ask for 48 hours notice to cancel or reschedule. Cancellations with less than 48 hours notice incur a $40 fee. Same-day cancellations are charged the full $40. Contact us ASAP if you need to change your appointment and we'll waive fees when possible!",
+      `We kindly ask for 48 hours notice to cancel or reschedule. Cancellations with less than 48 hours notice incur a ${formatPrice(OTHER_FEES.cancellation)} fee. Same-day cancellations are charged the full ${formatPrice(OTHER_FEES.cancellation)}. Contact us ASAP if you need to change your appointment and we'll waive fees when possible!`,
     keywords: [
       "cancel",
       "cancellation",
