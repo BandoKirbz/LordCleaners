@@ -19,7 +19,7 @@ export const conversationalResponses: ConversationalResponse[] = [
       "howdy",
       "greetings",
     ],
-    response: "Hi there! 👋 Welcome to LordCleaners. How can I help you today?",
+    response: "Hi there! Welcome to Lord Cleaners. How can I help you today?",
     showQuickReplies: true,
   },
   {

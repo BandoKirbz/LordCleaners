@@ -1,5 +1,6 @@
 import {
   DEEP_ADDON,
+  DISCOUNTS,
   OTHER_FEES,
   airbnbPriceText,
   formatPrice,
@@ -8,7 +9,7 @@ import {
   standardPriceText,
   tierBullets,
 } from "@/lib/pricing";
-import { ECO_NOTE, PAYMENT_NOTE } from "@/lib/site";
+import { ECO_NOTE, GUARANTEE_TEXT, PAYMENT_NOTE } from "@/lib/site";
 
 export interface FAQ {
   id: number;
@@ -245,7 +246,7 @@ export const faqs: FAQ[] = [
     id: 11,
     question: "How do I book a cleaning?",
     answer:
-      "Booking is easy! Click the 'Get My Price' button, fill out the quick form with your home details, and we'll send you a personalized quote within 24 hours. Once you approve, we'll schedule your cleaning at your preferred time. You can also call or text (407) 536-7428 or email lordkiqs@gmail.com.",
+      "Start by requesting your price: tap 'Get My Price' and fill out the short form. It's a quote request, not an instant booking. We confirm your price within 24 hours, and once you approve it we agree a time with you. No payment until after the clean. You can also call or text (407) 536-7428 or email lordkiqs@gmail.com.",
     keywords: [
       "book",
       "schedule",
@@ -292,7 +293,7 @@ export const faqs: FAQ[] = [
     id: 14,
     question: "What days and hours do you clean?",
     answer:
-      "We clean Monday through Saturday, 8am to 6pm EST. We'll work around your schedule to find a convenient time for you.",
+      "We clean Monday through Saturday, 8am to 6pm ET. We'll work around your schedule to find a convenient time for you.",
     keywords: [
       "hours",
       "days",
@@ -309,7 +310,7 @@ export const faqs: FAQ[] = [
     id: 15,
     question: "Are your cleaners background checked?",
     answer:
-      "LordCleaners matches you with independent local cleaners. Please ask us about background checks for the cleaner assigned to you before your appointment: call or text (407) 536-7428.",
+      "Lord Cleaners matches you with independent local cleaners. Please ask us about background checks for the cleaner assigned to you before your appointment: call or text (407) 536-7428.",
     keywords: [
       "background check",
       "trust",
@@ -366,7 +367,7 @@ export const faqs: FAQ[] = [
     id: 20,
     question: "What if I'm not satisfied with the cleaning?",
     answer:
-      "We're committed to your complete satisfaction! If you're not happy with any aspect of our cleaning, contact us within 24 hours and we'll return to re-clean any areas of concern at no additional charge. We want every home to be spotless, and we appreciate the opportunity to make things right.",
+      GUARANTEE_TEXT,
     keywords: [
       "not satisfied",
       "unhappy",
@@ -450,7 +451,7 @@ export const faqs: FAQ[] = [
     id: 27,
     question: "Are you a local business?",
     answer:
-      "Yes! LordCleaners is family-owned and operated by three brothers based in Central Florida. We match clients with independent local cleaners in our community.",
+      "Yes! Lord Cleaners is family-owned and operated by three brothers based in Central Florida. We match clients with independent local cleaners in our community.",
     keywords: ["local", "family owned", "brothers", "who are you", "about"],
     category: "general",
   },
@@ -565,7 +566,7 @@ export const faqs: FAQ[] = [
     id: 37,
     question: "Can I get a discount?",
     answer:
-      `Yes! We offer ${recurringDiscountText} off recurring services (weekly, bi-weekly, monthly). We also occasionally run promotions for new customers—ask when you request a quote!`,
+      `Yes! As launch pricing for founding customers, your first clean is ${DISCOUNTS.firstClean}% off. We also offer ${recurringDiscountText} off recurring services (weekly, bi-weekly, monthly).`,
     keywords: [
       "discount",
       "promotion",
@@ -693,9 +694,9 @@ export const faqs: FAQ[] = [
   },
   {
     id: 45,
-    question: "What if LordCleaners needs to cancel?",
+    question: "What if Lord Cleaners needs to cancel?",
     answer:
-      "In the rare event we need to cancel due to emergency or unforeseen circumstances, we'll notify you as soon as possible and reschedule at your convenience with a priority booking. Your satisfaction and reliability are our top priorities!",
+      "In the rare event we need to cancel due to emergency or unforeseen circumstances, we'll notify you as soon as possible and reschedule at your convenience with a priority booking.",
     keywords: [
       "you cancel",
       "company cancel",

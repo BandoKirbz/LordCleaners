@@ -155,7 +155,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
 
     if (pricingMatch && bookingMatch) {
       return {
-        text: `Great questions! Here's the info you need:\n\n💰 **Pricing**: ${standardPriceText()}\n\n📅 **Availability**: We work Monday-Saturday, 8am-6pm. Call or text (407) 536-7428 to check dates.\n\nReady to book? Click 'Get My Price' below!`,
+        text: `Great questions! Here's the info you need:\n\n**Pricing**: ${standardPriceText()}\n\n**Availability**: We work Monday-Saturday, 8am-6pm ET. Call or text (407) 536-7428 to check dates.\n\nClick 'Get My Price' below to request your price.`,
         showQuoteButton: true,
         emoji: "💰",
       };
@@ -229,7 +229,7 @@ function formatFAQResponse(
   let suggestedQuestions: string[] = [];
 
   if (faqs.length === 1) {
-    text = `${emoji} ${faqs[0].answer}`;
+    text = faqs[0].answer;
     
     // Add suggested follow-up questions based on category
     if (faqs[0].category === "pricing") {
@@ -252,7 +252,7 @@ function formatFAQResponse(
       ];
     }
   } else {
-    text = `${emoji} Here are some answers that might help:\n\n`;
+    text = `Here are some answers that might help:\n\n`;
     faqs.forEach((faq, idx) => {
       text += `${idx + 1}. **${faq.question}**\n${faq.answer}\n\n`;
     });
@@ -273,7 +273,7 @@ function getHelpfulFallback(input: string): BotResponse {
   const popular = getRandomPopularFAQs(3);
   
   return {
-    text: `I'm not quite sure about that specific question, but I'm here to help!\n\nHere are some ways to get your answer:\n\n📧 **Request a Free Quote** - We'll answer your question personally within 24 hours\n💬 **Text us**: (407) 536-7428 for immediate help\n📨 **Email**: lordkiqs@gmail.com\n\nOr try asking in a different way! Here are some popular questions I can answer:`,
+    text: `I can't answer that one. Call or text (407) 536-7428, or use the quote form (tap 'Get My Price' below) and ask in your request.\n\nHere are some questions I can answer:`,
     faqs: popular,
     showQuoteButton: true,
     suggestedQuestions: [

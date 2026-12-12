@@ -14,7 +14,7 @@ export function findRelevantFAQ(userInput: string): FAQ[] {
   const input = normalizedInput;
   
   // Remove common filler words for better matching
-  const fillerWords = ['a', 'the', 'is', 'are', 'what', 'how', 'do', 'does', 'can', 'could', 'would', 'should', 'will', 'i', 'you', 'me', 'my', 'your'];
+  const fillerWords = ['a', 'the', 'is', 'are', 'what', 'how', 'do', 'does', 'can', 'could', 'would', 'should', 'will', 'i', 'you', 'me', 'my', 'your', 'offer', 'have', 'get', 'need', 'want', 'there', 'any', 'about', 'with', 'for', 'and', 'this', 'that'];
   const words = input.split(/\s+/).filter((word) => word.length > 2 && !fillerWords.includes(word));
 
   // Score each FAQ based on keyword matches
