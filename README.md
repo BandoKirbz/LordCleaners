@@ -18,6 +18,16 @@ Quote requests (including customer photos) are emailed through [Resend](https://
 
 If the variables are missing, the form tells visitors to email lordkiqs@gmail.com or call (407) 536-7428.
 
+## Setup: AI receptionist call leads (ElevenLabs)
+
+When the ElevenLabs agent "Lord Cleaners Receptionist" finishes a call, ElevenLabs sends a post-call webhook to `app/api/elevenlabs/post-call/route.ts`, which emails a lead summary through the same Resend setup as the quote form.
+
+1. In ElevenLabs, add a **post-call webhook** pointing to `https://lordcleaners.com/api/elevenlabs/post-call`.
+2. Copy the webhook's signing secret into Vercel as `ELEVENLABS_WEBHOOK_SECRET` (Production + Preview).
+3. Redeploy.
+
+Requests with a bad or stale signature get a 401, and the route returns 503 until the secret is set. Local check: `ELEVENLABS_WEBHOOK_SECRET=test-secret npm run dev`, then `ELEVENLABS_WEBHOOK_SECRET=test-secret node scripts/test-elevenlabs-webhook.mjs`.
+
 ## Getting Started
 
 First, run the development server:
