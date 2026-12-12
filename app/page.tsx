@@ -245,7 +245,6 @@ export default function Home() {
                   <Phone className="w-4 h-4" />
                   Call {PHONE_DISPLAY}
                 </a>
-                <p className="px-4 text-xs text-neutral-gray">{AI_CALL_NOTE}</p>
               </div>
             </div>
           )}
@@ -373,7 +372,7 @@ export default function Home() {
                 </a>
                 </div>
                 <p className="mt-3 text-sm font-medium text-neutral-dark">{REQUEST_NOTE}</p>
-                <p className="mt-1 hidden sm:block text-xs text-neutral-gray">{AI_CALL_NOTE}</p>
+                <p className="mt-1 text-xs text-neutral-gray">{AI_CALL_NOTE}</p>
               </div>
 
               {/* Price line */}
@@ -395,18 +394,20 @@ export default function Home() {
             <div className="relative order-6 lg:order-none">
               {/* Hero Image with Cleaning Photo */}
               <div className="relative w-full aspect-[16/10] md:aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden shadow-2xl group">
-                {/* Actual cleaning image */}
+                {/* Photo: Curtis Adams on Pexels (free Pexels license)
+                    https://www.pexels.com/photo/modern-white-kitchen-with-natural-light-36777880/ */}
                 <Image
-                  src="/pro_cleaners.jpg"
-                  alt="Professional cleaning team at work"
+                  src="/hero-clean-kitchen.jpg"
+                  alt="Bright, freshly cleaned white kitchen"
                   fill
                   className="object-cover"
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  preload
+                  fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
 
                 {/* Gradient overlay for better text readability and brand color */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-blue/30 via-primary-blue/10 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary-blue/15 via-primary-blue/5 to-transparent"></div>
 
                 {/* Subtle animated overlay pattern */}
                 <div className="absolute inset-0 opacity-5">
@@ -433,27 +434,17 @@ export default function Home() {
                     </div>
                   )}
                 </div>
-
-                {/* Bottom text overlay */}
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent p-6">
-                  <div className="flex items-center gap-2">
-                    {mounted && <Sparkles className="w-5 h-5 text-white" />}
-                  </div>
-                </div>
               </div>
 
               {/* Grand Opening Special Card */}
-              <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 bg-white rounded-xl shadow-xl p-3 md:p-4 flex flex-col gap-1 md:gap-2min-w-[180px] border-2 border-primary-blue/20 hover:border-primary-blue/40 transition-all hover:scale-105">
+              <div className="absolute bottom-3 left-3 md:bottom-6 md:left-6 bg-white rounded-xl shadow-xl p-3 md:p-4 flex flex-col gap-1 md:gap-2 md:min-w-[180px] border-2 border-primary-blue/20 hover:border-primary-blue/40 transition-all hover:scale-105">
                 <span className="self-start rounded-full bg-primary-blue px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
                   Grand Opening
                 </span>
-                <div className="text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
+                <div className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-primary-blue to-accent-cyan bg-clip-text text-transparent">
                   {DISCOUNTS.firstClean}% OFF
                 </div>
-                <div className="text-xs text-neutral-gray flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-accent-gold" />
-                  Founding customers · first clean
-                </div>
+                <div className="text-xs text-neutral-gray">Founding customers · first clean</div>
               </div>
 
               {/* Decorative corner accent */}
@@ -475,7 +466,7 @@ export default function Home() {
               { title: "Pay after the clean", body: "By card, Venmo, Zelle or cash, once you've seen the results." },
               { title: "Price upfront", body: "You get your price before anyone arrives." },
               { title: "Free re-clean", body: GUARANTEE_TEXT },
-              { title: "Local owners, by phone", body: `Call ${PHONE_DISPLAY}. ${AI_CALL_NOTE}` },
+              { title: "Local owners, by phone", body: `Call or text ${PHONE_DISPLAY}.` },
             ].map((item) => (
               <li key={item.title} className="rounded-2xl border-2 border-neutral-light p-3 md:p-5">
                 <h3 className="flex items-start gap-1.5 text-sm md:text-base font-bold text-neutral-dark mb-1">
@@ -490,7 +481,7 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-10 md:py-20 lg:py-32 bg-white">
+      <section id="services" className="pt-10 pb-4 md:pt-20 md:pb-8 lg:pt-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-5 md:mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold text-neutral-dark mb-2 md:mb-4">
@@ -507,61 +498,6 @@ export default function Home() {
 
           {/* Phones: a swipeable row with the next card peeking. Native scrolling, no script. */}
           <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
-            {/* Airbnb / Short-Term Rental Turnover - Cheapest */}
-            <div className="flex w-[82%] sm:w-[46%] shrink-0 snap-start flex-col md:w-auto bg-white rounded-2xl border-2 border-neutral-light p-5 md:p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
-              {/* Perfect for Landlords Badge */}
-              <div className="absolute top-4 right-4 bg-primary-blue text-white text-xs font-bold px-3 py-1 rounded-full">
-                Perfect for Hosts
-              </div>
-              <div className="mb-3 md:mb-6">
-                {mounted ? (
-                  <div className="w-12 h-12 md:w-16 md:h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
-                    <HomeIcon className="w-8 h-8 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-12 h-12 md:w-16 md:h-16" />
-                )}
-              </div>
-              <h3 className="text-xl md:text-2xl font-bold text-neutral-dark mb-2">
-                Airbnb / Short-Term Rental Turnover
-              </h3>
-              <div className="mb-4">
-                <p className="text-2xl font-extrabold text-primary-blue">
-                  From {lowestPriceText("airbnb")}*
-                </p>
-                <p className="text-sm text-neutral-gray mt-1">
-                  *Optional add-ons: linens +{formatPrice(AIRBNB_ADDONS.linens)},
-                  restock +{formatPrice(AIRBNB_ADDONS.supplyRestock)}
-                </p>
-              </div>
-              <ul className="space-y-2 md:space-y-3 mb-4 md:mb-6">
-                {[
-                  "Turnover cleaning between guests",
-                  "Fresh linens staged with optional linen service",
-                  "Essentials restocked as an add-on",
-                  "Ready for the next check-in",
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    {mounted ? (
-                      <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
-                    ) : (
-                      <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                    )}
-                    <span className="text-neutral-gray text-sm">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                onClick={() => {
-                  setSelectedServiceType("airbnb");
-                  setIsServiceModalOpen(true);
-                }}
-                className="mt-auto w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
-              >
-                Learn More
-              </button>
-            </div>
-
             {/* Standard Cleaning */}
             <div className="flex w-[82%] sm:w-[46%] shrink-0 snap-start flex-col md:w-auto bg-white rounded-2xl border-2 border-neutral-light p-5 md:p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Most Popular Badge */}
@@ -672,7 +608,7 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Move In/Out Cleaning - Most Expensive */}
+            {/* Move In/Out Cleaning */}
             <div className="flex w-[82%] sm:w-[46%] shrink-0 snap-start flex-col md:w-auto bg-white rounded-2xl border-2 border-neutral-light p-5 md:p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Perfect for Movers Badge */}
               <div className="absolute top-4 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -725,12 +661,67 @@ export default function Home() {
                 Learn More
               </button>
             </div>
+
+            {/* Airbnb / Short-Term Rental Turnover */}
+            <div className="flex w-[82%] sm:w-[46%] shrink-0 snap-start flex-col md:w-auto bg-white rounded-2xl border-2 border-neutral-light p-5 md:p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
+              {/* Perfect for Landlords Badge */}
+              <div className="absolute top-4 right-4 bg-primary-blue text-white text-xs font-bold px-3 py-1 rounded-full">
+                Perfect for Hosts
+              </div>
+              <div className="mb-3 md:mb-6">
+                {mounted ? (
+                  <div className="w-12 h-12 md:w-16 md:h-16 bg-secondary-light-blue rounded-xl flex items-center justify-center group-hover:bg-primary-blue/10 transition-colors">
+                    <HomeIcon className="w-8 h-8 text-primary-blue" />
+                  </div>
+                ) : (
+                  <IconPlaceholder className="w-12 h-12 md:w-16 md:h-16" />
+                )}
+              </div>
+              <h3 className="text-xl md:text-2xl font-bold text-neutral-dark mb-2">
+                Airbnb / Short-Term Rental Turnover
+              </h3>
+              <div className="mb-4">
+                <p className="text-2xl font-extrabold text-primary-blue">
+                  From {lowestPriceText("airbnb")}*
+                </p>
+                <p className="text-sm text-neutral-gray mt-1">
+                  *Optional add-ons: linens +{formatPrice(AIRBNB_ADDONS.linens)},
+                  restock +{formatPrice(AIRBNB_ADDONS.supplyRestock)}
+                </p>
+              </div>
+              <ul className="space-y-2 md:space-y-3 mb-4 md:mb-6">
+                {[
+                  "Turnover cleaning between guests",
+                  "Fresh linens staged with optional linen service",
+                  "Essentials restocked as an add-on",
+                  "Ready for the next check-in",
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    {mounted ? (
+                      <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    ) : (
+                      <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
+                    )}
+                    <span className="text-neutral-gray text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={() => {
+                  setSelectedServiceType("airbnb");
+                  setIsServiceModalOpen(true);
+                }}
+                className="mt-auto w-full py-3 px-6 rounded-full border-2 border-neutral-light hover:border-primary-blue hover:text-primary-blue transition-all font-semibold"
+              >
+                Learn More
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Pricing Guide Section */}
-      <section id="pricing" className="py-10 md:py-20 lg:py-32 bg-white">
+      <section id="pricing" className="pt-4 pb-10 md:pt-8 md:pb-20 lg:pb-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-5 md:mb-12">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-neutral-dark mb-2 md:mb-4">
@@ -746,7 +737,7 @@ export default function Home() {
           <div className="flex justify-center mb-5 md:mb-8">
             <div className="bg-green-50 border-2 border-green-200 rounded-full px-4 md:px-6 py-2 flex items-center gap-2 text-center">
               <span className="text-xs md:text-sm font-semibold text-green-800">
-                Pay After You See Results · Free Re-Clean Guarantee
+                Pay After You See Results
               </span>
             </div>
           </div>
@@ -833,7 +824,7 @@ export default function Home() {
       </section>
 
       {/* Recurring Discount Section */}
-      <section className="py-6 md:py-12 lg:py-16 bg-secondary-light-blue">
+      <section className="pt-6 pb-4 md:pt-12 md:pb-6 lg:pt-16 lg:pb-8 bg-secondary-light-blue">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-gradient-to-br from-white to-secondary-light-blue rounded-2xl p-4 md:p-8 lg:p-12 border-2 border-primary-blue/20 shadow-xl">
             <div className="flex items-start gap-4 mb-3 md:mb-6">
@@ -879,7 +870,7 @@ export default function Home() {
       {/* How It Works Section */}
       <section
         id="how-it-works"
-        className="pt-2 pb-10 md:pt-4 md:pb-16 lg:pt-8 lg:pb-24 bg-secondary-light-blue"
+        className="pt-2 pb-10 md:pb-16 lg:pt-4 lg:pb-24 bg-secondary-light-blue"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6 md:mb-16">
@@ -914,51 +905,54 @@ export default function Home() {
 
       {/* About Section */}
       <section id="about" className="py-10 md:py-16 lg:py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-4">
-            {/* Badge */}
-            <div className="flex items-center gap-2">
-              {mounted ? (
-                <Heart className="w-5 h-5 text-primary-blue" />
-              ) : (
-                <IconPlaceholder className="w-5 h-5" />
-              )}
-              <span className="text-sm font-semibold text-primary-blue uppercase tracking-wide">
-                About Us
-              </span>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:items-center">
+            <div className="space-y-4">
+              {/* Badge */}
+              <div className="flex items-center gap-2">
+                {mounted ? (
+                  <Heart className="w-5 h-5 text-primary-blue" />
+                ) : (
+                  <IconPlaceholder className="w-5 h-5" />
+                )}
+                <span className="text-sm font-semibold text-primary-blue uppercase tracking-wide">
+                  About Us
+                </span>
+              </div>
+
+              {/* Main Heading */}
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
+                Three Brothers. One Mission.
+              </h2>
+
+              <p className="text-base md:text-lg text-neutral-gray leading-relaxed">
+                Lord Cleaners started at home. Our mother showed us what it means
+                to care for a space, and for the people in it. We are three
+                brothers with one promise: to help everyone who reaches out with
+                good, caring service. We&apos;ll treat every home like it&apos;s
+                hers, show up when we say we will, and make sure you&apos;re
+                genuinely taken care of. And if something isn&apos;t right, call
+                us. We&apos;ll answer for it.
+              </p>
             </div>
 
-            {/* Main Heading */}
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
-              Three Brothers. One Mission.
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-gray leading-relaxed">
-              Lord Cleaners started at home. Our mother showed us what it means
-              to care for a space, and for the people in it. We are three
-              brothers with one promise: to help everyone who reaches out with
-              good, caring service. We&apos;ll treat every home like it&apos;s
-              hers, show up when we say we will, and make sure you&apos;re
-              genuinely taken care of. And if something isn&apos;t right, call
-              us. We&apos;ll answer for it.
-            </p>
-
-            <ul className="space-y-1 text-sm text-neutral-gray">
-              {[
-                "An appointment time agreed with you in advance",
-                "A written list of what each service includes",
-                "No additional charges without your approval",
-              ].map((standard) => (
-                <li key={standard} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
-                  <span>{standard}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="text-sm font-semibold text-neutral-dark">
-              Family-Owned &amp; Operated · Central Florida · Est. 2026
-            </p>
+            <div className="rounded-2xl border-2 border-neutral-light bg-secondary-light-blue p-5 md:p-8">
+              <ul className="space-y-3 md:space-y-5">
+                {[
+                  "An appointment time agreed with you in advance",
+                  "A written list of what each service includes",
+                  "No additional charges without your approval",
+                ].map((standard) => (
+                  <li key={standard} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
+                    <span className="text-sm md:text-base font-medium text-neutral-dark">{standard}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 md:mt-6 border-t border-neutral-light pt-4 text-sm font-semibold text-neutral-dark">
+                Family-Owned &amp; Operated · Central Florida · Est. 2026
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -989,7 +983,7 @@ export default function Home() {
             </span>
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-7">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
             <button
               onClick={() => setIsQuoteModalOpen(true)}
               className="group flex items-center justify-center gap-2 bg-white text-primary-blue px-8 py-4 rounded-full font-bold text-lg hover:bg-white/90 transition-all shadow-lg hover:shadow-xl"
@@ -1008,7 +1002,6 @@ export default function Home() {
               Call {PHONE_DISPLAY}
             </a>
           </div>
-          <p className="-mt-4 text-sm text-white">{AI_CALL_NOTE}</p>
         </div>
       </section>
 

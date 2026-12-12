@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ArrowRight,
   Leaf,
-  Award,
 } from "lucide-react";
 import {
   AIRBNB_ADDONS,
@@ -24,7 +23,7 @@ import {
   tierPriceText,
   type ServiceId,
 } from "@/lib/pricing";
-import { ECO_NOTE, GUARANTEE_TEXT, PRIMARY_CTA } from "@/lib/site";
+import { ECO_NOTE, PRIMARY_CTA } from "@/lib/site";
 
 const guide = (service: ServiceId) =>
   SQFT_TIERS.map((t) => ({ size: t.label, price: tierPriceText(t, service) }));
@@ -162,7 +161,7 @@ const ServiceDetailModal = ({
           step: "4",
           title: "Your Approval",
           description:
-            "You inspect and we address any concerns immediately",
+            "Look things over before you pay",
         },
       ],
       perfectFor: [
@@ -497,17 +496,6 @@ const ServiceDetailModal = ({
             </h3>
             <div className="bg-green-50 rounded-xl p-6 border-2 border-green-100">
               <p className="text-neutral-gray leading-relaxed">{ECO_NOTE}</p>
-            </div>
-          </section>
-
-          {/* Our Satisfaction Guarantee Section */}
-          <section>
-            <h3 className="text-2xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
-              <Award className="w-6 h-6 text-primary-blue" />
-              <span>Free Re-Clean</span>
-            </h3>
-            <div className="bg-blue-50 rounded-xl p-6 border-2 border-blue-100">
-              <p className="text-neutral-gray leading-relaxed">{GUARANTEE_TEXT}</p>
             </div>
           </section>
 
