@@ -6,6 +6,7 @@ import QuoteModal from "./components/QuoteModal";
 import ServiceDetailModal from "./components/ServiceDetailModal";
 import ChatbotWidget from "./components/ChatbotWidget";
 import {
+  AIRBNB_ADDONS,
   DEEP_ADDON,
   DISCOUNTS,
   MOVE_IN_OUT_ADDON,
@@ -490,7 +491,7 @@ export default function Home() {
             <div className="bg-white rounded-2xl border-2 border-neutral-light p-8 hover:border-primary-blue/40 hover:shadow-xl transition-all group relative">
               {/* Perfect for Landlords Badge */}
               <div className="absolute top-4 right-4 bg-primary-blue text-white text-xs font-bold px-3 py-1 rounded-full">
-                Perfect for Landlords
+                Perfect for Hosts
               </div>
               <div className="mb-6">
                 {mounted ? (
@@ -509,15 +510,16 @@ export default function Home() {
                   From {lowestPriceText("airbnb")}*
                 </p>
                 <p className="text-sm text-neutral-gray mt-1">
-                  *Empty property, all-inclusive
+                  *Optional add-ons: linens +{formatPrice(AIRBNB_ADDONS.linens)},
+                  restock +{formatPrice(AIRBNB_ADDONS.supplyRestock)}
                 </p>
               </div>
               <ul className="space-y-3 mb-6">
                 {[
-                  "All surfaces detailed and sanitized",
-                  "Ready for new occupants",
-                  "Stress-free turnover experience",
-                  "✓ Chemical-free cleaning, ready for move-in",
+                  "Turnover cleaning between guests",
+                  "Fresh linens staged with optional linen service",
+                  "Essentials restocked as an add-on",
+                  "✓ Chemical-free cleaning, ready for the next check-in",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     {mounted ? (
