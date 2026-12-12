@@ -1,10 +1,8 @@
-import { FAQ, faqs } from "./faqDatabase";
+import type { FAQ } from "./faqDatabase";
 import {
   conversationalResponses,
-  intents,
   correctTypos,
   type ConversationalResponse,
-  type Intent,
 } from "./conversationalResponses";
 import { findRelevantFAQ, getRandomPopularFAQs } from "./faqMatcher";
 import { deepPriceText, standardPriceText } from "@/lib/pricing";
@@ -44,49 +42,23 @@ function checkConversationalResponse(
     return null; // Let FAQ matching handle questions
   }
 
-  // Only match clear conversational phrases
+  // Only short messages that are clearly chit-chat: whole words, never substrings
+  const words = lowerInput.replace(/[^a-z' ]+/g, " ").split(/\s+/).filter(Boolean);
+  if (words.length === 0 || words.length > 5) return null;
+  const padded = ` ${words.join(" ")} `;
+
   for (const response of conversationalResponses) {
     for (const keyword of response.keywords) {
-      const keywordLower = keyword.toLowerCase();
-      // Match whole words or exact phrases for greetings/farewells
-      if (response.type === 'greeting' || response.type === 'farewell') {
-        if (lowerInput === keywordLower || lowerInput.startsWith(keywordLower + ' ') || lowerInput.endsWith(' ' + keywordLower)) {
-          return response;
-        }
-      } else {
-        // For other types, check if keyword is in input
-        if (lowerInput.includes(keywordLower)) {
-          return response;
-        }
+      // "yes", "no", "what" and the like must be the whole message
+      const wholeMessageOnly =
+        response.type === "affirmation" || response.type === "negation" || keyword === "what";
+      if (wholeMessageOnly ? padded === ` ${keyword} ` : padded.includes(` ${keyword} `)) {
+        return response;
       }
     }
   }
 
   return null;
-}
-
-/**
- * Detect intent from user input
- */
-function detectIntent(input: string): Intent | null {
-  const lowerInput = input.toLowerCase().trim();
-  let bestMatch: Intent | null = null;
-  let highestScore = 0;
-
-  for (const intent of intents) {
-    let score = 0;
-    for (const pattern of intent.patterns) {
-      if (lowerInput.includes(pattern.toLowerCase())) {
-        score += pattern.length; // Longer patterns get higher scores
-      }
-    }
-    if (score > highestScore) {
-      highestScore = score;
-      bestMatch = intent;
-    }
-  }
-
-  return highestScore > 0 ? bestMatch : null;
 }
 
 /**
@@ -217,59 +189,37 @@ function handleSpecialScenarios(input: string): BotResponse | null {
   return null;
 }
 
-/**
- * Format FAQ response with personality and suggestions
- */
-function formatFAQResponse(
-  faqs: FAQ[],
-  intent?: Intent
-): BotResponse {
-  const emoji = intent?.emoji || "💡";
-  let text = "";
-  let suggestedQuestions: string[] = [];
+/** Follow-up questions offered under an answer, by category */
+const FOLLOW_UPS: Record<string, string[]> = {
+  pricing: [
+    "What's included in standard cleaning?",
+    "Do you offer recurring discounts?",
+    "How do I book a cleaning?",
+  ],
+  services: [
+    "How much does cleaning cost?",
+    "What's the difference between standard and deep cleaning?",
+    "Do you bring your own supplies?",
+  ],
+  booking: [
+    "How much does cleaning cost?",
+    "What's included in standard cleaning?",
+    "Are your cleaners background checked?",
+  ],
+};
 
-  if (faqs.length === 1) {
-    text = faqs[0].answer;
-    
-    // Add suggested follow-up questions based on category
-    if (faqs[0].category === "pricing") {
-      suggestedQuestions = [
-        "What's included in standard cleaning?",
-        "Do you offer recurring discounts?",
-        "How do I book a cleaning?",
-      ];
-    } else if (faqs[0].category === "services") {
-      suggestedQuestions = [
-        "How much does cleaning cost?",
-        "What's the difference between standard and deep cleaning?",
-        "Do you bring your own supplies?",
-      ];
-    } else if (faqs[0].category === "booking") {
-      suggestedQuestions = [
-        "How much does cleaning cost?",
-        "What's included in standard cleaning?",
-        "Are your cleaners background checked?",
-      ];
-    }
-  } else {
-    text = `Here are some answers that might help:\n\n`;
-    faqs.forEach((faq, idx) => {
-      text += `${idx + 1}. **${faq.question}**\n${faq.answer}\n\n`;
-    });
-  }
-
+function formatFAQResponse(faq: FAQ): BotResponse {
   return {
-    text,
-    faqs,
-    suggestedQuestions: suggestedQuestions.length > 0 ? suggestedQuestions : undefined,
-    emoji,
+    text: faq.answer,
+    suggestedQuestions: FOLLOW_UPS[faq.category],
+    showQuoteButton: faq.category === "pricing" || faq.category === "booking",
   };
 }
 
 /**
  * Get helpful fallback response
  */
-function getHelpfulFallback(input: string): BotResponse {
+function getHelpfulFallback(): BotResponse {
   const popular = getRandomPopularFAQs(3);
   
   return {
@@ -310,29 +260,12 @@ export function generateResponse(userInput: string): BotResponse {
     return scenario;
   }
 
-  // 3. Check for specific intents
-  const intent = detectIntent(correctedInput);
-  if (intent) {
-    const intentFAQs = faqs.filter((faq) =>
-      intent.relatedFAQs.includes(faq.id)
-    );
-    if (intentFAQs.length > 0) {
-      const matches = findRelevantFAQ(correctedInput).filter((faq) =>
-        intent.relatedFAQs.includes(faq.id)
-      );
-      if (matches.length > 0) {
-        return formatFAQResponse(matches, intent);
-      }
-      return formatFAQResponse(intentFAQs.slice(0, 2), intent);
-    }
+  // 3. Answer only on a confident FAQ match
+  const [match] = findRelevantFAQ(correctedInput);
+  if (match) {
+    return formatFAQResponse(match);
   }
 
-  // 4. Fall back to keyword matching
-  const faqMatches = findRelevantFAQ(correctedInput);
-  if (faqMatches.length > 0) {
-    return formatFAQResponse(faqMatches, intent || undefined);
-  }
-
-  // 5. No match - provide helpful fallback
-  return getHelpfulFallback(correctedInput);
+  // 4. Otherwise say so
+  return getHelpfulFallback();
 }

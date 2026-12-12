@@ -117,7 +117,11 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Navigation Bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-neutral-light">
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 border-b border-neutral-light ${
+          isMobileMenuOpen ? "bg-white" : "bg-white/80 backdrop-blur-md"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
@@ -200,7 +204,7 @@ export default function Home() {
 
           {/* Mobile Menu Dropdown */}
           {isMobileMenuOpen && (
-            <div className="md:hidden border-t border-neutral-light bg-white animate-slideDown">
+            <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-neutral-light bg-white">
               <div className="px-4 py-4 space-y-1">
                 <button
                   onClick={() => handleMobileNavClick("services")}
