@@ -1139,9 +1139,9 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-16 lg:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-8">
+      <section id="about" className="py-10 md:py-16 lg:py-24 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-4">
             {/* Badge */}
             <div className="flex items-center gap-2">
               {mounted ? (
@@ -1155,84 +1155,36 @@ export default function Home() {
             </div>
 
             {/* Main Heading */}
-            <h2 className="text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-neutral-dark leading-tight">
               Three Brothers. One Mission.
             </h2>
 
-            {/* Body Copy */}
-            <div className="space-y-4 text-neutral-gray leading-relaxed">
-              <p className="text-lg font-semibold text-neutral-dark">
-                We hold every booking to the same standards, and we answer for
-                them:
-              </p>
-              <ul className="space-y-2">
-                {[
-                  "An appointment time agreed with you in advance",
-                  "A written list of what each service includes",
-                  "No additional charges without your approval",
-                ].map((standard) => (
-                  <li key={standard} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
-                    <span>{standard}</span>
-                  </li>
-                ))}
-              </ul>
-              <p>
-                Lord Cleaners is a family-owned matching service started by three
-                brothers in Central Florida, after watching people struggle with
-                missed appointments and inconsistent cleaning.
-              </p>
-              <p>
-                Your cleaner is independent. We stay accountable to you: if
-                something isn&apos;t right, you call us.
-              </p>
-            </div>
+            <p className="text-base md:text-lg text-neutral-gray leading-relaxed">
+              Lord Cleaners started at home. Our mother showed us what it means
+              to care for a space, and for the people in it. We are three
+              brothers with one promise: to help everyone who reaches out with
+              good, caring service. We&apos;ll treat every home like it&apos;s
+              hers, show up when we say we will, and make sure you&apos;re
+              genuinely taken care of. And if something isn&apos;t right, call
+              us. We&apos;ll answer for it.
+            </p>
 
-            {/* Stats/Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
-                {mounted ? (
-                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Users className="w-5 h-5 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
-                )}
-                <div>
-                  <div className="text-sm font-semibold text-neutral-dark">
-                    Family-Owned & Operated
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
-                {mounted ? (
-                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
-                )}
-                <div>
-                  <div className="text-sm font-semibold text-neutral-dark">
-                    Central Florida
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 bg-white/60 rounded-xl p-4">
-                {mounted ? (
-                  <div className="w-10 h-10 bg-primary-blue/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Sparkles className="w-5 h-5 text-primary-blue" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-10 h-10 flex-shrink-0" />
-                )}
-                <div>
-                  <div className="text-sm font-semibold text-neutral-dark">
-                    Est. 2025
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ul className="space-y-1 text-sm text-neutral-gray">
+              {[
+                "An appointment time agreed with you in advance",
+                "A written list of what each service includes",
+                "No additional charges without your approval",
+              ].map((standard) => (
+                <li key={standard} className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-primary-blue mt-0.5 flex-shrink-0" />
+                  <span>{standard}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="text-sm font-semibold text-neutral-dark">
+              Family-Owned &amp; Operated · Central Florida · Est. 2025
+            </p>
           </div>
         </div>
       </section>
