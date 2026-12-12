@@ -44,7 +44,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
   const [ctaVisible, setCtaVisible] = useState(true);
 
   useEffect(() => {
-    const targets = ["hero-cta", "final-cta"]
+    const targets = ["hero-cta", "final-cta", "site-footer"]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const visible = new Set<Element>();

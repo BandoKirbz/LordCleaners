@@ -1008,7 +1008,7 @@ export default function Home() {
       </main>
 
       {/* Footer (bottom padding keeps it clear of the mobile action bar) */}
-      <footer className="bg-gray-900 text-gray-300 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <footer id="site-footer" className="bg-gray-900 text-gray-300 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 lg:gap-12 md:mb-12">
             {/* Column 1: Company Info */}
