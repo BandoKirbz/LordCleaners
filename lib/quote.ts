@@ -37,3 +37,17 @@ export function isValidPhone(input: string): boolean {
   const digits = main.replace(/\D/g, "").length;
   return digits >= 10 && digits <= 15;
 }
+
+/**
+ * Contact rule shared by the form and the API: at least one of phone or email,
+ * and whatever is provided must be valid. Returns the problem per field.
+ */
+export function contactErrors(email: string, phone: string): { email?: string; phone?: string } {
+  const e = email.trim();
+  const p = phone.trim();
+  if (!e && !p) return { phone: "Enter a phone number or an email", email: "Enter a phone number or an email" };
+  const errors: { email?: string; phone?: string } = {};
+  if (e && !EMAIL_RE.test(e)) errors.email = "Please enter a valid email address";
+  if (p && !isValidPhone(p)) errors.phone = "Enter a valid phone number with at least 10 digits";
+  return errors;
+}

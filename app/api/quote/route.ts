@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
-  CONTACT_FALLBACK, EMAIL_RE, EXT, HONEYPOT_FIELD, MAX_IMAGES, MAX_IMAGE_BYTES,
-  MAX_REQUEST_BYTES, MAX_TOTAL_BYTES, isValidPhone, sniffImageType,
+  CONTACT_FALLBACK, EXT, HONEYPOT_FIELD, MAX_IMAGES, MAX_IMAGE_BYTES,
+  MAX_REQUEST_BYTES, MAX_TOTAL_BYTES, contactErrors, sniffImageType,
 } from "@/lib/quote";
 
 export const runtime = "nodejs";
@@ -77,8 +77,9 @@ export async function POST(req: Request) {
     f[k] = String(form.get(k) ?? "").slice(0, MAX_LEN[k] ?? 200).trim();
   }
 
-  if (!f.name || !EMAIL_RE.test(f.email) || !isValidPhone(f.phone) || !/^\d{5}$/.test(f.zipCode) || !f.serviceType) {
-    return NextResponse.json({ error: "Please check your name, email, phone, ZIP and service." }, { status: 400 });
+  const badContact = Object.keys(contactErrors(f.email, f.phone)).length > 0;
+  if (!f.name || badContact || !/^\d{5}$/.test(f.zipCode) || !f.serviceType) {
+    return NextResponse.json({ error: "Please check your name, phone or email, ZIP and service." }, { status: 400 });
   }
 
   const files = form.getAll("images").filter((v): v is File => typeof v !== "string");
@@ -111,11 +112,11 @@ export async function POST(req: Request) {
 
   const rows: [string, string][] = [
     ["Estimated price (site calculator)", f.estimatedPrice || "n/a"],
-    ["Service", f.serviceType], ["Property", f.propertyType], ["Square footage", f.squareFootage],
-    ["Bedrooms / Bathrooms", `${f.bedrooms} / ${f.bathrooms}`], ["Frequency", f.frequency],
+    ["Service", f.serviceType], ["Property", f.propertyType || "Not specified"], ["Square footage", f.squareFootage],
+    ["Bedrooms / Bathrooms", `${f.bedrooms} / ${f.bathrooms}`], ["Frequency", f.frequency || "Not specified"],
     ["Preferred date", f.preferredDate || "Not specified"],
-    ["Name", f.name], ["Email", f.email], ["Phone", f.phone],
-    ["Contact method", f.contactMethod], ["ZIP", f.zipCode],
+    ["Name", f.name], ["Email", f.email || "Not provided"], ["Phone", f.phone || "Not provided"],
+    ["Contact method", f.contactMethod || "Not specified"], ["ZIP", f.zipCode],
     ["Pets", f.hasPets || "Not specified"],
     ["In-person estimate requested", f.inHomeEstimate === "Yes" ? "Yes" : "No"],
     ["Referral", f.referralSource || "Not specified"],
@@ -131,7 +132,7 @@ export async function POST(req: Request) {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from, to: to.split(",").map((s) => s.trim()), reply_to: f.email,
+      from, to: to.split(",").map((s) => s.trim()), ...(f.email ? { reply_to: f.email } : {}),
       subject: oneLine(`Quote request: ${f.serviceType} - ${f.name}${attachments.length ? ` (${attachments.length} photos)` : ""}`),
       html, text, attachments,
     }),
