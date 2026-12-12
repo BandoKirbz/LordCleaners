@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - LORDCLEANERS",
-  description: "What information LordCleaners collects and how it is used.",
+  title: "Privacy Policy - Lord Cleaners",
+  description: "What information Lord Cleaners collects and how it is used.",
 };
 
 export default function PrivacyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
       <p className="text-sm text-neutral-gray">Last updated December 2026</p>
       <p>
-        LordCleaners matches people in Central Florida with independent
+        Lord Cleaners matches people in Central Florida with independent
         local cleaners. This page explains what we collect and what we do with
         it.
       </p>

@@ -24,7 +24,7 @@ import {
   tierPriceText,
   type ServiceId,
 } from "@/lib/pricing";
-import { ECO_NOTE, PRIMARY_CTA } from "@/lib/site";
+import { ECO_NOTE, GUARANTEE_TEXT, PRIMARY_CTA } from "@/lib/site";
 
 const guide = (service: ServiceId) =>
   SQFT_TIERS.map((t) => ({ size: t.label, price: tierPriceText(t, service) }));
@@ -167,22 +167,18 @@ const ServiceDetailModal = ({
       ],
       perfectFor: [
         {
-          icon: "👔",
           title: "Busy Professionals",
           description: "Maintaining a clean home without the time",
         },
         {
-          icon: "👨‍👩‍👧‍👦",
           title: "Families",
           description: "Regular weekly or bi-weekly service",
         },
         {
-          icon: "✨",
           title: "Consistent Care",
           description: "Reliable cleaning you can count on",
         },
         {
-          icon: "🏠",
           title: "Routine Maintenance",
           description: "Homes in good condition needing regular upkeep",
         },
@@ -242,22 +238,18 @@ const ServiceDetailModal = ({
       ],
       perfectFor: [
         {
-          icon: "🌸",
           title: "Seasonal Cleaning",
           description: "Spring or fall deep refresh",
         },
         {
-          icon: "🎉",
           title: "Special Events",
           description: "Preparing for holidays or gatherings",
         },
         {
-          icon: "🔨",
           title: "Post-Renovation",
           description: "After construction or remodeling work",
         },
         {
-          icon: "🏡",
           title: "Long Overdue",
           description:
             "Homes that haven't been professionally cleaned in months",
@@ -332,22 +324,18 @@ const ServiceDetailModal = ({
       ],
       perfectFor: [
         {
-          icon: "🏘️",
           title: "Landlords",
           description: "Preparing for new tenants",
         },
         {
-          icon: "💰",
           title: "Sellers",
           description: "Maximizing home appeal for sale",
         },
         {
-          icon: "🔑",
           title: "Buyers",
           description: "Moving into a pre-owned home",
         },
         {
-          icon: "📦",
           title: "Renters",
           description: "Getting your deposit back",
         },
@@ -396,8 +384,8 @@ const ServiceDetailModal = ({
       process: [
         {
           step: "1",
-          title: "Book or Schedule",
-          description: "Book a turnover or set a recurring schedule",
+          title: "Request Your Price",
+          description: "Send your turnover or recurring schedule; we confirm within 24 hours",
         },
         {
           step: "2",
@@ -417,17 +405,14 @@ const ServiceDetailModal = ({
       ],
       perfectFor: [
         {
-          icon: "🏠",
           title: "Airbnb & VRBO Hosts",
           description: "Reliable turnovers between stays",
         },
         {
-          icon: "🗝️",
           title: "Property Managers",
           description: "Managing short-term rentals",
         },
         {
-          icon: "🌴",
           title: "Vacation Homes",
           description: "Guest-ready for every arrival",
         },
@@ -519,12 +504,10 @@ const ServiceDetailModal = ({
           <section>
             <h3 className="text-2xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
               <Award className="w-6 h-6 text-primary-blue" />
-              <span>Our Satisfaction Guarantee</span>
+              <span>Free Re-Clean</span>
             </h3>
             <div className="bg-blue-50 rounded-xl p-6 border-2 border-blue-100">
-              <p className="text-neutral-gray leading-relaxed">
-                If anything is missed or you're not happy, contact us within 24 hours and we'll arrange a re-clean free of charge.
-              </p>
+              <p className="text-neutral-gray leading-relaxed">{GUARANTEE_TEXT}</p>
             </div>
           </section>
 
@@ -568,7 +551,7 @@ const ServiceDetailModal = ({
                   key={idx}
                   className="flex items-start gap-3 bg-white border-2 border-neutral-light rounded-xl p-4 hover:border-primary-blue/40 transition-colors"
                 >
-                  <span className="text-2xl flex-shrink-0">{item.icon}</span>
+                  <CheckCircle2 className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
                   <div>
                     <h4 className="font-semibold text-neutral-dark mb-1">
                       {item.title}

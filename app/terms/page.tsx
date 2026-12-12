@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPrice, OTHER_FEES } from "@/lib/pricing";
-import { CONTACT_EMAIL, PAYMENT_NOTE, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  GUARANTEE_TEXT,
+  PAYMENT_NOTE,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - LORDCLEANERS",
-  description: "Basic terms for requesting and booking a cleaning through LordCleaners.",
+  title: "Terms of Service - Lord Cleaners",
+  description: "Basic terms for requesting and booking a cleaning through Lord Cleaners.",
 };
 
 export default function TermsPage() {
@@ -19,9 +25,9 @@ export default function TermsPage() {
 
       <h2 className="text-xl font-bold">What we do</h2>
       <p>
-        LordCleaners is a matching service. We connect people who need cleaning
+        Lord Cleaners is a matching service. We connect people who need cleaning
         with independent local cleaners in Central Florida. The
-        cleaners are independent and are not LordCleaners employees.
+        cleaners are independent and are not Lord Cleaners employees.
       </p>
 
       <h2 className="text-xl font-bold">Prices and estimates</h2>
@@ -47,8 +53,8 @@ export default function TermsPage() {
 
       <h2 className="text-xl font-bold">Problems with a clean</h2>
       <p>
-        If something is missed or damaged, contact us within 24 hours so we can
-        look into it.
+        {GUARANTEE_TEXT} If something is damaged, contact us within 24 hours so
+        we can look into it.
       </p>
 
       <h2 className="text-xl font-bold">Contact</h2>

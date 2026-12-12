@@ -17,7 +17,7 @@ import {
   CONTACT_FALLBACK,
   contactErrors,
 } from "@/lib/quote";
-import { PHONE_DISPLAY, PRIMARY_CTA } from "@/lib/site";
+import { AI_CALL_NOTE, PHONE_DISPLAY, PRIMARY_CTA } from "@/lib/site";
 
 interface Photo {
   file: File;
@@ -341,7 +341,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
             </h2>
             {!sentTo && (
               <p className="text-sm text-neutral-gray mt-1">
-                A few details and we&apos;ll send your quote within 24 hours.
+                A quote request: we confirm your price within 24 hours. No payment due today.
               </p>
             )}
           </div>
@@ -359,12 +359,26 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
           {sentTo ? (
             <div className="text-center py-6">
               <CheckCircle2 className="w-16 h-16 text-green-600 mx-auto mb-4" />
-              <p className="text-lg text-neutral-gray mb-6">
-                Thank you! We&apos;ll send your personalized quote within 24 hours
-                {sentTo.email ? " to " : " by phone at "}
-                <span className="font-semibold text-primary-blue">{sentTo.email || sentTo.phone}</span>.
+              <p className="text-lg text-neutral-gray mb-4">
+                Thank you! Next, we&apos;ll reply with your exact price within 24
+                hours{" "}
+                {sentTo.email && sentTo.phone
+                  ? "by phone or email"
+                  : sentTo.email
+                    ? "by email"
+                    : "by phone"}{" "}
+                (
+                <span className="font-semibold text-primary-blue">
+                  {[sentTo.phone, sentTo.email].filter(Boolean).join(" · ")}
+                </span>
+                ).
               </p>
-              <p className="text-sm text-neutral-gray mb-6">Need us sooner? Call or text {PHONE_DISPLAY}.</p>
+              <p className="text-neutral-gray mb-6">
+                This is a quote request, not a booking yet. No payment until after
+                the clean.
+              </p>
+              <p className="text-sm text-neutral-gray">Need us sooner? Call or text {PHONE_DISPLAY}.</p>
+              <p className="text-xs text-neutral-gray mb-6">{AI_CALL_NOTE}</p>
               <button
                 onClick={handleClose}
                 className="bg-primary-blue text-white px-8 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg"
