@@ -25,6 +25,6 @@ export const DISCOUNT_STACK_NOTE = "Discounts don't stack — you always get the
 export const VETTING_NOTE =
   "Every cleaner is personally interviewed by the owners and ID-verified before their first job.";
 export const WHO_CLEANS_TEXT =
-  `Independent local cleaners, matched with your booking by Lord Cleaners. ${VETTING_NOTE} You get your cleaner's first name before the visit. We, the owners, stay accountable to you: reach us at ${PHONE_DISPLAY}, and if your cleaner cancels, we'll make it right.`;
+  `Independent local cleaners, matched with your booking by Lord Cleaners. ${VETTING_NOTE} You get your cleaner's first name before the visit. We, the owners, stay accountable to you: reach us at ${PHONE_DISPLAY}, and if your cleaner cancels, we'll make it right. If no independent cleaner is available, the owners may sometimes clean themselves.`;
 export const PAYMENT_NOTE =
   "You pay after the cleaning is done, once you've seen the results, by card, Venmo, Zelle or cash.";

@@ -62,7 +62,7 @@ export function getZipArea(zip: string): ZipArea {
 
 export const ZIP_FORMAT_MESSAGE = "Enter a 5-digit ZIP code";
 export const ZIP_OUT_NOTICE =
-  "You're a bit outside our usual area. Send your request and we'll confirm within a few hours whether we can reach you.";
+  "You're a bit outside our usual area. Send your request and we'll confirm within 24 hours whether we can reach you.";
 
 /** A well-formed ZIP that isn't on the list. Never a reason to reject a request. */
 export const isOutsideUsualArea = (zip: string): boolean => isValidZipFormat(zip) && !getZipArea(zip).served;
