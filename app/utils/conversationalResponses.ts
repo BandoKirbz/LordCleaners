@@ -35,7 +35,7 @@ export const conversationalResponses: ConversationalResponse[] = [
       "perfect",
     ],
     response:
-      "You're very welcome! 😊 Is there anything else I can help you with?",
+      "You're very welcome! Is there anything else I can help you with?",
   },
   {
     type: "farewell",
@@ -51,7 +51,7 @@ export const conversationalResponses: ConversationalResponse[] = [
       "all set",
     ],
     response:
-      "Thanks for chatting with us! We look forward to making your space spotless. 🌟",
+      "Thanks for chatting with us! We look forward to making your space spotless.",
   },
   {
     type: "affirmation",
@@ -61,7 +61,7 @@ export const conversationalResponses: ConversationalResponse[] = [
   {
     type: "negation",
     keywords: ["no", "nope", "nah", "not really", "nothing else"],
-    response: "No problem! If you think of anything, I'm here to help. 🙂",
+    response: "No problem! If you think of anything, I'm here to help.",
   },
   {
     type: "confusion",
@@ -81,7 +81,7 @@ export const conversationalResponses: ConversationalResponse[] = [
     type: "compliment",
     keywords: ["amazing", "awesome", "perfect", "excellent", "love it", "fantastic"],
     response:
-      "That's wonderful to hear! We can't wait to exceed your expectations. 😊",
+      "That's wonderful to hear! We can't wait to exceed your expectations.",
   },
 ];
 

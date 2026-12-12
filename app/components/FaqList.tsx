@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import {
-  OTHER_FEES,
   RECURRING_MAX,
-  formatPrice,
   recurringBreakdownText,
   standardPriceText,
 } from "@/lib/pricing";
-import { ECO_NOTE, GUARANTEE_TEXT, PAYMENT_NOTE } from "@/lib/site";
+import { CANCELLATION_NOTE, ECO_NOTE, GUARANTEE_TEXT, PAYMENT_NOTE, WHO_CLEANS_TEXT } from "@/lib/site";
+import { SERVICE_AREA_LINE } from "@/lib/serviceArea";
 
 /** The first TOP_COUNT are always shown; the rest sit behind "See all FAQs". */
 const TOP_COUNT = 5;
@@ -29,13 +28,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "Who does the cleaning?",
-    answer:
-      "Lord Cleaners is a matching service: we pair you with an independent local cleaner. If you have questions about who is coming, ask us before your appointment.",
+    answer: WHO_CLEANS_TEXT,
   },
   {
     question: "What areas do you serve?",
-    answer:
-      "We proudly serve Central Florida. Enter your zip code when you request your price to confirm we service your area.",
+    answer: `${SERVICE_AREA_LINE} Enter your ZIP code when you request your price to confirm your address.`,
   },
   {
     question: "Do I need to provide cleaning supplies?",
@@ -60,7 +57,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What is your cancellation policy?",
-    answer: `We understand plans change! If you need to cancel or reschedule your appointment, we kindly ask for 48 hours advance notice. Cancellations made with less than 48 hours notice will incur a ${formatPrice(OTHER_FEES.cancellation)} fee. Same-day cancellations will be charged the full ${formatPrice(OTHER_FEES.cancellation)} fee. To avoid fees, please contact us as soon as you know you need to reschedule - we're always happy to find a new time that works for you!`,
+    answer: CANCELLATION_NOTE,
   },
 ];
 

@@ -40,13 +40,16 @@ import {
 import Link from "next/link";
 import {
   AI_CALL_NOTE,
+  CANCELLATION_NOTE,
   ECO_NOTE,
   GUARANTEE_TEXT,
   PHONE_DISPLAY,
   PHONE_HREF,
+  PRICE_PROMISE,
   PRIMARY_CTA,
   REQUEST_NOTE,
 } from "@/lib/site";
+import { SERVICE_AREA_LINE, SERVICE_AREA_SHORT } from "@/lib/serviceArea";
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -285,7 +288,10 @@ export default function Home() {
               <div className="order-1 flex items-center gap-2">
                 <div className="w-3 h-3 bg-green-600 rounded-full" aria-hidden="true"></div>
                 <span className="text-sm font-medium text-neutral-gray">
-                  Serving Central Florida
+                  {SERVICE_AREA_SHORT} ·{" "}
+                  <a href="#service-areas" className="font-semibold text-primary-blue underline">
+                    See all areas
+                  </a>
                 </span>
               </div>
 
@@ -375,7 +381,7 @@ export default function Home() {
                 <p className="text-lg font-bold text-neutral-dark">
                   From {lowestPriceText("standard")}*{" "}
                   <span className="text-sm font-medium text-neutral-gray">
-                    (standard clean, {SQFT_TIERS[0].label})
+                    (standard clean, {SQFT_TIERS[0].label.toLowerCase()})
                   </span>
                 </p>
                 <p className="text-sm font-semibold text-primary-blue">
@@ -819,8 +825,9 @@ export default function Home() {
               <li>Access and parking</li>
             </ul>
             <p className="mt-2 text-sm font-medium text-neutral-dark">
-              No hidden fees: the price we quote is the price you pay.
+              {PRICE_PROMISE}
             </p>
+            <p className="mt-2 text-sm text-neutral-gray">{CANCELLATION_NOTE}</p>
           </div>
         </div>
       </section>
@@ -1025,7 +1032,7 @@ export default function Home() {
               </div>
               <p className="text-sm text-gray-400 md:mb-6 leading-relaxed">
                 A family-owned service that matches you with independent local
-                cleaners across Central Florida.
+                cleaners in Orlando and nearby.
               </p>
             </div>
 
@@ -1121,15 +1128,13 @@ export default function Home() {
                     <p className="text-xs text-gray-400 mt-1">{AI_CALL_NOTE}</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
+                <li id="service-areas" className="flex scroll-mt-24 items-start gap-3">
                   {mounted ? (
                     <MapPin className="w-5 h-5 text-primary-blue mt-0.5 flex-shrink-0" />
                   ) : (
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
-                  <span className="text-sm">
-                    Central Florida
-                  </span>
+                  <span className="text-sm">{SERVICE_AREA_LINE}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   {mounted ? (
@@ -1152,12 +1157,8 @@ export default function Home() {
                     © 2026 LORDKIQS LLC d/b/a Lord Cleaners. All rights reserved.
                   </p>
                   <p className="text-xs text-gray-400 max-w-2xl">
-                    All services subject to our cancellation policy and terms of
-                    service. Estimates provided sight-unseen are based on
-                    information provided and may be adjusted upon arrival if
-                    home condition differs significantly from description.
-                    Additional charges require customer approval before
-                    proceeding.
+                    {PRICE_PROMISE} All services are subject to our cancellation
+                    policy and terms of service.
                   </p>
                 </div>
                 <div className="flex items-center gap-6">

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { formatPrice, OTHER_FEES } from "@/lib/pricing";
 import {
+  CANCELLATION_NOTE,
   CONTACT_EMAIL,
   GUARANTEE_TEXT,
   PAYMENT_NOTE,
   PHONE_DISPLAY,
   PHONE_HREF,
+  PRICE_PROMISE,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,23 +27,21 @@ export default function TermsPage() {
       <h2 className="text-xl font-bold">What we do</h2>
       <p>
         Lord Cleaners is a matching service. We connect people who need cleaning
-        with independent local cleaners in Central Florida. The
-        cleaners are independent and are not Lord Cleaners employees.
+        with independent local cleaners in Orlando and nearby parts of
+        Central Florida. The cleaners are independent and are not Lord Cleaners employees.
       </p>
 
       <h2 className="text-xl font-bold">Prices and estimates</h2>
       <p>
         Prices shown on the site and in the request form are estimates. The final
         price depends on the size and condition of your space and is confirmed
-        with you before the appointment. {PAYMENT_NOTE}
+        with you before the appointment. {PRICE_PROMISE} {PAYMENT_NOTE}
       </p>
 
       <h2 className="text-xl font-bold">Booking and cancellation</h2>
       <p>
         Sending a request does not book an appointment. A booking is made once we
-        confirm a time and price with you. Please give 48 hours notice to cancel
-        or reschedule. Later cancellations may be charged a{" "}
-        {formatPrice(OTHER_FEES.cancellation)} fee.
+        confirm a time and price with you. {CANCELLATION_NOTE}
       </p>
 
       <h2 className="text-xl font-bold">Your responsibilities</h2>

@@ -23,7 +23,6 @@ interface Message {
   faqs?: FAQ[];
   suggestedQuestions?: string[];
   showQuoteButton?: boolean;
-  emoji?: string;
   showQuickReplies?: boolean;
 }
 
@@ -66,7 +65,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
 
   // Check if badge was dismissed
   useEffect(() => {
-    const dismissed = localStorage.getItem("chatbot-badge-dismissed");
+    const dismissed = sessionStorage.getItem("chatbot-badge-dismissed");
     if (!dismissed) {
       // Show badge after 2 seconds
       const timer = setTimeout(() => {
@@ -120,6 +119,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
     setIsOpen(true);
     setIsMinimized(false);
     setHasInteracted(true);
+    handleDismissBadge(); // opening the chat also retires the teaser
 
     // Add greeting message if first time
     if (messages.length === 0) {
@@ -149,7 +149,7 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
 
   const handleDismissBadge = () => {
     setShowBadge(false);
-    localStorage.setItem("chatbot-badge-dismissed", "true");
+    sessionStorage.setItem("chatbot-badge-dismissed", "true");
   };
 
   const processMessage = async (userMessage: string) => {
@@ -180,7 +180,6 @@ const ChatbotWidget = ({ onOpenQuoteModal }: ChatbotWidgetProps) => {
       faqs: botResponseData.faqs,
       suggestedQuestions: botResponseData.suggestedQuestions,
       showQuoteButton: botResponseData.showQuoteButton,
-      emoji: botResponseData.emoji,
       showQuickReplies: botResponseData.showQuickReplies,
     };
 

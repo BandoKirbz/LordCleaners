@@ -9,7 +9,20 @@ import {
   standardPriceText,
   tierBullets,
 } from "@/lib/pricing";
-import { ECO_NOTE, GUARANTEE_TEXT, PAYMENT_NOTE } from "@/lib/site";
+import {
+  CANCELLATION_NOTE,
+  ECO_NOTE,
+  GUARANTEE_TEXT,
+  PAYMENT_NOTE,
+  PRICE_PROMISE,
+  WHO_CLEANS_TEXT,
+} from "@/lib/site";
+import {
+  AIRBNB_ONLY_AREAS,
+  FULL_SERVICE_AREAS,
+  ORLANDO_NEIGHBORHOODS,
+  SERVICE_AREA_LINE,
+} from "@/lib/serviceArea";
 
 export interface FAQ {
   id: number;
@@ -64,7 +77,7 @@ export const faqs: FAQ[] = [
     id: 3,
     question: "Are there any hidden fees?",
     answer:
-      "No hidden fees, ever. The price we quote is the price you pay. We're upfront about our pricing and what's included in each service.",
+      PRICE_PROMISE,
     keywords: [
       "hidden fees",
       "extra charges",
@@ -126,7 +139,7 @@ export const faqs: FAQ[] = [
     id: 6,
     question: "Do you clean inside refrigerators and ovens?",
     answer:
-      `Yes, but only with our deep cleaning service! 🧹\n\n**Standard Cleaning:** Covers exterior of appliances (countertops, stovetop, microwave exterior, fridge exterior)\n\n**Deep Cleaning:** Includes the inside of:\n• Ovens (add ${formatPrice(OTHER_FEES.oven)})\n• Refrigerators (add ${formatPrice(OTHER_FEES.fridge)})\n• Dishwashers\n• Microwaves\n\nIf you need appliance cleaning, just mention it when booking your deep clean and we'll add it to your quote!`,
+      `Yes, but only with our deep cleaning service!\n\n**Standard Cleaning:** Covers exterior of appliances (countertops, stovetop, microwave exterior, fridge exterior)\n\n**Deep Cleaning:** Includes the inside of:\n• Ovens (add ${formatPrice(OTHER_FEES.oven)})\n• Refrigerators (add ${formatPrice(OTHER_FEES.fridge)})\n• Dishwashers\n• Microwaves\n\nIf you need appliance cleaning, just mention it when booking your deep clean and we'll add it to your quote!`,
     keywords: [
       "refrigerator",
       "oven",
@@ -292,7 +305,7 @@ export const faqs: FAQ[] = [
     id: 13,
     question: "Can I change or cancel my appointment?",
     answer:
-      "Yes! We ask for 48 hours notice for cancellations or rescheduling to avoid any fees. You can contact us anytime to make changes to your appointment.",
+      `${CANCELLATION_NOTE} Call, text or email us to make a change.`,
     keywords: [
       "cancel",
       "reschedule",
@@ -416,12 +429,15 @@ export const faqs: FAQ[] = [
     id: 23,
     question: "What areas do you serve?",
     answer:
-      "We proudly serve Central Florida. Enter your ZIP code when requesting a quote to confirm we service your area.",
+      `${SERVICE_AREA_LINE} Enter your ZIP code when requesting a quote to confirm your address.`,
     keywords: [
       "areas",
       "location",
       "service area",
-      "Kissimmee",
+      ...Object.keys(FULL_SERVICE_AREAS),
+      ...Object.keys(AIRBNB_ONLY_AREAS),
+      ...ORLANDO_NEIGHBORHOODS,
+      "Altamonte",
       "Central Florida",
       "where",
       "located",
@@ -435,9 +451,23 @@ export const faqs: FAQ[] = [
     id: 24,
     question: "Do you serve my neighborhood?",
     answer:
-      "We serve much of Central Florida! Request a free quote and include your ZIP code - we'll confirm coverage when we respond.",
+      `${SERVICE_AREA_LINE} Include your ZIP code in your request and we'll confirm coverage.`,
     keywords: ["neighborhood", "my area", "near me", "local"],
     category: "location",
+  },
+  {
+    id: 46,
+    question: "Who does the cleaning?",
+    answer: WHO_CLEANS_TEXT,
+    keywords: [
+      "who does the cleaning",
+      "who cleans",
+      "who will clean",
+      "who is cleaning",
+      "who is coming",
+      "who will come",
+    ],
+    category: "trust",
   },
   // PAYMENT
   {
@@ -542,7 +572,7 @@ export const faqs: FAQ[] = [
     id: 34,
     question: "Is the price negotiable?",
     answer:
-      `Our pricing is fair and competitive for cleaning in Central Florida. We occasionally offer promotions—ask about current specials! Recurring service automatically includes ${recurringDiscountText} discount.`,
+      `Our prices are published by home size. As launch pricing, founding customers get their first clean at a discount, and recurring service includes a ${recurringDiscountText} discount.`,
     keywords: [
       "negotiable",
       "discount",
@@ -558,7 +588,7 @@ export const faqs: FAQ[] = [
     id: 35,
     question: "Why do prices vary?",
     answer:
-      "Every home is unique! Factors include size, number of bathrooms, current condition, pet hair, and any special requests. We provide exact quotes so you know precisely what you'll pay. No surprises, ever.",
+      `Every home is unique: size, number of bathrooms, current condition, pet hair and special requests all count. ${PRICE_PROMISE}`,
     keywords: [
       "why prices vary",
       "price difference",
@@ -572,7 +602,7 @@ export const faqs: FAQ[] = [
     id: 36,
     question: "Do you have any hidden fees?",
     answer:
-      "Never. The price we quote is the final price. We include all supplies, travel, and standard services in one transparent fee. What you see is what you pay.",
+      PRICE_PROMISE,
     keywords: [
       "hidden fees",
       "extra charges",
@@ -617,7 +647,7 @@ export const faqs: FAQ[] = [
     id: 39,
     question: "What is your cancellation policy?",
     answer:
-      `We kindly ask for 48 hours notice to cancel or reschedule. Cancellations with less than 48 hours notice incur a ${formatPrice(OTHER_FEES.cancellation)} fee. Same-day cancellations are charged the full ${formatPrice(OTHER_FEES.cancellation)}. Contact us ASAP if you need to change your appointment and we'll waive fees when possible!`,
+      `${CANCELLATION_NOTE} Contact us as soon as you can if you need to change your appointment, and we'll waive fees when possible.`,
     keywords: [
       "cancel",
       "cancellation",
@@ -634,7 +664,7 @@ export const faqs: FAQ[] = [
     id: 40,
     question: "Do you charge extra for cluttered homes?",
     answer:
-      "If your home has excessive clutter covering floors and surfaces, additional time and fees may apply. Share photos when requesting a quote to ensure accurate pricing! We'll always discuss any additional charges with you before starting. We're here to help, not judge!",
+      `Heavy clutter can affect the price, so mention it (photos help) when you request your price. ${PRICE_PROMISE}`,
     keywords: [
       "clutter",
       "messy",
@@ -653,7 +683,7 @@ export const faqs: FAQ[] = [
     id: 41,
     question: "How accurate is my quote?",
     answer:
-      "Quotes are based on the info you provide. If the home requires significantly more time than discussed, we'll give you a new estimate before starting. You can approve the new price or stay within your original quote. For accuracy, share photos or schedule a free in-home estimate!",
+      `Quotes are based on the details you give us. ${PRICE_PROMISE}`,
     keywords: [
       "accurate",
       "quote accuracy",
@@ -685,7 +715,7 @@ export const faqs: FAQ[] = [
     id: 43,
     question: "When are there additional charges?",
     answer:
-      "Additional charges may apply for: excessive clutter, homes requiring significantly more time than estimated, difficult stains, or undisclosed issues. We ALWAYS discuss and get your approval before any extra charges. Transparent pricing, no surprises!",
+      `${PRICE_PROMISE} Heavy clutter or a much bigger job than described are examples of what could change it.`,
     keywords: [
       "additional charges",
       "extra cost",
@@ -701,7 +731,7 @@ export const faqs: FAQ[] = [
     id: 44,
     question: "Can I reschedule my appointment?",
     answer:
-      "Yes! Just give us 48 hours notice and we'll reschedule at no charge. Contact us by phone, text, or email. We're flexible and want to find a time that works for you!",
+      `Yes. ${CANCELLATION_NOTE}`,
     keywords: [
       "reschedule",
       "change time",

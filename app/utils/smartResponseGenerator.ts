@@ -12,7 +12,6 @@ export interface BotResponse {
   faqs?: FAQ[];
   suggestedQuestions?: string[];
   showQuoteButton?: boolean;
-  emoji?: string;
   showQuickReplies?: boolean;
 }
 
@@ -79,7 +78,6 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     return {
       text: "Need it soon? We work Monday-Saturday, 8am-6pm. Call or text (407) 536-7428 to check availability, or click 'Get My Price' below and mention your date.",
       showQuoteButton: true,
-      emoji: "⏰",
     };
   }
 
@@ -92,9 +90,8 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     const bedroomMatch = input.match(/(\d+)\s*(bed|bedroom|br)/i);
     const bedrooms = bedroomMatch ? bedroomMatch[1] : "3";
     return {
-      text: `Sounds like you need a thorough clean! 🏠 Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service. Pricing is based on square footage: ${deepPriceText()} Click 'Get My Price' below and mention your pets and timeline so we can match you. ✨`,
+      text: `Sounds like you need a thorough clean! Based on a ${bedrooms}-bedroom home, I'd recommend our Deep Cleaning service. Pricing is based on square footage: ${deepPriceText()} Click 'Get My Price' below and mention your pets and timeline so we can match you.`,
       showQuoteButton: true,
-      emoji: "🏠",
     };
   }
 
@@ -129,7 +126,6 @@ function handleSpecialScenarios(input: string): BotResponse | null {
       return {
         text: `Great questions! Here's the info you need:\n\n**Pricing**: ${standardPriceText()}\n\n**Availability**: We work Monday-Saturday, 8am-6pm ET. Call or text (407) 536-7428 to check dates.\n\nClick 'Get My Price' below to request your price.`,
         showQuoteButton: true,
-        emoji: "💰",
       };
     }
   }
@@ -140,7 +136,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     const word = input.toLowerCase().trim();
     if (word === "price" || word === "pricing" || word === "cost") {
       return {
-        text: "Are you asking about our pricing? 💰 Let me help with that...",
+        text: "Are you asking about our pricing? Let me help with that...",
         suggestedQuestions: [
           "How much does standard cleaning cost?",
           "Do you offer discounts?",
@@ -150,7 +146,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     }
     if (word === "schedule" || word === "book" || word === "booking") {
       return {
-        text: "Would you like to know how to book a cleaning? 📅",
+        text: "Would you like to know how to book a cleaning?",
         suggestedQuestions: [
           "How do I book a cleaning?",
           "How far in advance do I need to book?",
@@ -160,7 +156,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     }
     if (word === "when") {
       return {
-        text: "Are you asking about our availability or how soon we can clean? ⏰",
+        text: "Are you asking about our availability or how soon we can clean?",
         suggestedQuestions: [
           "How far in advance do I need to book?",
           "What days and hours do you clean?",
@@ -177,7 +173,7 @@ function handleSpecialScenarios(input: string): BotResponse | null {
     /^[^a-z]*$/i.test(input)
   ) {
     return {
-      text: "I didn't quite catch that! 🤔 Are you looking for information about our cleaning services? Here are some ways I can help...",
+      text: "I didn't quite catch that! Are you looking for information about our cleaning services? Here are some ways I can help...",
       suggestedQuestions: [
         "How much does cleaning cost?",
         "What's included in standard cleaning?",

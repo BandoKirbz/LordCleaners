@@ -16,8 +16,8 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
       <p className="text-sm text-neutral-gray">Last updated December 2026</p>
       <p>
-        Lord Cleaners matches people in Central Florida with independent
-        local cleaners. This page explains what we collect and what we do with
+        Lord Cleaners matches people in Orlando and nearby parts of
+        Central Florida with independent local cleaners. This page explains what we collect and what we do with
         it.
       </p>
 
@@ -25,8 +25,12 @@ export default function PrivacyPage() {
       <ul className="list-disc pl-6 space-y-1">
         <li>
           What you send in the request form: your name, phone number or email,
-          ZIP code, details about your home and the cleaning you want, and any
-          notes or photos you choose to add.
+          ZIP code, details about your home and the cleaning you want, your
+          preferred date and time, and any notes you choose to add.
+        </li>
+        <li>
+          Photos, only if you choose to send them: with the request form, or by
+          text or email. We use them to prepare your quote and plan the clean.
         </li>
         <li>
           If you call us, an automated AI receptionist may answer. A summary of
@@ -34,8 +38,8 @@ export default function PrivacyPage() {
         </li>
         <li>Basic technical data, such as IP address, used to limit abuse.</li>
         <li>
-          A setting saved in your browser to remember that you closed the chat
-          greeting.
+          A setting your browser keeps for the current visit, to remember that
+          you closed the chat greeting.
         </li>
       </ul>
 
