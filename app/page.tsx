@@ -950,7 +950,7 @@ export default function Home() {
             </ul>
 
             <p className="text-sm font-semibold text-neutral-dark">
-              Family-Owned &amp; Operated · Central Florida · Est. 2025
+              Family-Owned &amp; Operated · Central Florida · Est. 2026
             </p>
           </div>
         </div>
