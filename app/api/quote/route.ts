@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
 import {
   CONTACT_FALLBACK, EXT, HONEYPOT_FIELD, MAX_IMAGES, MAX_IMAGE_BYTES,
-  MAX_REQUEST_BYTES, MAX_TOTAL_BYTES, contactErrors, sniffImageType,
+  MAX_REQUEST_BYTES, MAX_TOTAL_BYTES, contactErrors, sanitizePreferredTime, sniffImageType,
 } from "@/lib/quote";
+import { sqftOptionLabel } from "@/lib/pricing";
+import { isValidZipFormat } from "@/lib/serviceArea";
 
 export const runtime = "nodejs";
 
 const TEXT_FIELDS = [
   "name", "email", "phone", "contactMethod", "propertyType", "squareFootage",
   "serviceType", "frequency", "bedrooms", "bathrooms", "zipCode", "hasPets",
-  "specialRequests", "inHomeEstimate", "referralSource", "preferredDate", "estimatedPrice",
+  "specialRequests", "inHomeEstimate", "referralSource", "preferredDate", "preferredTime", "estimatedPrice",
 ] as const;
 const MAX_LEN: Record<string, number> = { specialRequests: 2000, email: 254, name: 100 };
 
@@ -78,7 +80,7 @@ export async function POST(req: Request) {
   }
 
   const badContact = Object.keys(contactErrors(f.email, f.phone)).length > 0;
-  if (!f.name || badContact || !/^\d{5}$/.test(f.zipCode) || !f.serviceType) {
+  if (!f.name || badContact || !isValidZipFormat(f.zipCode) || !f.serviceType) {
     return NextResponse.json({ error: "Please check your name, phone or email, ZIP and service." }, { status: 400 });
   }
 
@@ -112,9 +114,10 @@ export async function POST(req: Request) {
 
   const rows: [string, string][] = [
     ["Estimated price (site calculator)", f.estimatedPrice || "n/a"],
-    ["Service", f.serviceType], ["Property", f.propertyType || "Not specified"], ["Square footage", f.squareFootage],
+    ["Service", f.serviceType], ["Property", f.propertyType || "Not specified"], ["Square footage", sqftOptionLabel(f.squareFootage)],
     ["Bedrooms / Bathrooms", `${f.bedrooms} / ${f.bathrooms}`], ["Frequency", f.frequency || "Not specified"],
     ["Preferred date", f.preferredDate || "Not specified"],
+    ["Preferred Time", sanitizePreferredTime(f.preferredTime) || "Not specified"],
     ["Name", f.name], ["Email", f.email || "Not provided"], ["Phone", f.phone || "Not provided"],
     ["Contact method", f.contactMethod || "Not specified"], ["ZIP", f.zipCode],
     ["Pets", f.hasPets || "Not specified"],

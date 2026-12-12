@@ -69,7 +69,7 @@ function tier(
 }
 
 export const SQFT_TIERS: readonly SqftTier[] = [
-  tier("t1", "0 to 750 sq ft", ["0 to 750 sq ft"], r(115), r(85)),
+  tier("t1", "Up to 750 sq ft", ["0 to 750 sq ft"], r(115), r(85)),
   tier("t2", "751 to 1,000 sq ft", ["751 to 1000 sq ft"], r(135), r(105)),
   tier("t3", "1,001 to 1,500 sq ft", ["1001 to 1250 sq ft", "1251 to 1500 sq ft"], r(155, 175), r(130), true),
   tier("t4", "1,501 to 2,000 sq ft", ["1501 to 2000 sq ft"], r(200), r(160)),
@@ -116,6 +116,9 @@ export function tierForFormOption(option: string): SqftTier | undefined {
 /** All form <option> values in order, for the quote form's select. */
 export const SQFT_FORM_OPTIONS = SQFT_TIERS.flatMap((t) => t.formOptions);
 
+/** What people read for a form value. The value itself ("0 to 750 sq ft") stays as the API contract. */
+export const sqftOptionLabel = (option: string) => (option === "0 to 750 sq ft" ? "Up to 750 sq ft" : option);
+
 /**
  * Estimate range for the quote form. Published range if the tier has one, otherwise
  * price..price+$20 (Airbnb is exact). Over 3000 sq ft uses OVER_3000_ESTIMATE.
@@ -142,13 +145,13 @@ export function breakdownText(service: ServiceId, sqftOption: string, estimateTe
   const head = "\n\nPRICING BREAKDOWN:\n";
   switch (service) {
     case "deep":
-      return `${head}- Base Standard Cleaning: Based on ${sqftOption}\n- Deep Cleaning Add-on: +${formatPrice(DEEP_ADDON)}\n- Estimated Total: ${estimateText}`;
+      return `${head}- Base Standard Cleaning: Based on ${sqftOptionLabel(sqftOption)}\n- Deep Cleaning Add-on: +${formatPrice(DEEP_ADDON)}\n- Estimated Total: ${estimateText}`;
     case "moveInOut":
-      return `${head}- Base Standard Cleaning: Based on ${sqftOption}\n- Move In/Out Add-on: +${formatPrice(MOVE_IN_OUT_ADDON)}\n- Estimated Total: ${estimateText}`;
+      return `${head}- Base Standard Cleaning: Based on ${sqftOptionLabel(sqftOption)}\n- Move In/Out Add-on: +${formatPrice(MOVE_IN_OUT_ADDON)}\n- Estimated Total: ${estimateText}`;
     case "airbnb":
-      return `${head}- Airbnb Turnover Rate: ${estimateText} (based on ${sqftOption})\n- Note: Add-ons available (Linen: +${formatPrice(AIRBNB_ADDONS.linens)}, Supply restock: +${formatPrice(AIRBNB_ADDONS.supplyRestock)})`;
+      return `${head}- Airbnb Turnover Rate: ${estimateText} (based on ${sqftOptionLabel(sqftOption)})\n- Note: Add-ons available (Linen: +${formatPrice(AIRBNB_ADDONS.linens)}, Supply restock: +${formatPrice(AIRBNB_ADDONS.supplyRestock)})`;
     default:
-      return `${head}- Standard Cleaning Rate: ${estimateText} (based on ${sqftOption})`;
+      return `${head}- Standard Cleaning Rate: ${estimateText} (based on ${sqftOptionLabel(sqftOption)})`;
   }
 }
 
@@ -157,11 +160,11 @@ export function serviceIdFromName(name: string): ServiceId | null {
 }
 
 // ---- Chatbot / FAQ text ----------------------------------------------------
-/** "• 0 to 750 sq ft: $115" bullet list for a service. */
+/** "• Up to 750 sq ft: $115" bullet list for a service. */
 export const tierBullets = (service: ServiceId) =>
   pricedTiers.map((t) => `• ${t.label.replace(" sq ft", " sqft")}: ${tierPriceText(t, service)}`).join("\n");
 
-/** One-sentence list: "0 to 750 sq ft is $115, 751 to 1,000 sq ft is $135, ..." */
+/** One-sentence list: "Up to 750 sq ft is $115, 751 to 1,000 sq ft is $135, ..." */
 export const tierSentence = (service: ServiceId) =>
   pricedTiers.map((t) => `${t.label.replace(" sq ft", " sqft")} is ${tierPriceText(t, service)}`).join(", ");
 

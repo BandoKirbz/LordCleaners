@@ -20,6 +20,12 @@ export const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "
 
 export const MAX_REQUEST_BYTES = 4_500_000;
 export const HONEYPOT_FIELD = "lc_hp_field";
+
+/** Optional "Preferred Time" choices. Anything else is treated as not given. */
+export const PREFERRED_TIMES = ["Morning", "Afternoon", "Flexible"] as const;
+export type PreferredTime = (typeof PREFERRED_TIMES)[number];
+export const sanitizePreferredTime = (value: string): PreferredTime | "" =>
+  PREFERRED_TIMES.find((t) => t === value.trim()) ?? "";
 export const CONTACT_FALLBACK =
   "Please email us at lordkiqs@gmail.com or call (407) 536-7428.";
 

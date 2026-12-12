@@ -9,6 +9,7 @@ import {
   estimateFor,
   formatRange,
   serviceIdFromName,
+  sqftOptionLabel,
 } from "@/lib/pricing";
 import {
   MAX_IMAGES,
@@ -16,8 +17,10 @@ import {
   HONEYPOT_FIELD,
   CONTACT_FALLBACK,
   contactErrors,
+  PREFERRED_TIMES,
 } from "@/lib/quote";
-import { AI_CALL_NOTE, PHONE_DISPLAY, PRIMARY_CTA } from "@/lib/site";
+import { zipMessage } from "@/lib/serviceArea";
+import { PHONE_DISPLAY, PRIMARY_CTA } from "@/lib/site";
 
 interface Photo {
   file: File;
@@ -69,6 +72,7 @@ const EMPTY_FORM = {
   inHomeEstimate: false,
   referralSource: "",
   preferredDate: "",
+  preferredTime: "",
 };
 
 type FormErrors = Record<string, string>;
@@ -86,12 +90,14 @@ function Field({
   label,
   required,
   error,
+  note,
   children,
 }: {
   id: string;
   label: string;
   required?: boolean;
   error?: string;
+  note?: string;
   children: ReactNode;
 }) {
   return (
@@ -103,6 +109,11 @@ function Field({
       {error && (
         <p id={`${id}-error`} className="mt-1 text-sm text-red-600">
           {error}
+        </p>
+      )}
+      {note && (
+        <p id={`${id}-note`} role="status" className="mt-1 text-sm font-medium text-primary-blue">
+          {note}
         </p>
       )}
     </div>
@@ -149,6 +160,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
   const [sentTo, setSentTo] = useState<{ email: string; phone: string } | null>(null);
   const [submitError, setSubmitError] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [zipTouched, setZipTouched] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [photoError, setPhotoError] = useState("");
@@ -171,6 +183,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
       if (!sentTo) {
         setFormData({ ...EMPTY_FORM, serviceType: preSelectedService || "" });
         setErrors({});
+        setZipTouched(false);
         setSubmitError("");
       }
     }
@@ -195,6 +208,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
     const checked = (e.target as HTMLInputElement).checked;
     setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
 
+    if (name === "zipCode") setZipTouched(false);
     if (errors[name]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -242,7 +256,8 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
     if (!formData.squareFootage) next.squareFootage = "Please select the size";
     if (!formData.bedrooms) next.bedrooms = "Please select bedrooms";
     if (!formData.bathrooms) next.bathrooms = "Please select bathrooms";
-    if (!/^\d{5}$/.test(formData.zipCode)) next.zipCode = "Enter a 5-digit ZIP code";
+    const zipProblem = zipMessage(formData.zipCode, formData.serviceType);
+    if (zipProblem?.blocks) next.zipCode = zipProblem.message;
     if (!formData.name.trim()) next.name = "Name is required";
     Object.assign(next, contactErrors(formData.email, formData.phone));
     setErrors(next);
@@ -315,6 +330,13 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
   };
 
   const estimatedPrice = calculateEstimate();
+  // Speak up once the ZIP is complete, left, or submitted; not on the first keystroke.
+  const zipNotice =
+    zipTouched || errors.zipCode || formData.zipCode.length === 5
+      ? zipMessage(formData.zipCode, formData.serviceType)
+      : null;
+  const zipError = zipNotice?.blocks ? zipNotice.message : undefined;
+  const zipNote = zipNotice && !zipNotice.blocks ? zipNotice.message : undefined;
 
   if (!isOpen) return null;
 
@@ -377,8 +399,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                 This is a quote request, not a booking yet. No payment until after
                 the clean.
               </p>
-              <p className="text-sm text-neutral-gray">Need us sooner? Call or text {PHONE_DISPLAY}.</p>
-              <p className="text-xs text-neutral-gray mb-6">{AI_CALL_NOTE}</p>
+              <p className="text-sm text-neutral-gray mb-6">Need us sooner? Call or text {PHONE_DISPLAY}.</p>
               <button
                 onClick={handleClose}
                 className="bg-primary-blue text-white px-8 py-3 rounded-full font-bold hover:bg-primary-blue-hover transition-all shadow-lg"
@@ -415,7 +436,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     >
                       <option value="">Sq ft</option>
                       {SQFT_FORM_OPTIONS.map((s) => (
-                        <option key={s} value={s}>{s}</option>
+                        <option key={s} value={s}>{sqftOptionLabel(s)}</option>
                       ))}
                     </select>
                   </Field>
@@ -470,7 +491,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     className={inputClass(errors.name)}
                   />
                 </Field>
-                <Field id="zipCode" label="ZIP code" required error={errors.zipCode}>
+                <Field id="zipCode" label="ZIP code" required error={zipError} note={zipNote}>
                   <input
                     type="text"
                     id="zipCode"
@@ -480,7 +501,10 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     maxLength={5}
                     value={formData.zipCode}
                     onChange={handleChange}
-                    className={inputClass(errors.zipCode)}
+                    onBlur={() => setZipTouched(true)}
+                    aria-invalid={zipError ? true : undefined}
+                    aria-describedby={zipError ? "zipCode-error" : zipNote ? "zipCode-note" : undefined}
+                    className={inputClass(zipError)}
                   />
                 </Field>
               </div>
@@ -563,6 +587,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                   </fieldset>
 
                   <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="sm:col-span-2">
                     <Field id="propertyType" label="Property type">
                       <select id="propertyType" name="propertyType" value={formData.propertyType} onChange={handleChange} className={inputClass()}>
                         <option value="">Select property type</option>
@@ -571,6 +596,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                         ))}
                       </select>
                     </Field>
+                    </div>
                     <Field id="preferredDate" label="Preferred date">
                       <input
                         type="date"
@@ -581,6 +607,14 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                         min={new Date().toISOString().split("T")[0]}
                         className={inputClass()}
                       />
+                    </Field>
+                    <Field id="preferredTime" label="Preferred Time">
+                      <select id="preferredTime" name="preferredTime" value={formData.preferredTime} onChange={handleChange} className={inputClass()}>
+                        <option value="">No preference given</option>
+                        {PREFERRED_TIMES.map((o) => (
+                          <option key={o} value={o}>{o}</option>
+                        ))}
+                      </select>
                     </Field>
                   </div>
 
