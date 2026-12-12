@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   CONTACT_FALLBACK, EXT, HONEYPOT_FIELD, MAX_IMAGES, MAX_IMAGE_BYTES,
-  MAX_REQUEST_BYTES, MAX_TOTAL_BYTES, contactErrors, sanitizePreferredTime, sniffImageType,
+  MAX_REQUEST_BYTES, MAX_TOTAL_BYTES, areaFlag, contactErrors, sanitizePreferredTime, sniffImageType,
 } from "@/lib/quote";
 import { sqftOptionLabel } from "@/lib/pricing";
 import { isValidZipFormat } from "@/lib/serviceArea";
@@ -112,7 +112,9 @@ export async function POST(req: Request) {
     );
   }
 
+  const area = areaFlag(f.zipCode);
   const rows: [string, string][] = [
+    ...area.rows,
     ["Estimated price (site calculator)", f.estimatedPrice || "n/a"],
     ["Service", f.serviceType], ["Property", f.propertyType || "Not specified"], ["Square footage", sqftOptionLabel(f.squareFootage)],
     ["Bedrooms / Bathrooms", `${f.bedrooms} / ${f.bathrooms}`], ["Frequency", f.frequency || "Not specified"],
@@ -136,7 +138,7 @@ export async function POST(req: Request) {
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from, to: to.split(",").map((s) => s.trim()), ...(f.email ? { reply_to: f.email } : {}),
-      subject: oneLine(`Quote request: ${f.serviceType} - ${f.name}${attachments.length ? ` (${attachments.length} photos)` : ""}`),
+      subject: oneLine(`${area.subjectPrefix}Quote request: ${f.serviceType} - ${f.name}${attachments.length ? ` (${attachments.length} photos)` : ""}`),
       html, text, attachments,
     }),
   });

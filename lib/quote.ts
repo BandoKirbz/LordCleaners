@@ -1,4 +1,15 @@
 // Shared constants + validation for quote requests (used by the form and the API route).
+import { isOutsideUsualArea } from "./serviceArea";
+
+/** How a request from outside the usual area is marked for the owners. Decided from the ZIP alone. */
+export function areaFlag(zip: string) {
+  const outOfArea = isOutsideUsualArea(zip);
+  return {
+    outOfArea,
+    subjectPrefix: outOfArea ? "[Outside usual area] " : "",
+    rows: (outOfArea ? [["Outside usual area", "yes"]] : []) as [string, string][],
+  };
+}
 export const MAX_IMAGES = 5;
 export const MAX_IMAGE_BYTES = 1_200_000; // per image, after client-side compression
 export const MAX_TOTAL_BYTES = 4_000_000; // stays under Vercel's 4.5MB request limit

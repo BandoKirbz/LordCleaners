@@ -21,7 +21,8 @@ registerHooks({
 
 const area = await import("../lib/serviceArea.ts");
 const pricing = await import("../lib/pricing.ts");
-const { isValidZipFormat, getZipArea, zipError, SERVICE_ZIPS } = area;
+const { isValidZipFormat, getZipArea, zipError, zipNotice, isOutsideUsualArea, SERVICE_ZIPS } = area;
+const { areaFlag } = await import("../lib/quote.ts");
 
 let failed = 0;
 function test(name, fn) {
@@ -46,16 +47,33 @@ test("invalid formats", () => {
   }
 });
 test("served ZIPs", () => {
-  for (const [zip, city] of [["34741", "Kissimmee"], ["34769", "St. Cloud"], ["33896", "Davenport"], ["32789", "Winter Park"]]) {
+  for (const [zip, city] of [
+    ["34741", "Kissimmee"], ["34769", "St. Cloud"], ["33896", "Davenport"], ["32789", "Winter Park"],
+    ["33880", "Winter Haven"], ["33801", "Lakeland"], ["33844", "Haines City"], ["33823", "Auburndale"], ["33853", "Lake Wales"],
+  ]) {
     assert.deepEqual(getZipArea(zip), { served: true, city }, zip);
     assert.equal(zipError(zip), null, zip);
+    assert.equal(zipNotice(zip), null, zip);
+    assert.deepEqual(areaFlag(zip), { outOfArea: false, subjectPrefix: "", rows: [] }, zip);
   }
 });
-test("out-of-area ZIPs are blocked", () => {
+test("out-of-area ZIPs get a note and a flag, never an error", () => {
   // Lake Mary, Oviedo, Altamonte Springs, New York
   for (const zip of ["32746", "32765", "32701", "10001"]) {
     assert.deepEqual(getZipArea(zip), { served: false }, zip);
-    assert.equal(zipError(zip), area.ZIP_OUT_MESSAGE, zip);
+    assert.equal(zipError(zip), null, zip);
+    assert.equal(zipNotice(zip), area.ZIP_OUT_NOTICE, zip);
+    assert.deepEqual(areaFlag(zip), {
+      outOfArea: true,
+      subjectPrefix: "[Outside usual area] ",
+      rows: [["Outside usual area", "yes"]],
+    });
+  }
+});
+test("a bad ZIP is a format problem, not an out-of-area one", () => {
+  for (const zip of ["", "abc", "3278"]) {
+    assert.equal(isOutsideUsualArea(zip), false, zip);
+    assert.equal(zipNotice(zip), null, zip);
   }
 });
 test("no ZIP listed twice", () => {
@@ -64,7 +82,7 @@ test("no ZIP listed twice", () => {
 });
 test("list sizes match the source data", () => {
   assert.equal(SERVICE_ZIPS.Orlando.length, 32);
-  assert.equal(allZips.length, 54);
+  assert.equal(allZips.length, 72);
 });
 test("service-area sentence names every area and none of the dropped ones", () => {
   for (const name of [...area.CORE_AREAS, ...area.EXTENDED_AREAS]) assert.ok(area.SERVICE_AREA_LINE.includes(name), name);

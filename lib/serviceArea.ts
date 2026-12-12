@@ -1,6 +1,7 @@
 /**
  * Where Lord Cleaners works. Edit this file to add/remove areas. Every service is
- * offered in every area listed here: a ZIP is either served or it isn't.
+ * offered in every area listed here. A ZIP that isn't listed is "outside the usual
+ * area": the request is still accepted and flagged so the owners can decide.
  *
  * ZIP lists compiled Dec 2026 from zip-codes.com city pages (USPS standard ZIPs by
  * primary city; PO Box/unique ZIPs excluded). Neighborhoods and communities map to
@@ -9,6 +10,7 @@
  *  - ChampionsGate (33896) and parts of Four Corners (33837): Davenport ZIPs
  *  - Parts of Four Corners (34714): Clermont ZIPs
  *  - Baldwin Park, College Park, Lake Nona, Dr. Phillips: Orlando ZIPs
+ *  - Poinciana: the Kissimmee ZIPs
  */
 import { PHONE_DISPLAY } from "./site";
 
@@ -28,19 +30,26 @@ export const SERVICE_ZIPS: Record<string, readonly string[]> = {
   "Winter Garden": ["34787"],
   Davenport: ["33837", "33896", "33897"],
   Clermont: ["34711", "34714", "34715"],
+  Lakeland: ["33801", "33803", "33805", "33809", "33810", "33811", "33812", "33813", "33815"],
+  "Winter Haven": ["33880", "33881", "33884"],
+  "Haines City": ["33844"],
+  Auburndale: ["33823"],
+  "Lake Wales": ["33853", "33859", "33867", "33898"],
 };
 
-/** Names used in copy and chatbot search. The two groups only change the sentence wording. */
+/** Names used in copy and chatbot search, in the order they are listed. */
 export const CORE_AREAS = [
   "Kissimmee", "Celebration", "St. Cloud", "Orlando", "Lake Nona", "Dr. Phillips",
   "Windermere", "Winter Garden", "College Park", "Baldwin Park", "Winter Park", "Maitland",
 ] as const;
-export const EXTENDED_AREAS = ["Davenport", "ChampionsGate", "Reunion", "Four Corners", "Clermont"] as const;
+export const EXTENDED_AREAS = [
+  "Davenport", "ChampionsGate", "Reunion", "Four Corners", "Clermont",
+  "Poinciana", "Haines City", "Auburndale", "Winter Haven", "Lake Wales", "Lakeland",
+] as const;
 
-const nameList = (names: readonly string[]) => `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
-
-export const SERVICE_AREA_LINE = `Serving ${nameList(CORE_AREAS)} — plus ${nameList(EXTENDED_AREAS)}, including vacation-rental turnovers.`;
-export const SERVICE_AREA_SHORT = "Serving Orlando, Kissimmee & nearby";
+export const SERVICE_AREA_SHORT = "Serving Central Florida & surrounding areas";
+export const SERVICE_AREA_LINE = `${SERVICE_AREA_SHORT}: ${[...CORE_AREAS, ...EXTENDED_AREAS].join(", ")}, and surrounding areas.`;
+export const OUTSIDE_AREA_INVITE = `Just outside? Send a request or call ${PHONE_DISPLAY} and we'll confirm whether we can reach you.`;
 
 export type ZipArea = { served: true; city: string } | { served: false };
 
@@ -52,10 +61,14 @@ export function getZipArea(zip: string): ZipArea {
 }
 
 export const ZIP_FORMAT_MESSAGE = "Enter a 5-digit ZIP code";
-export const ZIP_OUT_MESSAGE = `We don't serve this ZIP yet — call ${PHONE_DISPLAY} and we'll see what we can do`;
+export const ZIP_OUT_NOTICE =
+  "You're a bit outside our usual area. Send your request and we'll confirm within a few hours whether we can reach you.";
 
-/** Inline error for the quote form (the form can't be sent while there is one), or null. */
-export function zipError(zip: string): string | null {
-  if (!isValidZipFormat(zip)) return ZIP_FORMAT_MESSAGE;
-  return getZipArea(zip).served ? null : ZIP_OUT_MESSAGE;
-}
+/** A well-formed ZIP that isn't on the list. Never a reason to reject a request. */
+export const isOutsideUsualArea = (zip: string): boolean => isValidZipFormat(zip) && !getZipArea(zip).served;
+
+/** Blocking error for the quote form: format only. */
+export const zipError = (zip: string): string | null => (isValidZipFormat(zip) ? null : ZIP_FORMAT_MESSAGE);
+
+/** Neutral, non-blocking note for the quote form. */
+export const zipNotice = (zip: string): string | null => (isOutsideUsualArea(zip) ? ZIP_OUT_NOTICE : null);

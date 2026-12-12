@@ -20,7 +20,7 @@ import {
   contactErrors,
   PREFERRED_TIMES,
 } from "@/lib/quote";
-import { zipError as checkZip } from "@/lib/serviceArea";
+import { zipError as checkZip, zipNotice } from "@/lib/serviceArea";
 import { PHONE_DISPLAY, PRIMARY_CTA } from "@/lib/site";
 
 interface Photo {
@@ -91,12 +91,15 @@ function Field({
   label,
   required,
   error,
+  note,
   children,
 }: {
   id: string;
   label: string;
   required?: boolean;
   error?: string;
+  /** Pass a string (or "") to reserve a polite status region under the input. */
+  note?: string;
   children: ReactNode;
 }) {
   return (
@@ -109,6 +112,15 @@ function Field({
         <p id={`${id}-error`} className="mt-1 text-sm text-red-600">
           {error}
         </p>
+      )}
+      {note !== undefined && (
+        <div role="status">
+          {note && (
+            <p id={`${id}-note`} className="mt-1 rounded-lg border border-neutral-light bg-secondary-light-blue px-3 py-2 text-sm text-neutral-dark">
+              {note}
+            </p>
+          )}
+        </div>
       )}
     </div>
   );
@@ -329,6 +341,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
     zipTouched || errors.zipCode || formData.zipCode.length === 5
       ? (checkZip(formData.zipCode) ?? undefined)
       : undefined;
+  const zipNote = zipNotice(formData.zipCode) ?? "";
 
   if (!isOpen) return null;
 
@@ -486,7 +499,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     className={inputClass(errors.name)}
                   />
                 </Field>
-                <Field id="zipCode" label="ZIP code" required error={zipError}>
+                <Field id="zipCode" label="ZIP code" required error={zipError} note={zipNote}>
                   <input
                     type="text"
                     id="zipCode"
@@ -498,7 +511,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
                     onChange={handleChange}
                     onBlur={() => setZipTouched(true)}
                     aria-invalid={zipError ? true : undefined}
-                    aria-describedby={zipError ? "zipCode-error" : undefined}
+                    aria-describedby={zipError ? "zipCode-error" : zipNote ? "zipCode-note" : undefined}
                     className={inputClass(zipError)}
                   />
                 </Field>
