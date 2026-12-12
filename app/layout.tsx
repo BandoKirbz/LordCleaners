@@ -24,6 +24,14 @@ export const metadata: Metadata = {
     shortcut: "/icon.svg",
   },
   manifest: "/site.webmanifest",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://lordcleaners.com"),
+  openGraph: {
+    title: "LORDCLEANERS - Professional Cleaning in Kissimmee, FL",
+    description: "Book online in 60 seconds. Trained, insured cleaners. Free quotes with photo upload.",
+    type: "website",
+    locale: "en_US",
+  },
+  robots: { index: true, follow: true },
   other: {
     "theme-color": "#3e63dd",
   },

@@ -1,7 +1,35 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
-import { X, CheckCircle2, Loader2 } from "lucide-react";
+import { X, CheckCircle2, Loader2, ImagePlus } from "lucide-react";
+import { MAX_IMAGES, MAX_IMAGE_BYTES, HONEYPOT_FIELD, EMAIL_RE, isValidPhone, CONTACT_FALLBACK } from "@/lib/quote";
+
+interface Photo {
+  file: File;
+  url: string;
+}
+
+/** Downscale + re-encode as JPEG in the browser (handles big phone photos and strips EXIF/GPS). */
+async function compressImage(file: File): Promise<File> {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  let maxSide = 1600;
+  for (let q = 0.82; ; q -= 0.12) {
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob: Blob | null = await new Promise((r) => canvas.toBlob(r, "image/jpeg", Math.max(q, 0.4)));
+    if (blob && (blob.size <= MAX_IMAGE_BYTES * 0.9 || (q <= 0.4 && maxSide <= 900))) {
+      bitmap.close();
+      return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+    }
+    if (q <= 0.4) maxSide = 900;
+  }
+}
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -42,6 +70,9 @@ export default function QuoteModal({
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [photoError, setPhotoError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -145,6 +176,33 @@ export default function QuoteModal({
     }
   };
 
+  const handlePhotos = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    setPhotoError("");
+    const room = MAX_IMAGES - photos.length;
+    if (picked.length > room) setPhotoError(`You can attach up to ${MAX_IMAGES} photos.`);
+    const added: Photo[] = [];
+    for (const file of picked.slice(0, Math.max(room, 0))) {
+      if (!file.type.startsWith("image/")) {
+        setPhotoError("Only image files are allowed.");
+        continue;
+      }
+      try {
+        const small = await compressImage(file);
+        added.push({ file: small, url: URL.createObjectURL(small) });
+      } catch {
+        setPhotoError("Couldn't read one of those photos. Try a JPG or PNG.");
+      }
+    }
+    setPhotos((prev) => [...prev, ...added]);
+  };
+
+  const removePhoto = (url: string) => {
+    URL.revokeObjectURL(url);
+    setPhotos((prev) => prev.filter((p) => p.url !== url));
+  };
+
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
@@ -152,13 +210,13 @@ export default function QuoteModal({
     if (!formData.name.trim()) newErrors.name = "Name is required";
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (!EMAIL_RE.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
     }
     if (!formData.phone.trim()) {
       newErrors.phone = "Phone number is required";
-    } else if (!/^[\d\s\-\(\)]+$/.test(formData.phone)) {
-      newErrors.phone = "Please enter a valid phone number";
+    } else if (!isValidPhone(formData.phone)) {
+      newErrors.phone = "Enter a valid phone number with at least 10 digits";
     }
     if (!formData.contactMethod) {
       newErrors.contactMethod = "Please select a preferred contact method";
@@ -226,73 +284,36 @@ export default function QuoteModal({
         }
       }
 
-      // TODO: Replace 'YOUR_FORMSPREE_ID' with actual Formspree form ID after creating account at formspree.io
-      // Create account at https://formspree.io and get your form ID
-      // Then replace YOUR_FORMSPREE_ID in the URL below
-      const response = await fetch("https://formspree.io/f/xangrnep", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _to: "lordkiqs@gmail.com",
-          _subject: `💰 Quote Request - ${formData.serviceType} - Est: ${estimateText}`,
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          contactMethod: formData.contactMethod,
-          propertyType: formData.propertyType,
-          squareFootage: formData.squareFootage,
-          serviceType: formData.serviceType,
-          frequency: formData.frequency,
-          bedrooms: formData.bedrooms,
-          bathrooms: formData.bathrooms,
-          zipCode: formData.zipCode,
-          hasPets: formData.hasPets || "Not specified",
-          specialRequests: formData.specialRequests || "None",
-          inHomeEstimate: formData.inHomeEstimate ? "Yes" : "No",
-          referralSource: formData.referralSource || "Not specified",
-          preferredDate: formData.preferredDate || "Not specified",
-          estimatedPrice: estimateText,
-          // Include a formatted message for easy reading
-          message: `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-💰 ESTIMATED PRICE: ${estimateText}${estimateDetails}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      const body = new FormData();
+      const fields: Record<string, string> = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        contactMethod: formData.contactMethod,
+        propertyType: formData.propertyType,
+        squareFootage: formData.squareFootage,
+        serviceType: formData.serviceType,
+        frequency: formData.frequency,
+        bedrooms: formData.bedrooms,
+        bathrooms: formData.bathrooms,
+        zipCode: formData.zipCode,
+        hasPets: formData.hasPets,
+        specialRequests: formData.specialRequests,
+        inHomeEstimate: formData.inHomeEstimate ? "Yes" : "No",
+        referralSource: formData.referralSource,
+        preferredDate: formData.preferredDate,
+        estimatedPrice: estimateText + estimateDetails,
+        [HONEYPOT_FIELD]: honeypot,
+      };
+      for (const [k, v] of Object.entries(fields)) body.append(k, v);
+      photos.forEach((p) => body.append("images", p.file, p.file.name));
 
-SERVICE DETAILS:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Service Type: ${formData.serviceType}
-Property Type: ${formData.propertyType}
-Square Footage: ${formData.squareFootage}
-Bedrooms: ${formData.bedrooms}
-Bathrooms: ${formData.bathrooms}
-Frequency: ${formData.frequency}
-Preferred Service Date: ${formData.preferredDate || "Not specified"}
-
-CUSTOMER INFORMATION:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Name: ${formData.name}
-Email: ${formData.email}
-Phone: ${formData.phone}
-Preferred Contact Method: ${formData.contactMethod}
-ZIP Code: ${formData.zipCode}
-
-ADDITIONAL INFORMATION:
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Has Pets: ${formData.hasPets || "Not specified"}
-In-Home Estimate Requested: ${formData.inHomeEstimate ? "Yes" : "No"}
-Special Requests: ${formData.specialRequests || "None"}
-Referral Source: ${formData.referralSource || "Not specified"}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-This is an automated quote request from the LordCleaners website.
-Estimated price is based on provided information and may vary based on actual home condition.`,
-        }),
-      });
+      const response = await fetch("/api/quote", { method: "POST", body });
 
       if (response.ok) {
         setIsSuccess(true);
+        photos.forEach((p) => URL.revokeObjectURL(p.url));
+        setPhotos([]);
         // Reset form
         setFormData({
           name: "",
@@ -313,11 +334,14 @@ Estimated price is based on provided information and may vary based on actual ho
           preferredDate: "",
         });
       } else {
-        throw new Error("Submission failed");
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Submission failed");
       }
     } catch (error) {
       setSubmitError(
-        "Oops! Something went wrong. Please try again or email us directly at lordkiqs@gmail.com"
+        error instanceof Error && error.message !== "Submission failed"
+          ? error.message
+          : `Oops! Something went wrong. ${CONTACT_FALLBACK}`
       );
     } finally {
       setIsSubmitting(false);
@@ -467,6 +491,9 @@ Estimated price is based on provided information and may vary based on actual ho
 
       {/* Modal */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Get a free quote"
         className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -983,6 +1010,45 @@ Estimated price is based on provided information and may vary based on actual ho
                         className="w-full px-4 py-3 rounded-lg border-2 border-neutral-light focus:border-primary-blue focus:ring-2 focus:ring-primary-blue focus:outline-none transition-all resize-none"
                         placeholder="Tell us about any specific areas that need extra attention, special requirements, or questions you have..."
                       />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-neutral-dark mb-1">
+                        Photos of the space (optional)
+                      </label>
+                      <p className="text-xs text-neutral-gray mb-3">
+                        Add up to {MAX_IMAGES} photos (kitchen, bathrooms, problem areas) so we can price your clean accurately.
+                      </p>
+                      <div className="flex flex-wrap gap-3">
+                        {photos.map((p, i) => (
+                          <div key={p.url} className="relative w-20 h-20">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={p.url} alt={`Upload ${i + 1}`} className="w-20 h-20 object-cover rounded-lg border border-neutral-light" />
+                            <button
+                              type="button"
+                              onClick={() => removePhoto(p.url)}
+                              aria-label={`Remove photo ${i + 1}`}
+                              className="absolute -top-2 -right-2 bg-neutral-dark text-white rounded-full w-6 h-6 flex items-center justify-center"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ))}
+                        {photos.length < MAX_IMAGES && (
+                          <label className="w-20 h-20 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-neutral-light text-neutral-gray text-xs cursor-pointer hover:border-primary-blue hover:text-primary-blue transition-colors focus-within:ring-2 focus-within:ring-primary-blue">
+                            <ImagePlus className="w-5 h-5" />
+                            Add
+                            <input type="file" accept="image/*" multiple onChange={handlePhotos} className="sr-only" />
+                          </label>
+                        )}
+                      </div>
+                      {photoError && <p role="alert" className="text-red-500 text-sm mt-2">{photoError}</p>}
+                    </div>
+
+                    {/* Honeypot: hidden from people, bots fill it */}
+                    <div aria-hidden="true" className="absolute h-0 w-0 overflow-hidden opacity-0">
+                      <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
+                      <input id={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore value={honeypot} onChange={(e) => setHoneypot(e.target.value)} name={HONEYPOT_FIELD} />
                     </div>
 
                     <div>
