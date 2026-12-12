@@ -43,7 +43,7 @@ import {
   Sprout,
 } from "lucide-react";
 import Link from "next/link";
-import { PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA } from "@/lib/site";
+import { ECO_NOTE, PAYMENT_NOTE, PHONE_DISPLAY, PHONE_HREF, PRIMARY_CTA } from "@/lib/site";
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -263,7 +263,7 @@ export default function Home() {
               <div className="order-1 flex items-center gap-2">
                 <div className="w-3 h-3 bg-green-600 rounded-full" aria-hidden="true"></div>
                 <span className="text-sm font-medium text-neutral-gray">
-                  Serving Kissimmee, FL &amp; nearby
+                  Serving Central Florida
                 </span>
               </div>
 
@@ -690,7 +690,7 @@ export default function Home() {
             <div className="bg-green-50 border-2 border-green-200 rounded-full px-6 py-2 flex items-center gap-2">
               {mounted && <CheckCircle2 className="w-5 h-5 text-green-600" />}
               <span className="text-sm font-semibold text-green-800">
-                💰 Pay After You See Results
+                💰 Pay After You See Results · Card, Venmo, Zelle or Cash
               </span>
             </div>
           </div>
@@ -894,7 +894,7 @@ export default function Home() {
                 Pay After Service
               </div>
               <div className="text-xs text-neutral-gray">
-                No payment until you're satisfied
+                Card, Venmo, Zelle or cash once the cleaning is done
               </div>
             </div>
           </div>
@@ -1100,7 +1100,7 @@ export default function Home() {
                   <IconPlaceholder className="w-5 h-5" />
                 )}
                 <span className="text-sm font-semibold text-green-800 bg-green-100 px-3 py-1 rounded-full uppercase tracking-wide">
-                  Our Eco-Friendly Promise
+                  Eco-Friendly Options
                 </span>
               </div>
 
@@ -1111,64 +1111,15 @@ export default function Home() {
 
               {/* Subheading */}
               <p className="text-2xl font-bold text-green-700">
-                Powerful Results. Planet-Friendly Approach.
+                Gentler options when you ask for them.
               </p>
 
               {/* Body Text */}
               <div className="space-y-4 text-neutral-gray leading-relaxed">
+                <p>{ECO_NOTE}</p>
                 <p>
-                  At LordCleaners, we believe you shouldn't have to choose
-                  between a spotless home and a healthy planet. That's why we've
-                  committed to eco-conscious cleaning solutions.
-                </p>
-
-                <div>
-                  <h3 className="font-bold text-neutral-dark mb-2">
-                    Our Products:
-                  </h3>
-                  <ul className="space-y-2 text-sm">
-                    <li className="flex items-start gap-2">
-                      {mounted ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      ) : (
-                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                      )}
-                      <span>Biodegradable formulations</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      {mounted ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      ) : (
-                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                      )}
-                      <span>Plant-based ingredients</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      {mounted ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      ) : (
-                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                      )}
-                      <span>No harsh chemicals or strong fumes</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      {mounted ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      ) : (
-                        <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
-                      )}
-                      <span>Non-toxic options; tell us about children or pets</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <p>
-                  <strong className="text-neutral-dark">
-                    What This Means for You:
-                  </strong>{" "}
-                  Effective cleaning that is mindful of your home and the
-                  environment. If you have allergies or product preferences,
-                  tell us when you request your price.
+                  If you have allergies or product preferences, tell us when you
+                  request your price.
                 </p>
               </div>
 
@@ -1187,78 +1138,23 @@ export default function Home() {
             </div>
 
             {/* Right Column - Icon Grid */}
-            <div className="grid grid-cols-2 gap-4 lg:gap-6">
-              {/* Icon Card 1: 100% Natural */}
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-                {mounted ? (
-                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Leaf className="w-8 h-8 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
-                )}
-                <h4 className="font-bold text-neutral-dark">Eco-Minded</h4>
-              </div>
-
-              {/* Icon Card 2: Biodegradable */}
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-                {mounted ? (
-                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Droplets className="w-8 h-8 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
-                )}
-                <h4 className="font-bold text-neutral-dark">Biodegradable</h4>
-              </div>
-
-              {/* Icon Card 3: Family Safe */}
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-                {mounted ? (
-                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Heart className="w-8 h-8 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
-                )}
-                <h4 className="font-bold text-neutral-dark">Family Safe</h4>
-              </div>
-
-              {/* Icon Card 4: Non-Toxic */}
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-                {mounted ? (
-                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Shield className="w-8 h-8 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
-                )}
-                <h4 className="font-bold text-neutral-dark">Non-Toxic</h4>
-              </div>
-
-              {/* Icon Card 5: Plant-Based */}
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-                {mounted ? (
-                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Sprout className="w-8 h-8 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
-                )}
-                <h4 className="font-bold text-neutral-dark">Plant-Based</h4>
-              </div>
-
-              {/* Icon Card 6: Pet Friendly */}
-              <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow text-center">
-                {mounted ? (
-                  <div className="w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Heart className="w-8 h-8 text-green-600" />
-                  </div>
-                ) : (
-                  <IconPlaceholder className="w-16 h-16 mx-auto mb-4" />
-                )}
-                <h4 className="font-bold text-neutral-dark">Pet Friendly</h4>
-              </div>
+            <div className="grid grid-cols-3 gap-3 lg:gap-6">
+              {[
+                { icon: Leaf, label: "Eco-Friendly on Request" },
+                { icon: Heart, label: "Pet-Safe on Request" },
+                { icon: Sprout, label: "Your Preferences" },
+              ].map(({ icon: Icon, label }) => (
+                <div key={label} className="bg-white rounded-xl p-4 lg:p-6 shadow-lg text-center">
+                  {mounted ? (
+                    <div className="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-4">
+                      <Icon className="w-7 h-7 text-green-600" />
+                    </div>
+                  ) : (
+                    <IconPlaceholder className="w-14 h-14 mx-auto mb-4" />
+                  )}
+                  <h3 className="text-sm lg:text-base font-bold text-neutral-dark">{label}</h3>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -1289,8 +1185,7 @@ export default function Home() {
                 Local Cleaners
               </h3>
               <p className="text-sm text-neutral-gray">
-                We connect you with independent cleaners in Kissimmee, FL and
-                surrounding areas.
+                We connect you with independent cleaners across Central Florida.
               </p>
             </div>
 
@@ -1389,7 +1284,7 @@ export default function Home() {
                 clean, peaceful space to call home.
               </p>
               <p>
-                Founded by three brothers in Kissimmee, Florida, we saw an
+                Founded by three brothers in Central Florida, we saw an
                 opportunity to do things differently. We watched too many people
                 struggle with inconsistent service, missed appointments, and
                 cleaners who treated their work as just another job.
@@ -1401,7 +1296,7 @@ export default function Home() {
                 and where you can truly relax in your own space.
               </p>
               <p>
-                As we serve Kissimmee, FL and surrounding areas, our commitment
+                As we serve Central Florida, our commitment
                 remains the same: show up on time, deliver exceptional results,
                 and treat every home like it's our own. We're not perfect, but
                 we promise to always put your satisfaction first.
@@ -1439,7 +1334,7 @@ export default function Home() {
                 )}
                 <div>
                   <div className="text-sm font-semibold text-neutral-dark">
-                    Kissimmee, FL & Surrounding Areas
+                    Central Florida
                   </div>
                 </div>
               </div>
@@ -1565,17 +1460,21 @@ export default function Home() {
               {
                 question: "What areas do you serve?",
                 answer:
-                  "We proudly serve Kissimmee, FL and surrounding areas. Enter your zip code during booking to confirm we service your area.",
+                  "We proudly serve Central Florida. Enter your zip code during booking to confirm we service your area.",
               },
               {
                 question: "What cleaning products do you use?",
                 answer:
-                  "We ask for eco-friendly, plant-based products that are biodegradable and non-toxic. If you have allergies or product preferences, tell us when you request your price.",
+                  `${ECO_NOTE} If you have allergies or product preferences, tell us when you request your price.`,
               },
               {
                 question: "Are your products safe for pets and children?",
                 answer:
-                  "We ask for non-toxic, eco-friendly products. Tell us about pets, children, allergies or sensitivities when you request your price so your cleaner can plan for them.",
+                  `${ECO_NOTE} Tell us about pets, children, allergies or sensitivities so your cleaner can plan for them.`,
+              },
+              {
+                question: "When and how do I pay?",
+                answer: PAYMENT_NOTE,
               },
               {
                 question: "What is your cancellation policy?",
@@ -1698,7 +1597,7 @@ export default function Home() {
               </p>
               <p className="text-sm text-gray-400 mb-6 leading-relaxed">
                 A family-owned service that matches you with independent local
-                cleaners in Kissimmee, FL and surrounding areas.
+                cleaners across Central Florida.
               </p>
             </div>
 
@@ -1790,7 +1689,7 @@ export default function Home() {
                     <IconPlaceholder className="w-5 h-5 flex-shrink-0" />
                   )}
                   <span className="text-sm">
-                    Kissimmee, FL & Surrounding Areas
+                    Central Florida
                   </span>
                 </li>
                 <li className="flex items-start gap-3">

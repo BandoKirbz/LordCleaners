@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPrice, OTHER_FEES } from "@/lib/pricing";
-import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import { CONTACT_EMAIL, PAYMENT_NOTE, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service - LORDCLEANERS",
@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h2 className="text-xl font-bold">What we do</h2>
       <p>
         LordCleaners is a matching service. We connect people who need cleaning
-        with independent local cleaners in Kissimmee, FL and nearby areas. The
+        with independent local cleaners in Central Florida. The
         cleaners are independent and are not LordCleaners employees.
       </p>
 
@@ -28,7 +28,7 @@ export default function TermsPage() {
       <p>
         Prices shown on the site and in the request form are estimates. The final
         price depends on the size and condition of your space and is confirmed
-        with you before the appointment.
+        with you before the appointment. {PAYMENT_NOTE}
       </p>
 
       <h2 className="text-xl font-bold">Booking and cancellation</h2>

@@ -24,7 +24,7 @@ import {
   tierPriceText,
   type ServiceId,
 } from "@/lib/pricing";
-import { PRIMARY_CTA } from "@/lib/site";
+import { ECO_NOTE, PRIMARY_CTA } from "@/lib/site";
 
 const guide = (service: ServiceId) =>
   SQFT_TIERS.map((t) => ({ size: t.label, price: tierPriceText(t, service) }));
@@ -508,44 +508,10 @@ const ServiceDetailModal = ({
           <section>
             <h3 className="text-2xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
               <Leaf className="w-6 h-6 text-green-600" />
-              <span>Our Eco-Friendly Approach</span>
+              <span>Eco-Friendly Options</span>
             </h3>
             <div className="bg-green-50 rounded-xl p-6 border-2 border-green-100">
-              <p className="text-neutral-gray mb-4 leading-relaxed">
-                We ask for eco-friendly cleaning products for this service:
-              </p>
-              <ul className="space-y-2 mb-4">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-neutral-gray text-sm">
-                    Biodegradable formulations
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-neutral-gray text-sm">
-                    Plant-based, non-toxic ingredients
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-neutral-gray text-sm">
-                    Tell us about children, pets or sensitivities
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-neutral-gray text-sm">
-                    Powerful cleaning without harsh chemical fumes
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                  <span className="text-neutral-gray text-sm">
-                    Environmentally responsible disposal
-                  </span>
-                </li>
-              </ul>
+              <p className="text-neutral-gray leading-relaxed">{ECO_NOTE}</p>
             </div>
           </section>
 

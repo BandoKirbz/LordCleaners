@@ -8,6 +8,7 @@ import {
   standardPriceText,
   tierBullets,
 } from "@/lib/pricing";
+import { ECO_NOTE, PAYMENT_NOTE } from "@/lib/site";
 
 export interface FAQ {
   id: number;
@@ -96,7 +97,7 @@ export const faqs: FAQ[] = [
     id: 5,
     question: "What's the difference between standard and deep cleaning?",
     answer:
-      "Great question! Here's the breakdown:\n\n**Standard Cleaning** (2-3 hours):\nPerfect for regular maintenance. Includes dusting, vacuuming, mopping, kitchen and bathroom cleaning, trash removal, and general tidying. Uses eco-friendly products throughout.\n\n**Deep Cleaning** (4-6 hours):\nIncludes everything in standard cleaning PLUS:\n• Inside ovens, refrigerators, and dishwashers\n• Inside cabinets and drawers (emptied by you)\n• Behind and under movable appliances\n• Detailed baseboard and trim cleaning\n• Light fixtures and ceiling fan cleaning\n• Window sills, tracks, and interior glass\n• Door frames and detailed door cleaning\n• Detailed grout cleaning in bathrooms\n• Inside microwave deep clean\n• Shower door and tile deep scrub\n• Closet floors and shelving (if accessible)\n• Air vent cover cleaning\n\n**When to choose each:**\n• Standard: Weekly/bi-weekly maintenance\n• Deep: Seasonal refresh, special events, post-renovation, or homes that haven't been professionally cleaned in months",
+      "Great question! Here's the breakdown:\n\n**Standard Cleaning** (2-3 hours):\nPerfect for regular maintenance. Includes dusting, vacuuming, mopping, kitchen and bathroom cleaning, trash removal, and general tidying. Eco-friendly, pet-safe products available on request.\n\n**Deep Cleaning** (4-6 hours):\nIncludes everything in standard cleaning PLUS:\n• Inside ovens, refrigerators, and dishwashers\n• Inside cabinets and drawers (emptied by you)\n• Behind and under movable appliances\n• Detailed baseboard and trim cleaning\n• Light fixtures and ceiling fan cleaning\n• Window sills, tracks, and interior glass\n• Door frames and detailed door cleaning\n• Detailed grout cleaning in bathrooms\n• Inside microwave deep clean\n• Shower door and tile deep scrub\n• Closet floors and shelving (if accessible)\n• Air vent cover cleaning\n\n**When to choose each:**\n• Standard: Weekly/bi-weekly maintenance\n• Deep: Seasonal refresh, special events, post-renovation, or homes that haven't been professionally cleaned in months",
     keywords: [
       "deep clean",
       "deep cleaning",
@@ -211,7 +212,7 @@ export const faqs: FAQ[] = [
     id: 9,
     question: "Are your cleaning products safe for pets and children?",
     answer:
-      "We ask for non-toxic, eco-friendly products. Tell us about pets, children, allergies or sensitivities when you request your price so your cleaner can plan for them.",
+      `${ECO_NOTE} Tell us about pets, children, allergies or sensitivities so your cleaner can plan for them.`,
     keywords: [
       "pet safe",
       "child safe",
@@ -401,12 +402,13 @@ export const faqs: FAQ[] = [
     id: 23,
     question: "What areas do you serve?",
     answer:
-      "We proudly serve Kissimmee, FL and surrounding areas. Enter your ZIP code when requesting a quote to confirm we service your area.",
+      "We proudly serve Central Florida. Enter your ZIP code when requesting a quote to confirm we service your area.",
     keywords: [
       "areas",
       "location",
       "service area",
       "Kissimmee",
+      "Central Florida",
       "where",
       "zip code",
       "coverage",
@@ -417,7 +419,7 @@ export const faqs: FAQ[] = [
     id: 24,
     question: "Do you serve my neighborhood?",
     answer:
-      "We serve most of Kissimmee, FL and surrounding areas! Request a free quote and include your ZIP code - we'll confirm coverage when we respond.",
+      "We serve much of Central Florida! Request a free quote and include your ZIP code - we'll confirm coverage when we respond.",
     keywords: ["neighborhood", "my area", "near me", "local"],
     category: "location",
   },
@@ -426,7 +428,7 @@ export const faqs: FAQ[] = [
     id: 25,
     question: "When do I pay?",
     answer:
-      "Payment is due on the day of service. We accept all major credit cards. You'll receive an invoice after the cleaning is complete.",
+      PAYMENT_NOTE,
     keywords: ["payment", "pay", "when", "invoice", "billing", "charge"],
     category: "payment",
   },
@@ -434,7 +436,7 @@ export const faqs: FAQ[] = [
     id: 26,
     question: "What payment methods do you accept?",
     answer:
-      "We accept all major credit cards (Visa, Mastercard, American Express, Discover). Payment is processed securely online.",
+      `We accept card, Venmo, Zelle and cash. ${PAYMENT_NOTE}`,
     keywords: [
       "payment methods",
       "credit card",
@@ -448,7 +450,7 @@ export const faqs: FAQ[] = [
     id: 27,
     question: "Are you a local business?",
     answer:
-      "Yes! LordCleaners is family-owned and operated by three brothers based in Kissimmee, FL. We match clients with independent local cleaners in our community.",
+      "Yes! LordCleaners is family-owned and operated by three brothers based in Central Florida. We match clients with independent local cleaners in our community.",
     keywords: ["local", "family owned", "brothers", "who are you", "about"],
     category: "general",
   },
@@ -465,7 +467,7 @@ export const faqs: FAQ[] = [
     id: 29,
     question: "What cleaning products do you use?",
     answer:
-      "We ask for eco-friendly, plant-based products that are biodegradable and non-toxic. If you have allergies or product preferences, tell us when you request your price.",
+      `${ECO_NOTE} If you have allergies or product preferences, tell us when you request your price.`,
     keywords: [
       "products",
       "cleaning products",
@@ -483,7 +485,7 @@ export const faqs: FAQ[] = [
     id: 30,
     question: "Are your products safe for my pets and kids?",
     answer:
-      "We ask for non-toxic, eco-friendly products. Tell us about pets, children, allergies or sensitivities when you request your price so your cleaner can plan for them.",
+      `${ECO_NOTE} Tell us about pets, children, allergies or sensitivities so your cleaner can plan for them.`,
     keywords: [
       "safe",
       "pets",
@@ -503,7 +505,7 @@ export const faqs: FAQ[] = [
     id: 31,
     question: "Do eco-friendly products work as well?",
     answer:
-      "Plant-based, biodegradable products handle everyday cleaning well. If there's a tough spot you're worried about, mention it (a photo helps) when you request your price.",
+      `${ECO_NOTE} If there's a tough spot you're worried about, mention it (a photo helps) when you request your price.`,
     keywords: [
       "eco friendly work",
       "effective",
@@ -519,7 +521,7 @@ export const faqs: FAQ[] = [
     id: 34,
     question: "Is the price negotiable?",
     answer:
-      `Our pricing is fair and competitive for eco-friendly cleaning in Kissimmee, FL. We occasionally offer promotions—ask about current specials! Recurring service automatically includes ${recurringDiscountText} discount.`,
+      `Our pricing is fair and competitive for cleaning in Central Florida. We occasionally offer promotions—ask about current specials! Recurring service automatically includes ${recurringDiscountText} discount.`,
     keywords: [
       "negotiable",
       "discount",
@@ -578,7 +580,7 @@ export const faqs: FAQ[] = [
     id: 38,
     question: "When do I pay?",
     answer:
-      "Payment is due upon completion of service. You see the results before you pay. We accept Venmo, Zelle, credit card, and cash. No payment until you're satisfied!",
+      PAYMENT_NOTE,
     keywords: [
       "when do I pay",
       "payment",

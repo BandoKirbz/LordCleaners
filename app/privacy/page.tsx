@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-extrabold">Privacy Policy</h1>
       <p className="text-sm text-neutral-gray">Last updated December 2026</p>
       <p>
-        LordCleaners matches people in the Kissimmee, FL area with independent
+        LordCleaners matches people in Central Florida with independent
         local cleaners. This page explains what we collect and what we do with
         it.
       </p>

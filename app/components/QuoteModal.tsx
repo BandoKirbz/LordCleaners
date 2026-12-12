@@ -473,7 +473,7 @@ export default function QuoteModal({ isOpen, onClose, preSelectedService = "" }:
 
               <div>
                 <p className="text-sm text-neutral-gray mb-2">
-                  Phone or email, whichever you prefer <span className="text-red-600">*</span>
+                  Phone and email help us reach you fastest — at least one is required <span className="text-red-600">*</span>
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <Field id="phone" label="Phone" error={errors.phone}>
